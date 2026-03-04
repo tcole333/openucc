@@ -26,7 +26,10 @@ async def list_filings(
     limit: int = Query(50, le=200),
     session: AsyncSession = Depends(get_session),
 ):
-    query = select(Filing)
+    query = select(Filing).options(
+        selectinload(Filing.debtors),
+        selectinload(Filing.secured_parties),
+    )
 
     if jurisdiction:
         query = query.where(Filing.jurisdiction == jurisdiction.upper())
@@ -51,16 +54,13 @@ async def list_filings(
 
     query = query.order_by(Filing.id).limit(limit + 1)
     result = await session.execute(query)
-    rows = result.scalars().all()
+    rows = result.scalars().unique().all()
 
     has_more = len(rows) > limit
     items = rows[:limit]
 
-    # Get debtor/sp counts
-    response_items = []
-    for f in items:
-        await session.refresh(f, ["debtors", "secured_parties"])
-        response_items.append(FilingListItem(
+    response_items = [
+        FilingListItem(
             id=f.id,
             jurisdiction=f.jurisdiction,
             filing_number=f.filing_number,
@@ -71,11 +71,13 @@ async def list_filings(
             status=f.status,
             debtor_count=len(f.debtors),
             secured_party_count=len(f.secured_parties),
-        ))
+        )
+        for f in items
+    ]
 
     return PaginatedResponse(
         items=response_items,
-        next_cursor=items[-1].id if has_more else None,
+        next_cursor=items[-1].id if items and has_more else None,
     )
 
 

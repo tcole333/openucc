@@ -35,5 +35,5 @@ async def search_secured_parties(
 
     return PaginatedResponse(
         items=[SecuredPartyResponse.model_validate(sp) for sp in items],
-        next_cursor=items[-1].id if has_more else None,
+        next_cursor=items[-1].id if items and has_more else None,
     )

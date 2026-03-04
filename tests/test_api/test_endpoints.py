@@ -149,6 +149,17 @@ async def test_search_secured_parties(client):
 
 @pytest.mark.integration
 @pytest.mark.asyncio
+async def test_list_filings_empty_result(client):
+    ac, _ = client
+    resp = await ac.get("/api/v1/filings?jurisdiction=ZZ")
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["items"] == []
+    assert data["next_cursor"] is None
+
+
+@pytest.mark.integration
+@pytest.mark.asyncio
 async def test_unified_search(client):
     ac, _ = client
     resp = await ac.get("/api/v1/search?q=SEARCHABLE")

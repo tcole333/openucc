@@ -35,5 +35,5 @@ async def search_debtors(
 
     return PaginatedResponse(
         items=[DebtorResponse.model_validate(d) for d in items],
-        next_cursor=items[-1].id if has_more else None,
+        next_cursor=items[-1].id if items and has_more else None,
     )
