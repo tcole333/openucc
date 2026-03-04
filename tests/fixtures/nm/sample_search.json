@@ -1,0 +1,29 @@
+{
+  "template": [],
+  "rows": {
+    "1": {
+      "TITLE": ["20231234567", ""],
+      "ID": 100,
+      "DEBTOR": "ACME CORPORATION - ALBUQUERQUE, NM",
+      "RECORD_NUM": "010417005",
+      "RECORD_TYPE": "Lien Initial",
+      "SEC_PARTY": "FIRST NATIONAL BANK - SANTA FE, NM",
+      "STATUS": "Active",
+      "FILING_DATE": "3/15/2023 10:30 AM",
+      "LAPSE_DATE": "3/15/2028 12:00 AM",
+      "PAGE_COUNT": 3
+    },
+    "2": {
+      "TITLE": ["20239876543", ""],
+      "ID": 200,
+      "DEBTOR": "BETA LLC - LAS CRUCES, NM",
+      "RECORD_NUM": "020518006",
+      "RECORD_TYPE": "Lien Initial",
+      "SEC_PARTY": "WELLS FARGO BANK - DENVER, CO",
+      "STATUS": "Terminated",
+      "FILING_DATE": "5/20/2023 2:15 PM",
+      "LAPSE_DATE": "",
+      "PAGE_COUNT": 2
+    }
+  }
+}

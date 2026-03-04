@@ -1,0 +1,20 @@
+{
+  "AMENDMENT_LIST": [
+    {
+      "AMENDMENT_TYPE": "Lien Amendment - Continuation",
+      "AMENDMENT_NUM": "20251234567B",
+      "AMENDMENT_DATE": "01/10/2025",
+      "AMENDMENT_ID": 150,
+      "DOWNLOAD_LINK": "/api/report/GetImageByNum/abc123"
+    },
+    {
+      "AMENDMENT_TYPE": "Lien Amendment - Termination",
+      "AMENDMENT_NUM": "20261234567C",
+      "AMENDMENT_DATE": "02/15/2026",
+      "AMENDMENT_ID": 151,
+      "DOWNLOAD_LINK": "/api/report/GetImageByNum/def456"
+    }
+  ],
+  "HISTORY_LIST": [],
+  "TEMPLATE": [{"label": "UCC Type", "id": "AMENDMENT_TYPE"}]
+}

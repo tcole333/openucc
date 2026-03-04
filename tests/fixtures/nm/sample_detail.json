@@ -1,0 +1,10 @@
+{
+  "DRAWER_DETAIL_LIST": [
+    {"LABEL": "Document Type", "VALUE": "Record Information"},
+    {"LABEL": "Record Number", "VALUE": "010417005"},
+    {"LABEL": "Debtor Name", "VALUE": "ACME CORPORATION"},
+    {"LABEL": "Debtor Address", "VALUE": "123 CENTRAL AVE\r\nSUITE 400\r\nALBUQUERQUE, NM 87102"},
+    {"LABEL": "Secured Party Name", "VALUE": "FIRST NATIONAL BANK"},
+    {"LABEL": "Secured Party Address", "VALUE": "456 PALACE AVE\r\nSANTA FE, NM 87501"}
+  ]
+}
