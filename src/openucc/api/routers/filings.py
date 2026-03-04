@@ -12,7 +12,7 @@ from openucc.db.models import Debtor, Filing, SecuredParty
 router = APIRouter(prefix="/filings", tags=["filings"])
 
 
-@router.get("", response_model=PaginatedResponse)
+@router.get("", response_model=PaginatedResponse[FilingListItem])
 async def list_filings(
     jurisdiction: str | None = None,
     status: str | None = None,

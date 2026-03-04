@@ -9,7 +9,7 @@ from openucc.db.models import Debtor, Filing
 router = APIRouter(prefix="/debtors", tags=["debtors"])
 
 
-@router.get("", response_model=PaginatedResponse)
+@router.get("", response_model=PaginatedResponse[DebtorResponse])
 async def search_debtors(
     q: str | None = Query(None, min_length=1, max_length=500),
     jurisdiction: str | None = None,

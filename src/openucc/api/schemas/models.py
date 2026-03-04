@@ -127,8 +127,8 @@ class JurisdictionResponse(BaseModel):
     model_config = {"from_attributes": True}
 
 
-class PaginatedResponse(BaseModel):
-    items: list
+class PaginatedResponse[T](BaseModel):
+    items: list[T]
     next_cursor: int | None = None
     total: int | None = None
 
