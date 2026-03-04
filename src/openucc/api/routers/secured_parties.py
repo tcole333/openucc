@@ -11,7 +11,7 @@ router = APIRouter(prefix="/secured-parties", tags=["secured-parties"])
 
 @router.get("", response_model=PaginatedResponse)
 async def search_secured_parties(
-    q: str | None = None,
+    q: str | None = Query(None, min_length=1, max_length=500),
     jurisdiction: str | None = None,
     cursor: int | None = Query(None),
     limit: int = Query(50, le=200),

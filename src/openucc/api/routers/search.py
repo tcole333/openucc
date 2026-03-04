@@ -11,7 +11,7 @@ router = APIRouter(prefix="/search", tags=["search"])
 
 @router.get("", response_model=list[SearchResult])
 async def unified_search(
-    q: str,
+    q: str = Query(min_length=1, max_length=500),
     jurisdiction: str | None = None,
     limit: int = Query(50, le=200),
     session: AsyncSession = Depends(get_session),
