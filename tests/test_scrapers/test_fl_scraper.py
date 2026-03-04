@@ -6,10 +6,7 @@ import pytest
 
 from openucc.scrapers.fl.scraper import (
     ACTION_MAP,
-    DEBTOR_FIELDS,
-    EVENT_FIELDS,
     FILING_FIELDS,
-    SECURED_FIELDS,
     STATUS_MAP,
     TYPE_MAP,
     FloridaScraper,

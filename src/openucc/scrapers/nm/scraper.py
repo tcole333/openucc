@@ -350,7 +350,7 @@ class NewMexicoScraper(BaseScraper):
             lapse_date=lapse_date,
             status=status,
             image_url=image_url,
-            source_url=f"https://enterprise.sos.nm.gov/search/ucc",
+            source_url="https://enterprise.sos.nm.gov/search/ucc",
             raw_data={"search": search_row, "detail": detail_data, "history": history_data},
             debtors=debtors,
             secured_parties=secured,

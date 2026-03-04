@@ -50,9 +50,10 @@ async def test_nm_parses_search_results(search_data, detail_data, history_data):
             return history_data
         return None
 
-    with patch.object(scraper, "_request", side_effect=mock_request):
-        with patch.object(scraper, "close", new_callable=AsyncMock):
-            filings = [f async for f in scraper.fetch_all()]
+    with patch.object(scraper, "_request", side_effect=mock_request), patch.object(
+        scraper, "close", new_callable=AsyncMock
+    ):
+        filings = [f async for f in scraper.fetch_all()]
 
     assert len(filings) == 2
 
@@ -122,9 +123,10 @@ async def test_nm_deduplicates_across_searches(search_data, detail_data, history
             return history_data
         return None
 
-    with patch.object(scraper, "_request", side_effect=mock_request):
-        with patch.object(scraper, "close", new_callable=AsyncMock):
-            filings = [f async for f in scraper.fetch_all()]
+    with patch.object(scraper, "_request", side_effect=mock_request), patch.object(
+        scraper, "close", new_callable=AsyncMock
+    ):
+        filings = [f async for f in scraper.fetch_all()]
 
     # Even though 36 prefixes * 2 rows = 72 raw results,
     # dedup by record_num should yield only 2 unique filings
