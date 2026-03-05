@@ -1,0 +1,63 @@
+{
+  "template": [
+    {
+      "label": "File Number",
+      "id": "TITLE",
+      "sortable": null
+    },
+    {
+      "label": "Debtor",
+      "id": "DEBTOR",
+      "sortable": null
+    },
+    {
+      "label": "Filing Type",
+      "id": "RECORD_TYPE",
+      "sortable": null
+    },
+    {
+      "label": "Secured Party",
+      "id": "SEC_PARTY",
+      "sortable": null
+    },
+    {
+      "label": "Status",
+      "id": "STATUS",
+      "sortable": null
+    },
+    {
+      "label": "Filing Date",
+      "id": "FILING_DATE",
+      "sortable": null
+    },
+    {
+      "label": "Lapse Date",
+      "id": "LAPSE_DATE",
+      "sortable": null
+    },
+    {
+      "label": "Page Count",
+      "id": "PAGE_COUNT",
+      "sortable": null
+    }
+  ],
+  "rows": {
+    "1414834": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "9726012337-3",
+        ""
+      ],
+      "ID": 1414834,
+      "DEBTOR": "STAMM AND SONS FARM/RANCH, LLC - BENKELMAN, NE",
+      "RECORD_NUM": "9726012337-3",
+      "UCC_RECORD_ID": 605679,
+      "RECORD_TYPE": "UCC Financing Statement",
+      "SEC_PARTY": "CNH INDUSTRIAL CAPITAL AMERICA LLC - RACINE, WI",
+      "STATUS": "Active",
+      "FILING_DATE": "01/01/2026",
+      "LAPSE_DATE": "01/01/2031",
+      "PAGE_COUNT": 1
+    }
+  }
+}

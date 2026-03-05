@@ -1,0 +1,63 @@
+{
+  "template": [
+    {
+      "label": "File Number",
+      "id": "TITLE",
+      "sortable": null
+    },
+    {
+      "label": "Debtor",
+      "id": "DEBTOR",
+      "sortable": null
+    },
+    {
+      "label": "Filing Type",
+      "id": "RECORD_TYPE",
+      "sortable": null
+    },
+    {
+      "label": "Secured Party",
+      "id": "SEC_PARTY",
+      "sortable": null
+    },
+    {
+      "label": "Status",
+      "id": "STATUS",
+      "sortable": null
+    },
+    {
+      "label": "Filing Date",
+      "id": "FILING_DATE",
+      "sortable": null
+    },
+    {
+      "label": "Lapse Date",
+      "id": "LAPSE_DATE",
+      "sortable": null
+    },
+    {
+      "label": "Page Count",
+      "id": "PAGE_COUNT",
+      "sortable": null
+    }
+  ],
+  "rows": {
+    "2262": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "9909586839-9",
+        ""
+      ],
+      "ID": 2262,
+      "DEBTOR": "DEAN SMITH FARMS, INC. - BRUNSWICK,, NE",
+      "RECORD_NUM": "9909586839-9",
+      "UCC_RECORD_ID": 122,
+      "RECORD_TYPE": "UCC Financing Statement",
+      "SEC_PARTY": "PINNACLE BANK - NELIGH - NELIGH, NE",
+      "STATUS": "Active",
+      "FILING_DATE": "02/12/2009",
+      "LAPSE_DATE": "02/12/2029",
+      "PAGE_COUNT": 2
+    }
+  }
+}

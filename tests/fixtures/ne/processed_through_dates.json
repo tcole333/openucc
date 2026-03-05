@@ -1,0 +1,86 @@
+[
+  {
+    "ProcessedThroughDateId": 16901,
+    "Name": "Business Filings",
+    "AppSettingBypassName": "BusinessProcessedThroughDate",
+    "Date": null,
+    "ProcessedThroughDateTypeId": 3,
+    "OffsetDays": null,
+    "SourceTypeId": 169,
+    "ImagePageTypes": [],
+    "IsActive": true,
+    "LastModifiedDate": "2024-02-07T00:00:00",
+    "LastModifiedByName": "System User"
+  },
+  {
+    "ProcessedThroughDateId": 51301,
+    "Name": "Payments",
+    "AppSettingBypassName": "PaymentProcessedThroughDate",
+    "Date": null,
+    "ProcessedThroughDateTypeId": 3,
+    "OffsetDays": null,
+    "SourceTypeId": 513,
+    "ImagePageTypes": [],
+    "IsActive": true,
+    "LastModifiedDate": "2024-02-07T00:00:00",
+    "LastModifiedByName": "System User"
+  },
+  {
+    "ProcessedThroughDateId": 72001,
+    "Name": "Apostille Filings",
+    "AppSettingBypassName": "ApostilleProcessedThroughDate",
+    "Date": null,
+    "ProcessedThroughDateTypeId": 2,
+    "OffsetDays": 0,
+    "SourceTypeId": 720,
+    "ImagePageTypes": [],
+    "IsActive": true,
+    "LastModifiedDate": "2025-10-15T11:12:09.7202582",
+    "LastModifiedByName": "Kenneth Schumacher"
+  },
+  {
+    "ProcessedThroughDateId": 81101,
+    "Name": "Trademark Filings",
+    "AppSettingBypassName": "TrademarkProcessedThroughDate",
+    "Date": null,
+    "ProcessedThroughDateTypeId": 3,
+    "OffsetDays": null,
+    "SourceTypeId": 811,
+    "ImagePageTypes": [],
+    "IsActive": true,
+    "LastModifiedDate": "2024-02-07T00:00:00",
+    "LastModifiedByName": "System User"
+  },
+  {
+    "ProcessedThroughDateId": 85101,
+    "Name": "Notary Filings",
+    "AppSettingBypassName": "NotaryProcessedThroughDate",
+    "Date": null,
+    "ProcessedThroughDateTypeId": 2,
+    "OffsetDays": 0,
+    "SourceTypeId": 851,
+    "ImagePageTypes": [],
+    "IsActive": true,
+    "LastModifiedDate": "2025-10-15T11:12:14.3048918",
+    "LastModifiedByName": "Kenneth Schumacher"
+  },
+  {
+    "ProcessedThroughDateId": 200001,
+    "Name": "Lien Filings",
+    "AppSettingBypassName": "LienProcessedThroughDate",
+    "Date": "2026-03-02T00:00:00",
+    "ProcessedThroughDateTypeId": 2,
+    "OffsetDays": 0,
+    "SourceTypeId": 2000,
+    "ImagePageTypes": [
+      1,
+      4,
+      8,
+      213,
+      214
+    ],
+    "IsActive": true,
+    "LastModifiedDate": "2026-03-05T00:01:00.5019426",
+    "LastModifiedByName": "System User"
+  }
+]

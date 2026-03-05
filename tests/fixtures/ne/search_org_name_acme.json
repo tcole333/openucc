@@ -1,0 +1,403 @@
+{
+  "template": [
+    {
+      "label": "File Number",
+      "id": "TITLE",
+      "sortable": null
+    },
+    {
+      "label": "Debtor",
+      "id": "DEBTOR",
+      "sortable": null
+    },
+    {
+      "label": "Filing Type",
+      "id": "RECORD_TYPE",
+      "sortable": null
+    },
+    {
+      "label": "Secured Party",
+      "id": "SEC_PARTY",
+      "sortable": null
+    },
+    {
+      "label": "Status",
+      "id": "STATUS",
+      "sortable": null
+    },
+    {
+      "label": "Filing Date",
+      "id": "FILING_DATE",
+      "sortable": null
+    },
+    {
+      "label": "Lapse Date",
+      "id": "LAPSE_DATE",
+      "sortable": null
+    },
+    {
+      "label": "Page Count",
+      "id": "PAGE_COUNT",
+      "sortable": null
+    }
+  ],
+  "rows": {
+    "124544": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "9807350274-1",
+        ""
+      ],
+      "ID": 124544,
+      "DEBTOR": "ACME EQUIPMENT & RENTAL - MONROE, NE",
+      "RECORD_NUM": "9807350274-1",
+      "UCC_RECORD_ID": 47826,
+      "RECORD_TYPE": "UCC Financing Statement",
+      "SEC_PARTY": "THAYER COUNTY BANK - HEBRON, NE",
+      "STATUS": "Active",
+      "FILING_DATE": "06/26/2007",
+      "LAPSE_DATE": "06/26/2027",
+      "PAGE_COUNT": 1
+    },
+    "175745": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "9808388722-8",
+        ""
+      ],
+      "ID": 175745,
+      "DEBTOR": "ACME EQUIPMENT & RENTAL - MONROE, NE",
+      "RECORD_NUM": "9808388722-8",
+      "UCC_RECORD_ID": 84542,
+      "RECORD_TYPE": "UCC Financing Statement",
+      "SEC_PARTY": "THAYER COUNTY BANK - HEBRON, NE",
+      "STATUS": "Active",
+      "FILING_DATE": "03/19/2008",
+      "LAPSE_DATE": "03/19/2028",
+      "PAGE_COUNT": 1
+    },
+    "196896": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "9803161644-9",
+        ""
+      ],
+      "ID": 196896,
+      "DEBTOR": "ACME EQUIPMENT & RENTAL - MONROE, NE",
+      "RECORD_NUM": "9803161644-9",
+      "UCC_RECORD_ID": 99546,
+      "RECORD_TYPE": "UCC Financing Statement",
+      "SEC_PARTY": "THAYER COUNTY BANK - HEBRON, NE",
+      "STATUS": "Active",
+      "FILING_DATE": "04/23/2003",
+      "LAPSE_DATE": "04/23/2028",
+      "PAGE_COUNT": 1
+    },
+    "196927": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "9803161646-3",
+        ""
+      ],
+      "ID": 196927,
+      "DEBTOR": "ACME EQUIPMENT & RENTAL - MONROE, NE",
+      "RECORD_NUM": "9803161646-3",
+      "UCC_RECORD_ID": 99553,
+      "RECORD_TYPE": "UCC Financing Statement",
+      "SEC_PARTY": "THAYER COUNTY BANK - HEBRON, NE",
+      "STATUS": "Active",
+      "FILING_DATE": "04/23/2003",
+      "LAPSE_DATE": "04/23/2028",
+      "PAGE_COUNT": 1
+    },
+    "203545": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "9803164099-5",
+        ""
+      ],
+      "ID": 203545,
+      "DEBTOR": "NELSON, K. C. - MONROE, NE",
+      "RECORD_NUM": "9803164099-5",
+      "UCC_RECORD_ID": 100440,
+      "RECORD_TYPE": "UCC Financing Statement",
+      "SEC_PARTY": "THAYER COUNTY BANK - HEBRON, NE",
+      "STATUS": "Active",
+      "FILING_DATE": "05/16/2003",
+      "LAPSE_DATE": "05/16/2028",
+      "PAGE_COUNT": 1
+    },
+    "232508": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "9804201966-2",
+        ""
+      ],
+      "ID": 232508,
+      "DEBTOR": "ACME EQUIPMENT & RENTAL - MONROE, NE",
+      "RECORD_NUM": "9804201966-2",
+      "UCC_RECORD_ID": 120245,
+      "RECORD_TYPE": "UCC Financing Statement",
+      "SEC_PARTY": "THAYER COUNTY BANK - HEBRON, NE",
+      "STATUS": "Active",
+      "FILING_DATE": "06/02/2004",
+      "LAPSE_DATE": "06/02/2029",
+      "PAGE_COUNT": 1
+    },
+    "248308": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "9805246801-9",
+        ""
+      ],
+      "ID": 248308,
+      "DEBTOR": "ACME EQUIPMENT  AND  RENTAL - MONROE, NE",
+      "RECORD_NUM": "9805246801-9",
+      "UCC_RECORD_ID": 128521,
+      "RECORD_TYPE": "UCC Financing Statement",
+      "SEC_PARTY": "THAYER COUNTY BANK - HEBRON, NE",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "05/17/2005",
+      "LAPSE_DATE": "05/17/2025",
+      "PAGE_COUNT": 2
+    },
+    "796165": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "9719092651-1",
+        ""
+      ],
+      "ID": 796165,
+      "DEBTOR": "ACME CONCRETE FOUNDATIONS, INC. - GRETNA, NE",
+      "RECORD_NUM": "9719092651-1",
+      "UCC_RECORD_ID": 352795,
+      "RECORD_TYPE": "UCC Financing Statement",
+      "SEC_PARTY": "BB&T COMMERCIAL EQUIPMENT CAPITAL CORP. - MALVERN, PA",
+      "STATUS": "Active",
+      "FILING_DATE": "02/19/2019",
+      "LAPSE_DATE": "02/19/2029",
+      "PAGE_COUNT": 2
+    },
+    "987864": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "9721256493-8",
+        ""
+      ],
+      "ID": 987864,
+      "DEBTOR": "ACME CONCRETE FOUNDATIONS, INC. - GRETNA, NE",
+      "RECORD_NUM": "9721256493-8",
+      "UCC_RECORD_ID": 437168,
+      "RECORD_TYPE": "UCC Financing Statement",
+      "SEC_PARTY": "TAKEUCHI FINANCIAL SERVICES, A PROGRAM OF BANK OF THE WEST - TEMPE, AZ",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "03/03/2021",
+      "LAPSE_DATE": "03/03/2026",
+      "PAGE_COUNT": 1
+    },
+    "994018": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "9821261545-8",
+        ""
+      ],
+      "ID": 994018,
+      "DEBTOR": "ACME CONCRETE FOUNDATIONS, INC. - GRETNA, NE",
+      "RECORD_NUM": "9821261545-8",
+      "UCC_RECORD_ID": 439704,
+      "RECORD_TYPE": "UCC Financing Statement",
+      "SEC_PARTY": "CNH INDUSTRIAL CAPITAL AMERICA LLC - RACINE, WI",
+      "STATUS": "Active",
+      "FILING_DATE": "03/24/2021",
+      "LAPSE_DATE": "03/24/2026",
+      "PAGE_COUNT": 1
+    },
+    "1016716": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "9821279960-8",
+        ""
+      ],
+      "ID": 1016716,
+      "DEBTOR": "ACME CONCRETE FOUNDATIONS, INC. - GRETNA, NE",
+      "RECORD_NUM": "9821279960-8",
+      "UCC_RECORD_ID": 449233,
+      "RECORD_TYPE": "UCC Financing Statement",
+      "SEC_PARTY": "JOHN DEERE CONSTRUCTION & FORESTRY COMPANY - JOHNSTON, IA",
+      "STATUS": "Active",
+      "FILING_DATE": "06/15/2021",
+      "LAPSE_DATE": "06/15/2026",
+      "PAGE_COUNT": 1
+    },
+    "1039883": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "9721297680-4",
+        ""
+      ],
+      "ID": 1039883,
+      "DEBTOR": "ACME THERAPEUTIC CENTER, P.C. - HASTINGS, NE",
+      "RECORD_NUM": "9721297680-4",
+      "UCC_RECORD_ID": 459094,
+      "RECORD_TYPE": "UCC Financing Statement",
+      "SEC_PARTY": "MCKESSON CORPORATION, FOR ITSELF AND AS COLLATERAL AGENT FOR EACH OF ITS AFFILIATES - JACKSONVILLE, FL",
+      "STATUS": "Active",
+      "FILING_DATE": "09/17/2021",
+      "LAPSE_DATE": "09/17/2026",
+      "PAGE_COUNT": 1
+    },
+    "1043883": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "9821301040-7",
+        ""
+      ],
+      "ID": 1043883,
+      "DEBTOR": "ACME THERAPEUTIC CENTER, P.C. - HASTINGS, NE",
+      "RECORD_NUM": "9816927028-6",
+      "UCC_RECORD_ID": 76822,
+      "RECORD_TYPE": "Amendment",
+      "SEC_PARTY": "",
+      "STATUS": "Active",
+      "FILING_DATE": "10/04/2021",
+      "LAPSE_DATE": "07/27/2026",
+      "PAGE_COUNT": 1
+    },
+    "1095757": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "9722344199-3",
+        ""
+      ],
+      "ID": 1095757,
+      "DEBTOR": "ACME CONCRETE FOUNDATIONS, INC - OMAHA, NE",
+      "RECORD_NUM": "9722344199-3",
+      "UCC_RECORD_ID": 481953,
+      "RECORD_TYPE": "UCC Financing Statement",
+      "SEC_PARTY": "U.S. SMALL BUSINESS ADMINISTRATION - EL PASO, TX",
+      "STATUS": "Active",
+      "FILING_DATE": "04/12/2022",
+      "LAPSE_DATE": "04/12/2027",
+      "PAGE_COUNT": 1
+    },
+    "1119208": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "9822362624-0",
+        ""
+      ],
+      "ID": 1119208,
+      "DEBTOR": "ACME CONCRETE FOUNDATIONS, INC. - GRETNA, NE",
+      "RECORD_NUM": "9822362624-0",
+      "UCC_RECORD_ID": 491838,
+      "RECORD_TYPE": "UCC Financing Statement",
+      "SEC_PARTY": "F&M BANK - GRETNA, NE",
+      "STATUS": "Active",
+      "FILING_DATE": "07/19/2022",
+      "LAPSE_DATE": "07/19/2027",
+      "PAGE_COUNT": 2
+    },
+    "1182540": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "9723416042-1",
+        ""
+      ],
+      "ID": 1182540,
+      "DEBTOR": "ACME TRUCKING - NORFOLK, NE",
+      "RECORD_NUM": "9723416042-1",
+      "UCC_RECORD_ID": 516101,
+      "RECORD_TYPE": "UCC Financing Statement",
+      "SEC_PARTY": "SMART FREIGHT FUNDING LLC - OMAHA, NE",
+      "STATUS": "Active",
+      "FILING_DATE": "04/11/2023",
+      "LAPSE_DATE": "04/11/2028",
+      "PAGE_COUNT": 1
+    },
+    "1236727": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "9823463633-3",
+        ""
+      ],
+      "ID": 1236727,
+      "DEBTOR": "ACME BEHAVIORAL HEALTH, P.C. - HASTINGS, NE",
+      "RECORD_NUM": "9823463633-3",
+      "UCC_RECORD_ID": 537501,
+      "RECORD_TYPE": "UCC Financing Statement",
+      "SEC_PARTY": "FIVE POINTS BANK OF HASTINGS - HASTINGS, NE",
+      "STATUS": "Active",
+      "FILING_DATE": "12/04/2023",
+      "LAPSE_DATE": "12/04/2028",
+      "PAGE_COUNT": 2
+    },
+    "1239996": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "9723466555-8",
+        ""
+      ],
+      "ID": 1239996,
+      "DEBTOR": "ACME CONCRETE FOUNDATIONS, INC. - GRETNA, NE",
+      "RECORD_NUM": "9723466555-8",
+      "UCC_RECORD_ID": 538854,
+      "RECORD_TYPE": "UCC Financing Statement",
+      "SEC_PARTY": "KLC FINANCIAL, LLC - MINNETONKA, MN",
+      "STATUS": "Active",
+      "FILING_DATE": "12/18/2023",
+      "LAPSE_DATE": "12/18/2028",
+      "PAGE_COUNT": 1
+    },
+    "1329551": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "9725546018-1",
+        ""
+      ],
+      "ID": 1329551,
+      "DEBTOR": "ACME CONCRETE FOUNDATIONS, INC. - GRETNA, NE",
+      "RECORD_NUM": "9725546018-1",
+      "UCC_RECORD_ID": 574990,
+      "RECORD_TYPE": "UCC Financing Statement",
+      "SEC_PARTY": "KUBOTA CREDIT CORPORATION, U.S.A. - GRAPEVINE, TX",
+      "STATUS": "Active",
+      "FILING_DATE": "01/21/2025",
+      "LAPSE_DATE": "01/21/2030",
+      "PAGE_COUNT": 1
+    },
+    "1367661": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "9725579777-8",
+        ""
+      ],
+      "ID": 1367661,
+      "DEBTOR": "ACME HOME SERVICES, LLC - OMAHA, NE",
+      "RECORD_NUM": "9725579777-8",
+      "UCC_RECORD_ID": 588816,
+      "RECORD_TYPE": "UCC Financing Statement",
+      "SEC_PARTY": "TREE LINE CAPITAL AGENT, LLC, AS COLLATERAL AGENT - SAN FRANCISCO, CA",
+      "STATUS": "Active",
+      "FILING_DATE": "06/20/2025",
+      "LAPSE_DATE": "06/20/2030",
+      "PAGE_COUNT": 1
+    },
+    "1422695": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "2601027269-3",
+        ""
+      ],
+      "ID": 1422695,
+      "DEBTOR": "ACME TRUCKING - NORFOLK, NE",
+      "RECORD_NUM": "2601027269-3",
+      "UCC_RECORD_ID": 609243,
+      "RECORD_TYPE": "Notice of State Tax Lien",
+      "SEC_PARTY": "NEBRASKA DEPARTMENT OF REVENUE - LINCOLN, NE",
+      "STATUS": "Active",
+      "FILING_DATE": "01/27/2026",
+      "LAPSE_DATE": "01/27/2036",
+      "PAGE_COUNT": 1
+    }
+  }
+}

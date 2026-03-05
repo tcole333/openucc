@@ -1,0 +1,518 @@
+[
+  {
+    "SourceTypeConfigId": 10,
+    "SourceTypeId": 0,
+    "IsActive": true,
+    "DisplayInMyRecord": false,
+    "DisplayInMyWorkQueue": false,
+    "DisplayInForms": false,
+    "DisplayInFormsManager": false,
+    "DisplayInSettings": true,
+    "myWorkQueueDescription": null,
+    "myRecordsDescription": null,
+    "component": "All",
+    "label": "All",
+    "parameter": "all",
+    "HideRecordUserManagment": true,
+    "PublicSearchSettings": null,
+    "ServerWebSearchDescription": true,
+    "AllowedRoutes": null
+  },
+  {
+    "SourceTypeConfigId": 4,
+    "SourceTypeId": 720,
+    "IsActive": true,
+    "DisplayInMyRecord": false,
+    "DisplayInMyWorkQueue": true,
+    "DisplayInForms": true,
+    "DisplayInFormsManager": true,
+    "DisplayInSettings": false,
+    "myWorkQueueDescription": null,
+    "myRecordsDescription": null,
+    "component": "Apostille",
+    "label": "Apostille",
+    "parameter": "apostille",
+    "HideRecordUserManagment": true,
+    "PublicSearchSettings": null,
+    "ServerWebSearchDescription": true,
+    "AllowedRoutes": null
+  },
+  {
+    "SourceTypeConfigId": 20,
+    "SourceTypeId": 1999,
+    "IsActive": true,
+    "DisplayInMyRecord": false,
+    "DisplayInMyWorkQueue": false,
+    "DisplayInForms": false,
+    "DisplayInFormsManager": false,
+    "DisplayInSettings": false,
+    "myWorkQueueDescription": "",
+    "myRecordsDescription": "",
+    "component": "FarmBill",
+    "label": "Buyers Report",
+    "parameter": "FarmBill",
+    "HideRecordUserManagment": true,
+    "PublicSearchSettings": {
+      "Enabled": false,
+      "SearchPlaceholder": "Search by Debtor",
+      "SearchTitle": "Farm Bill Search",
+      "MinimumSearchCharacters": "0",
+      "SearchRequirements": "if (values.FarmProductIds.length > 0) {\r\n                                         return true;\r\n                                        }\r\n                                        if (values.FarmProductYears.length > 0) {\r\n                                          return true;\r\n                                        }\r\n                                        if (values.County.length > 0) {\r\n                                          return true;\r\n                                        }\r\n                                        if (search.length >= 2) {\r\n                                          return true;\r\n                                        }",
+      "AllowEmptySearch": false,
+      "ForceNumericalSearch": false,
+      "Parameters": [
+        {
+          "id": 2009,
+          "Name": "FarmProductIds",
+          "Type": "ServerMultiComplete",
+          "Label": "Product Code Name(s)",
+          "suffix": null,
+          "required": null,
+          "optionsSrc": "FarmProductsWithAll",
+          "getProps": "return {includeAllOption: true}",
+          "overrideSubOptionsSrcFromParameterName": null,
+          "defaultValue": "[]",
+          "Options": []
+        },
+        {
+          "id": 2010,
+          "Name": "FarmProductYears",
+          "Type": "ServerMultiComplete",
+          "Label": "Product Year or Range of Year(s)",
+          "suffix": null,
+          "required": null,
+          "optionsSrc": "FarmProductYears",
+          "getProps": "",
+          "overrideSubOptionsSrcFromParameterName": null,
+          "defaultValue": "[]",
+          "Options": []
+        },
+        {
+          "id": 2011,
+          "Name": "County",
+          "Type": "ServerMultiComplete",
+          "Label": "County",
+          "suffix": null,
+          "required": null,
+          "optionsSrc": "CountiesWithAll",
+          "getProps": "return {includeAllOption: true}",
+          "overrideSubOptionsSrcFromParameterName": "State",
+          "defaultValue": "[]",
+          "Options": []
+        },
+        {
+          "id": 2014,
+          "Name": "UinIdSearch",
+          "Type": "checkbox",
+          "Label": "UIN Search",
+          "suffix": null,
+          "required": null,
+          "optionsSrc": null,
+          "getProps": "",
+          "overrideSubOptionsSrcFromParameterName": null,
+          "defaultValue": false,
+          "Options": null
+        }
+      ]
+    },
+    "ServerWebSearchDescription": true,
+    "AllowedRoutes": null
+  },
+  {
+    "SourceTypeConfigId": 869,
+    "SourceTypeId": 869,
+    "IsActive": true,
+    "DisplayInMyRecord": false,
+    "DisplayInMyWorkQueue": false,
+    "DisplayInForms": false,
+    "DisplayInFormsManager": true,
+    "DisplayInSettings": false,
+    "myWorkQueueDescription": null,
+    "myRecordsDescription": null,
+    "component": "DataRequests",
+    "label": "Data Requests",
+    "parameter": "dataRequests",
+    "HideRecordUserManagment": true,
+    "PublicSearchSettings": null,
+    "ServerWebSearchDescription": true,
+    "AllowedRoutes": null
+  },
+  {
+    "SourceTypeConfigId": 12,
+    "SourceTypeId": 513,
+    "IsActive": true,
+    "DisplayInMyRecord": false,
+    "DisplayInMyWorkQueue": false,
+    "DisplayInForms": false,
+    "DisplayInFormsManager": false,
+    "DisplayInSettings": true,
+    "myWorkQueueDescription": null,
+    "myRecordsDescription": null,
+    "component": "Fiscal",
+    "label": "Fiscal",
+    "parameter": "fiscal",
+    "HideRecordUserManagment": true,
+    "PublicSearchSettings": null,
+    "ServerWebSearchDescription": true,
+    "AllowedRoutes": null
+  },
+  {
+    "SourceTypeConfigId": 11,
+    "SourceTypeId": 0,
+    "IsActive": true,
+    "DisplayInMyRecord": false,
+    "DisplayInMyWorkQueue": false,
+    "DisplayInForms": false,
+    "DisplayInFormsManager": false,
+    "DisplayInSettings": true,
+    "myWorkQueueDescription": null,
+    "myRecordsDescription": null,
+    "component": "General",
+    "label": "General",
+    "parameter": "general",
+    "HideRecordUserManagment": true,
+    "PublicSearchSettings": null,
+    "ServerWebSearchDescription": true,
+    "AllowedRoutes": null
+  },
+  {
+    "SourceTypeConfigId": 8,
+    "SourceTypeId": 2001,
+    "IsActive": true,
+    "DisplayInMyRecord": false,
+    "DisplayInMyWorkQueue": true,
+    "DisplayInForms": true,
+    "DisplayInFormsManager": true,
+    "DisplayInSettings": false,
+    "myWorkQueueDescription": "Records will appear in this queue for two months following the listed status date.",
+    "myRecordsDescription": "",
+    "component": "copies",
+    "label": "Information Request",
+    "parameter": "uccInfoRequest",
+    "HideRecordUserManagment": true,
+    "PublicSearchSettings": null,
+    "ServerWebSearchDescription": true,
+    "AllowedRoutes": null
+  },
+  {
+    "SourceTypeConfigId": 2,
+    "SourceTypeId": 1999,
+    "IsActive": true,
+    "DisplayInMyRecord": true,
+    "DisplayInMyWorkQueue": true,
+    "DisplayInForms": true,
+    "DisplayInFormsManager": true,
+    "DisplayInSettings": true,
+    "myWorkQueueDescription": "Records will appear in this queue for two months following the listed status date.",
+    "myRecordsDescription": "Records will appear in this list until the listed lapse date.",
+    "component": "UCC",
+    "label": "Lien",
+    "parameter": "ucc",
+    "HideRecordUserManagment": true,
+    "PublicSearchSettings": {
+      "Enabled": true,
+      "SearchPlaceholder": "Search by number or use Advanced below",
+      "SearchTitle": "Lien",
+      "MinimumSearchCharacters": "2",
+      "SearchRequirements": "if (values.SearchType === 'Debtor' || values.SearchType === 'SecuredParty') {\r\n                                        const validityChecks = [];\r\n\r\n                                        if (search !== '') {\r\n                                          validityChecks.push(true);\r\n                                        }\r\n\r\n                                        if (+values.NameTypeId === 1 && values.IndividualName) {\r\n                                          if (values.IndividualName.FIRST_NAME !== '' && values.IndividualName.LAST_NAME !== '') {\r\n                                            if (values.IndividualName.FIRST_NAME.length >= 1 && values.IndividualName.LAST_NAME.length >= 1) {\r\n                                               validityChecks.push(true);\r\n                                            } else {\r\n                                              validityChecks.push(false);\r\n                                            }\r\n                                          }\r\n                                        }\r\n\r\n                                        if (+values.NameTypeId === 2 && values.OrganizationName !== '') {\r\n                                          if (values.OrganizationName.length >= 2) {\r\n                                             validityChecks.push(true);\r\n                                          } else {\r\n                                            validityChecks.push(false);\r\n                                          }\r\n                                        }\r\n\r\n                                        if (validityChecks.length > 0) {\r\n                                          return validityChecks.every(x => x);\r\n                                        } else {\r\n                                          return false;\r\n                                        }\r\n                                        } else if (search !== '') {\r\n                                         return true;\r\n                                        }",
+      "AllowEmptySearch": false,
+      "ForceNumericalSearch": false,
+      "Parameters": [
+        {
+          "id": 2001,
+          "Name": "SearchType",
+          "Type": "radio",
+          "Label": "Search Type",
+          "suffix": null,
+          "required": null,
+          "optionsSrc": null,
+          "getProps": null,
+          "overrideSubOptionsSrcFromParameterName": null,
+          "defaultValue": "UCCNum",
+          "Options": [
+            {
+              "value": "UCCNum",
+              "label": "Lien Number Search"
+            }
+          ]
+        },
+        {
+          "id": 2002,
+          "Name": "NameTypeId",
+          "Type": "radio",
+          "Label": "Name Type",
+          "suffix": null,
+          "required": null,
+          "optionsSrc": null,
+          "getProps": "return { visible: values.SearchType != \"UCCNum\"}",
+          "overrideSubOptionsSrcFromParameterName": null,
+          "defaultValue": 1,
+          "Options": [
+            {
+              "value": 1,
+              "label": "Individual Name"
+            },
+            {
+              "value": 2,
+              "label": "Organization Name"
+            }
+          ]
+        },
+        {
+          "id": 2003,
+          "Name": "IndividualName",
+          "Type": "FullName",
+          "Label": "Individual Name",
+          "suffix": true,
+          "required": true,
+          "optionsSrc": null,
+          "getProps": "return { visible: +values.NameTypeId === 1 && values.SearchType != \"UCCNum\" }",
+          "overrideSubOptionsSrcFromParameterName": null,
+          "defaultValue": {
+            "FIRST_NAME": "",
+            "MIDDLE_NAME": "",
+            "LAST_NAME": "",
+            "SUFFIX": ""
+          },
+          "Options": null
+        },
+        {
+          "id": 2004,
+          "Name": "OrganizationName",
+          "Type": "text",
+          "Label": "Organization Name",
+          "suffix": null,
+          "required": true,
+          "optionsSrc": null,
+          "getProps": "return { visible: +values.NameTypeId === 2 && values.SearchType != \"UCCNum\" }",
+          "overrideSubOptionsSrcFromParameterName": null,
+          "defaultValue": "",
+          "Options": null
+        },
+        {
+          "id": 2005,
+          "Name": "SearchCity",
+          "Type": "text",
+          "Label": "City",
+          "suffix": null,
+          "required": null,
+          "optionsSrc": null,
+          "getProps": "return {visible: values.SearchType != \"UCCNum\"}",
+          "overrideSubOptionsSrcFromParameterName": null,
+          "defaultValue": "",
+          "Options": null
+        },
+        {
+          "id": 2006,
+          "Name": "SearchState",
+          "Type": "serverSelect",
+          "Label": "State",
+          "suffix": null,
+          "required": null,
+          "optionsSrc": "StateAbbr",
+          "getProps": "return {visible: values.SearchType != \"UCCNum\"}",
+          "overrideSubOptionsSrcFromParameterName": null,
+          "defaultValue": "",
+          "Options": null
+        },
+        {
+          "id": 2007,
+          "Name": "FilingDate",
+          "Type": "dateRange",
+          "Label": "Filing Date",
+          "suffix": null,
+          "required": null,
+          "optionsSrc": null,
+          "getProps": "return {visible: values.SearchType != \"UCCNum\"}",
+          "overrideSubOptionsSrcFromParameterName": null,
+          "defaultValue": {
+            "start": null,
+            "end": null
+          },
+          "Options": null
+        },
+        {
+          "id": 2008,
+          "Name": "SearchLapsed",
+          "Type": "checkbox",
+          "Label": "Include lapsed records in search response",
+          "suffix": null,
+          "required": null,
+          "optionsSrc": null,
+          "getProps": "return {visible: values.SearchType != \"UCCNum\"}",
+          "overrideSubOptionsSrcFromParameterName": null,
+          "defaultValue": true,
+          "Options": null
+        }
+      ]
+    },
+    "ServerWebSearchDescription": true,
+    "AllowedRoutes": null
+  },
+  {
+    "SourceTypeConfigId": 1,
+    "SourceTypeId": 850,
+    "IsActive": true,
+    "DisplayInMyRecord": true,
+    "DisplayInMyWorkQueue": true,
+    "DisplayInForms": true,
+    "DisplayInFormsManager": true,
+    "DisplayInSettings": true,
+    "myWorkQueueDescription": null,
+    "myRecordsDescription": null,
+    "component": "notary",
+    "label": "Notary",
+    "parameter": "notary",
+    "HideRecordUserManagment": true,
+    "PublicSearchSettings": {
+      "Enabled": true,
+      "SearchPlaceholder": "Search by name or commission number",
+      "SearchTitle": "Notarial Officer",
+      "MinimumSearchCharacters": "2",
+      "SearchRequirements": null,
+      "AllowEmptySearch": false,
+      "ForceNumericalSearch": false,
+      "Parameters": [
+        {
+          "id": 1,
+          "Name": "TypeOfSearch",
+          "Type": "radio",
+          "Label": "",
+          "suffix": null,
+          "required": null,
+          "optionsSrc": null,
+          "getProps": null,
+          "overrideSubOptionsSrcFromParameterName": null,
+          "defaultValue": 2,
+          "Options": [
+            {
+              "value": 1,
+              "label": "Starts with"
+            },
+            {
+              "value": 2,
+              "label": "Contains"
+            },
+            {
+              "value": 3,
+              "label": "Exact"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "Name": "ActiveOnly",
+          "Type": "checkbox",
+          "Label": "Active Notarial Officer only",
+          "suffix": null,
+          "required": null,
+          "optionsSrc": null,
+          "getProps": null,
+          "overrideSubOptionsSrcFromParameterName": null,
+          "defaultValue": false,
+          "Options": null
+        },
+        {
+          "id": 3,
+          "Name": "City",
+          "Type": "text",
+          "Label": "City",
+          "suffix": null,
+          "required": null,
+          "optionsSrc": null,
+          "getProps": null,
+          "overrideSubOptionsSrcFromParameterName": null,
+          "defaultValue": "",
+          "Options": null
+        },
+        {
+          "id": 4,
+          "Name": "Title",
+          "Type": "select",
+          "Label": "Title",
+          "suffix": null,
+          "required": null,
+          "optionsSrc": null,
+          "getProps": null,
+          "overrideSubOptionsSrcFromParameterName": null,
+          "defaultValue": 0,
+          "Options": [
+            {
+              "value": 0,
+              "label": "None"
+            },
+            {
+              "value": -1,
+              "label": "Notary Public"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "Name": "ServiceType",
+          "Type": "select",
+          "Label": "Service Type",
+          "suffix": null,
+          "required": null,
+          "optionsSrc": null,
+          "getProps": null,
+          "overrideSubOptionsSrcFromParameterName": null,
+          "defaultValue": 0,
+          "Options": [
+            {
+              "value": 0,
+              "label": "None"
+            },
+            {
+              "value": 1,
+              "label": "Remote Online Notary"
+            },
+            {
+              "value": 2,
+              "label": "In Person Electronic Notary"
+            }
+          ]
+        }
+      ]
+    },
+    "ServerWebSearchDescription": true,
+    "AllowedRoutes": null
+  },
+  {
+    "SourceTypeConfigId": 6,
+    "SourceTypeId": 167,
+    "IsActive": true,
+    "DisplayInMyRecord": false,
+    "DisplayInMyWorkQueue": true,
+    "DisplayInForms": false,
+    "DisplayInFormsManager": true,
+    "DisplayInSettings": true,
+    "myWorkQueueDescription": null,
+    "myRecordsDescription": null,
+    "component": "Orders",
+    "label": "Orders",
+    "parameter": "orders",
+    "HideRecordUserManagment": true,
+    "PublicSearchSettings": null,
+    "ServerWebSearchDescription": true,
+    "AllowedRoutes": null
+  },
+  {
+    "label": "Staff Search",
+    "parameter": "back-office",
+    "allowedRoutes": [
+      "/search/"
+    ],
+    "allowedUserRights": [
+      "ReceiptView",
+      "OrdersView",
+      "BusinessView",
+      "RegisteredAgentView",
+      "ApostilleView",
+      "TrademarkView",
+      "NotaryView",
+      "DataRequestView",
+      "UCCView"
+    ]
+  }
+]

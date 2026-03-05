@@ -1,0 +1,263 @@
+[
+  {
+    "SourceTypeId": 0,
+    "IsFiling": true,
+    "ConfigurableRecordDetails": false,
+    "ModuleName": "All",
+    "Id": 0,
+    "Name": "All",
+    "IsActive": true
+  },
+  {
+    "SourceTypeId": 54,
+    "IsFiling": false,
+    "ConfigurableRecordDetails": true,
+    "ModuleName": "Business",
+    "Id": 54,
+    "Name": "Business BaseRecord",
+    "IsActive": false
+  },
+  {
+    "SourceTypeId": 157,
+    "IsFiling": false,
+    "ConfigurableRecordDetails": true,
+    "ModuleName": "RegisteredAgent",
+    "Id": 157,
+    "Name": "Registered Agent BaseRecord",
+    "IsActive": false
+  },
+  {
+    "SourceTypeId": 167,
+    "IsFiling": true,
+    "ConfigurableRecordDetails": false,
+    "ModuleName": "Orders",
+    "Id": 167,
+    "Name": "Orders",
+    "IsActive": true
+  },
+  {
+    "SourceTypeId": 169,
+    "IsFiling": true,
+    "ConfigurableRecordDetails": false,
+    "ModuleName": "Business",
+    "Id": 169,
+    "Name": "Business Filing",
+    "IsActive": false
+  },
+  {
+    "SourceTypeId": 189,
+    "IsFiling": false,
+    "ConfigurableRecordDetails": false,
+    "ModuleName": "Correspondence",
+    "Id": 189,
+    "Name": "Rejection",
+    "IsActive": true
+  },
+  {
+    "SourceTypeId": 462,
+    "IsFiling": true,
+    "ConfigurableRecordDetails": false,
+    "ModuleName": "RegisteredAgent",
+    "Id": 462,
+    "Name": "Registered Agent Filing",
+    "IsActive": false
+  },
+  {
+    "SourceTypeId": 513,
+    "IsFiling": true,
+    "ConfigurableRecordDetails": false,
+    "ModuleName": "Fiscal",
+    "Id": 513,
+    "Name": "Receipt",
+    "IsActive": true
+  },
+  {
+    "SourceTypeId": 514,
+    "IsFiling": false,
+    "ConfigurableRecordDetails": false,
+    "ModuleName": "Fiscal",
+    "Id": 514,
+    "Name": "Frequent Payor",
+    "IsActive": true
+  },
+  {
+    "SourceTypeId": 637,
+    "IsFiling": true,
+    "ConfigurableRecordDetails": false,
+    "ModuleName": "Correspondence",
+    "Id": 637,
+    "Name": "Correspondence",
+    "IsActive": true
+  },
+  {
+    "SourceTypeId": 720,
+    "IsFiling": true,
+    "ConfigurableRecordDetails": true,
+    "ModuleName": "Apostille",
+    "Id": 720,
+    "Name": "Apostille",
+    "IsActive": true
+  },
+  {
+    "SourceTypeId": 810,
+    "IsFiling": false,
+    "ConfigurableRecordDetails": true,
+    "ModuleName": "Trademark",
+    "Id": 810,
+    "Name": "Trademark BaseRecord",
+    "IsActive": false
+  },
+  {
+    "SourceTypeId": 811,
+    "IsFiling": true,
+    "ConfigurableRecordDetails": false,
+    "ModuleName": "Trademark",
+    "Id": 811,
+    "Name": "Trademark Filing",
+    "IsActive": false
+  },
+  {
+    "SourceTypeId": 850,
+    "IsFiling": false,
+    "ConfigurableRecordDetails": true,
+    "ModuleName": "Notary",
+    "Id": 850,
+    "Name": "Notary BaseRecord",
+    "IsActive": true
+  },
+  {
+    "SourceTypeId": 851,
+    "IsFiling": true,
+    "ConfigurableRecordDetails": false,
+    "ModuleName": "Notary",
+    "Id": 851,
+    "Name": "Notary Filing",
+    "IsActive": true
+  },
+  {
+    "SourceTypeId": 852,
+    "IsFiling": true,
+    "ConfigurableRecordDetails": false,
+    "ModuleName": "Facsimile",
+    "Id": 852,
+    "Name": "Facsimile",
+    "IsActive": true
+  },
+  {
+    "SourceTypeId": 869,
+    "IsFiling": true,
+    "ConfigurableRecordDetails": true,
+    "ModuleName": "DataRequest",
+    "Id": 869,
+    "Name": "Data Request",
+    "IsActive": true
+  },
+  {
+    "SourceTypeId": 870,
+    "IsFiling": false,
+    "ConfigurableRecordDetails": false,
+    "ModuleName": "DataRequest",
+    "Id": 870,
+    "Name": "Data Request Item",
+    "IsActive": true
+  },
+  {
+    "SourceTypeId": 890,
+    "IsFiling": false,
+    "ConfigurableRecordDetails": false,
+    "ModuleName": "Correspondence",
+    "Id": 890,
+    "Name": "Custom Correspondence",
+    "IsActive": true
+  },
+  {
+    "SourceTypeId": 1000,
+    "IsFiling": false,
+    "ConfigurableRecordDetails": false,
+    "ModuleName": "AthleteAgent",
+    "Id": 1000,
+    "Name": "Athlete Agent Record",
+    "IsActive": false
+  },
+  {
+    "SourceTypeId": 1001,
+    "IsFiling": true,
+    "ConfigurableRecordDetails": false,
+    "ModuleName": "AthleteAgent",
+    "Id": 1001,
+    "Name": "Athlete Agent Filing",
+    "IsActive": false
+  },
+  {
+    "SourceTypeId": 1100,
+    "IsFiling": true,
+    "ConfigurableRecordDetails": false,
+    "ModuleName": "ServiceOfProcess",
+    "Id": 1100,
+    "Name": "Service of Process Filing",
+    "IsActive": false
+  },
+  {
+    "SourceTypeId": 1200,
+    "IsFiling": true,
+    "ConfigurableRecordDetails": false,
+    "ModuleName": "LegacyFiling",
+    "Id": 1200,
+    "Name": "Legacy Filing",
+    "IsActive": false
+  },
+  {
+    "SourceTypeId": 1300,
+    "IsFiling": true,
+    "ConfigurableRecordDetails": true,
+    "ModuleName": "Charity",
+    "Id": 1300,
+    "Name": "Charitable Organizations",
+    "IsActive": true
+  },
+  {
+    "SourceTypeId": 1400,
+    "IsFiling": true,
+    "ConfigurableRecordDetails": true,
+    "ModuleName": "Contractor",
+    "Id": 1400,
+    "Name": "Contractor",
+    "IsActive": false
+  },
+  {
+    "SourceTypeId": 1500,
+    "IsFiling": true,
+    "ConfigurableRecordDetails": true,
+    "ModuleName": "Lobbyist",
+    "Id": 1500,
+    "Name": "Lobbyist",
+    "IsActive": false
+  },
+  {
+    "SourceTypeId": 1999,
+    "IsFiling": false,
+    "ConfigurableRecordDetails": false,
+    "ModuleName": "UCC",
+    "Id": 1999,
+    "Name": "UCC BaseRecord",
+    "IsActive": true
+  },
+  {
+    "SourceTypeId": 2000,
+    "IsFiling": true,
+    "ConfigurableRecordDetails": true,
+    "ModuleName": "UCC",
+    "Id": 2000,
+    "Name": "Lien Filing",
+    "IsActive": true
+  },
+  {
+    "SourceTypeId": 2001,
+    "IsFiling": true,
+    "ConfigurableRecordDetails": true,
+    "ModuleName": "UCC",
+    "Id": 2001,
+    "Name": "UCC Information Request",
+    "IsActive": true
+  }
+]
