@@ -2,17 +2,16 @@
 
 from datetime import date
 from pathlib import Path
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import AsyncMock, patch
 
 import pytest
 
 from openucc.scrapers.il.scraper import (
-    FILING_TYPE_MAP,
     IllinoisScraper,
     _build_scraped_filings,
     _detect_recaptcha_block,
-    _parse_address_il,
     _parse_date_il,
+    _parse_name_address_cell,
     parse_il_results,
 )
 
@@ -30,29 +29,33 @@ def empty_html():
 
 
 def test_parse_il_results(search_html):
-    """Search results HTML should parse into filing dicts."""
+    """Search results HTML should parse into filing dicts with 4-column structure."""
     results = parse_il_results(search_html)
 
     assert len(results) == 3
 
     r1 = results[0]
-    assert r1["filing_number"] == "2023IL0012345"
-    assert r1["filing_date"] == "03/15/2023"
-    assert r1["lapse_date"] == "03/15/2028"
-    assert r1["filing_type"] == "Initial Financing Statement"
-    assert r1["debtor_name"] == "MIDWEST SUPPLY CO"
-    assert "CHICAGO" in r1["debtor_address"]
-    assert r1["secured_party_name"] == "FIRST MIDWEST BANK"
-    assert r1["status"] == "Active"
+    assert r1["filing_number"] == "028613725"
+    assert "06/22/2022" in r1["filing_date"]
+    assert r1["debtor_name"] == "MIDWEST ASSOCIATES, LLC"
+    assert r1["debtor_address"].line1 == "804 STEVENS CREEK CT"
+    assert r1["debtor_address"].city == "FORSYTH"
+    assert r1["debtor_address"].state == "IL"
+    assert r1["debtor_address"].zip == "62535-0000"
+    assert r1["secured_party_name"] == "DEERE & COMPANY"
+    assert r1["secured_party_address"].city == "JOHNSTON"
+    assert r1["secured_party_address"].state == "IA"
 
     r2 = results[1]
-    assert r2["filing_number"] == "2024IL0056789"
-    assert r2["debtor_name"] == "PRAIRIE LAND HOLDINGS LLC"
+    assert r2["filing_number"] == "027771254"
+    assert r2["debtor_name"] == "MIDWEST LIMITED PARTNERSHIP"
+    assert r2["debtor_address"].city == "CHICAGO"
+    assert r2["secured_party_name"] == "CITY OF CHICAGO, DEPT. OF PLANNING & DEVELOPMENT C/O DEPARTMENT"
 
     r3 = results[2]
-    assert r3["filing_number"] == "2022IL0098765"
-    assert r3["filing_type"] == "Amendment"
-    assert r3["status"] == "Terminated"
+    assert r3["filing_number"] == "005419506"
+    assert r3["debtor_name"] == "MIDWEST BANK"
+    assert r3["secured_party_name"] == "FEDERAL HOME LOAN BANK OF CHICAGO"
 
 
 def test_parse_il_results_empty(empty_html):
@@ -62,43 +65,53 @@ def test_parse_il_results_empty(empty_html):
 
 
 def test_parse_date_il():
-    """IL date parser should handle MM/DD/YYYY and edge cases."""
-    assert _parse_date_il("03/15/2023") == date(2023, 3, 15)
-    assert _parse_date_il("06/20/2024") == date(2024, 6, 20)
-    assert _parse_date_il("11/01/2022") == date(2022, 11, 1)
+    """IL date parser should handle MM/DD/YYYY and multiline date/time."""
+    assert _parse_date_il("06/22/2022") == date(2022, 6, 22)
+    assert _parse_date_il("10/13/2021") == date(2021, 10, 13)
+    assert _parse_date_il("06/17/2002") == date(2002, 6, 17)
+    # Multiline: date + time (as seen in real portal cells)
+    assert _parse_date_il("06/22/2022\n05:00") == date(2022, 6, 22)
     assert _parse_date_il("12/31/9999") is None
     assert _parse_date_il("") is None
     assert _parse_date_il(None) is None
     assert _parse_date_il("  ") is None
 
 
-def test_parse_address_il_full():
-    """Address with street, city, state, zip should parse correctly."""
-    addr = _parse_address_il("500 W MADISON ST, CHICAGO, IL 60661")
-    assert addr.line1 == "500 W MADISON ST"
+def test_parse_name_address_cell_full():
+    """Cell with name + street + city/state/zip should parse correctly."""
+    text = "MIDWEST ASSOCIATES, LLC\n804 STEVENS CREEK CT\nFORSYTH IL 62535-0000"
+    name, addr = _parse_name_address_cell(text)
+    assert name == "MIDWEST ASSOCIATES, LLC"
+    assert addr.line1 == "804 STEVENS CREEK CT"
+    assert addr.city == "FORSYTH"
+    assert addr.state == "IL"
+    assert addr.zip == "62535-0000"
+
+
+def test_parse_name_address_cell_no_zip():
+    """Cell with city and state but no zip."""
+    text = "SOME COMPANY\n100 MAIN ST\nCHICAGO IL"
+    name, addr = _parse_name_address_cell(text)
+    assert name == "SOME COMPANY"
+    assert addr.line1 == "100 MAIN ST"
     assert addr.city == "CHICAGO"
     assert addr.state == "IL"
-    assert addr.zip == "60661"
+    assert addr.zip is None
 
 
-def test_parse_address_il_with_suite():
-    """Address with suite should preserve it."""
-    addr = _parse_address_il("200 S WACKER DR, SUITE 1500, CHICAGO, IL 60606")
-    assert addr.line1 == "200 S WACKER DR"
-    assert addr.line2 == "SUITE 1500"
-    assert addr.city == "CHICAGO"
-    assert addr.state == "IL"
-    assert addr.zip == "60606"
-
-
-def test_parse_address_il_empty():
-    """Empty or None address should return empty ScrapedAddress."""
-    addr = _parse_address_il("")
+def test_parse_name_address_cell_name_only():
+    """Cell with just a name and no address."""
+    name, addr = _parse_name_address_cell("ACME CORP")
+    assert name == "ACME CORP"
     assert addr.line1 is None
     assert addr.city is None
 
-    addr2 = _parse_address_il(None)
-    assert addr2.line1 is None
+
+def test_parse_name_address_cell_empty():
+    """Empty cell should return empty name and address."""
+    name, addr = _parse_name_address_cell("")
+    assert name == ""
+    assert addr.line1 is None
 
 
 def test_build_scraped_filings(search_html):
@@ -110,36 +123,19 @@ def test_build_scraped_filings(search_html):
 
     f1 = filings[0]
     assert f1.jurisdiction == "IL"
-    assert f1.filing_number == "2023IL0012345"
+    assert f1.filing_number == "028613725"
     assert f1.filing_type == "initial"
-    assert f1.filing_type_detail == "Initial Financing Statement"
     assert f1.filing_category == "ucc"
-    assert f1.filing_date == date(2023, 3, 15)
-    assert f1.lapse_date == date(2028, 3, 15)
+    assert f1.filing_date == date(2022, 6, 22)
     assert f1.status == "active"
     assert len(f1.debtors) == 1
-    assert f1.debtors[0].name == "MIDWEST SUPPLY CO"
+    assert f1.debtors[0].name == "MIDWEST ASSOCIATES, LLC"
     assert f1.debtors[0].name_type == "organization"
-    assert f1.debtors[0].address.city == "CHICAGO"
+    assert f1.debtors[0].address.city == "FORSYTH"
     assert f1.debtors[0].address.state == "IL"
     assert len(f1.secured_parties) == 1
-    assert f1.secured_parties[0].name == "FIRST MIDWEST BANK"
-
-    f3 = filings[2]
-    assert f3.filing_type == "amendment"
-    assert f3.status == "terminated"
-    assert f3.lapse_date is None
-
-
-def test_filing_type_map_coverage():
-    """FILING_TYPE_MAP should cover all expected IL filing types."""
-    assert FILING_TYPE_MAP["initial financing statement"] == "initial"
-    assert FILING_TYPE_MAP["financing statement"] == "initial"
-    assert FILING_TYPE_MAP["amendment"] == "amendment"
-    assert FILING_TYPE_MAP["continuation"] == "continuation"
-    assert FILING_TYPE_MAP["termination"] == "termination"
-    assert FILING_TYPE_MAP["assignment"] == "assignment"
-    assert FILING_TYPE_MAP["correction statement"] == "correction"
+    assert f1.secured_parties[0].name == "DEERE & COMPANY"
+    assert f1.secured_parties[0].address.state == "IA"
 
 
 def test_detect_recaptcha_block():
@@ -178,6 +174,6 @@ async def test_il_fetch_all_with_mocked_browser(search_html, empty_html):
     # 3 filings from "A" prefix
     assert len(filings) == 3
     filing_numbers = {f.filing_number for f in filings}
-    assert "2023IL0012345" in filing_numbers
-    assert "2024IL0056789" in filing_numbers
-    assert "2022IL0098765" in filing_numbers
+    assert "028613725" in filing_numbers
+    assert "027771254" in filing_numbers
+    assert "005419506" in filing_numbers

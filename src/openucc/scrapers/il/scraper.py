@@ -6,14 +6,21 @@ Uses camoufox (Firefox anti-detection) instead of vanilla Playwright to
 maintain a high reCAPTCHA v3 score. Single browser session for entire crawl
 as reCAPTCHA score improves with sustained human-like browsing.
 
-Crawl strategy: Organization debtor search with alphabetical prefix
-enumeration (A-Z, AA-AZ, AAA-AZZ when cap hit). Deduplication by filing number.
+Search results table has 4 columns:
+  File Number | Filing Date/Time | Name/Address (debtor) | Secured Party
+Name and address are combined in the same cell, separated by <br> tags.
+No lapse date, filing type, or status is available in search results.
+
+Crawl strategy: Organization debtor search ("Search by Debtor Business Name",
+RA-9 mode) with alphabetical prefix enumeration (A-Z, AA-AZ, AAA-AZZ when
+cap hit). Deduplication by filing number.
 
 Install with: uv pip install openucc[browser]
 """
 
 import logging
 import random
+import re
 import string
 from collections.abc import AsyncIterator
 from datetime import date
@@ -34,16 +41,6 @@ DOMAIN = "https://apps.ilsos.gov"
 MAX_RESULTS_PER_QUERY = 50
 ALPHABET = list(string.ascii_uppercase)
 
-FILING_TYPE_MAP = {
-    "initial financing statement": "initial",
-    "financing statement": "initial",
-    "amendment": "amendment",
-    "continuation": "continuation",
-    "termination": "termination",
-    "assignment": "assignment",
-    "correction statement": "correction",
-}
-
 
 def _get_bs4():
     """Import beautifulsoup4 with helpful error message."""
@@ -59,18 +56,23 @@ def _get_bs4():
 
 
 def _parse_date_il(s: str | None) -> date | None:
-    """Parse IL date format: MM/DD/YYYY."""
+    """Parse IL date format: MM/DD/YYYY (optionally with time on next line)."""
     if not s:
         return None
     s = s.strip()
     if not s:
         return None
 
-    if "/" in s:
-        parts = s.split("/")
+    # Take only the date part (first line if multi-line)
+    date_part = s.split("\n")[0].strip()
+    if not date_part:
+        return None
+
+    if "/" in date_part:
+        parts = date_part.split("/")
         if len(parts) == 3:
             try:
-                d = date(int(parts[2]), int(parts[0]), int(parts[1]))
+                d = date(int(parts[2][:4]), int(parts[0]), int(parts[1]))
                 if d.year == 9999:
                     return None
                 return d
@@ -79,80 +81,107 @@ def _parse_date_il(s: str | None) -> date | None:
     return None
 
 
-def _parse_address_il(addr_str: str | None) -> ScrapedAddress:
-    """Parse an IL address string.
+def _parse_name_address_cell(cell) -> tuple[str, ScrapedAddress]:
+    """Parse an IL table cell containing name and address separated by <br>.
 
-    Expected formats:
-        '123 MAIN ST, CHICAGO, IL 60601'
-        'SUITE 400, 456 STATE ST, SPRINGFIELD, IL 62701'
+    The cell's HTML structure uses <br> tags to separate logical parts:
+        NAME<br>STREET<br>CITY STATE ZIP
+
+    The city/state/zip portion may be whitespace-separated text nodes
+    (not on one line), so we split by <br> tags rather than newlines.
+
+    Accepts either a BS4 Tag element or a plain string (for testing).
     """
-    if not addr_str:
-        return ScrapedAddress()
-    addr_str = addr_str.strip()
-    if not addr_str:
-        return ScrapedAddress()
+    # Handle plain string input (for unit tests)
+    if isinstance(cell, str):
+        lines = [ln.strip() for ln in cell.strip().split("\n") if ln.strip()]
+    else:
+        # Split at <br> tag boundaries to get logical lines
+        lines = []
+        current = []
+        for child in cell.children:
+            if getattr(child, "name", None) == "br":
+                text = " ".join(current).strip()
+                if text:
+                    lines.append(text)
+                current = []
+            else:
+                text = child.get_text() if hasattr(child, "get_text") else str(child)
+                # Collapse whitespace within text nodes
+                words = text.split()
+                current.extend(words)
+        # Don't forget the last segment after final <br>
+        text = " ".join(current).strip()
+        if text:
+            lines.append(text)
 
-    parts = [p.strip() for p in addr_str.split(",")]
-    if len(parts) < 2:
-        return ScrapedAddress(line1=addr_str)
+    if not lines:
+        return "", ScrapedAddress()
 
-    # Last part should be "ST ZIP" or "ST"
+    name = lines[0]
+    if len(lines) < 2:
+        return name, ScrapedAddress()
+
+    # Address lines: everything after the name
+    addr_lines = lines[1:]
+
+    # Last line contains city, state, zip: "FORSYTH IL 62535-0000"
+    # or "CHICAGO IL 60613"
+    last_line = addr_lines[-1]
+    street_lines = addr_lines[:-1] if len(addr_lines) > 1 else []
+
+    # Parse "CITY STATE ZIP" from last line
+    city = None
     state = None
     zip_code = None
-    last = parts[-1].strip()
-    tokens = last.split()
-    if len(tokens) >= 2 and len(tokens[0]) == 2 and tokens[0].isalpha():
-        state = tokens[0].upper()
-        zip_code = tokens[1]
-        parts.pop()
-    elif len(tokens) == 1 and len(tokens[0]) == 2 and tokens[0].isalpha():
-        state = tokens[0].upper()
-        parts.pop()
 
-    city = None
-    if parts:
-        city = parts.pop().strip() or None
+    match = re.match(r"^(.+?)\s+([A-Z]{2})\s+(\d{5}(?:-\d{4})?)$", last_line)
+    if match:
+        city = match.group(1).strip()
+        state = match.group(2)
+        zip_code = match.group(3)
+    else:
+        match = re.match(r"^(.+?)\s+([A-Z]{2})$", last_line)
+        if match:
+            city = match.group(1).strip()
+            state = match.group(2)
+        else:
+            # Couldn't parse, treat as additional street line
+            street_lines.append(last_line)
 
-    line1 = None
-    line2 = None
-    if len(parts) >= 1:
-        line1 = parts[0].strip() or None
-    if len(parts) >= 2:
-        line2 = ", ".join(p.strip() for p in parts[1:]) or None
+    line1 = street_lines[0] if len(street_lines) >= 1 else None
+    line2 = street_lines[1] if len(street_lines) >= 2 else None
 
-    return ScrapedAddress(line1=line1, line2=line2, city=city, state=state, zip=zip_code)
+    return name, ScrapedAddress(line1=line1, line2=line2, city=city, state=state, zip=zip_code)
 
 
 def parse_il_results(html: str) -> list[dict]:
     """Parse IL UCC search results HTML into filing dicts.
 
     Each result dict contains:
-        filing_number, filing_date, lapse_date, filing_type, status,
-        debtor_name, debtor_address, secured_party_name, secured_party_address
+        filing_number, filing_date, debtor_name, debtor_address (ScrapedAddress),
+        secured_party_name, secured_party_address (ScrapedAddress)
 
-    The HTML structure is a results table with rows for each filing.
-    This parser is designed for the apps.ilsos.gov/uccsearch portal.
+    The real portal table has 4 columns:
+        File Number | Filing Date/Time | Name/Address | Secured Party
     """
     beautiful_soup = _get_bs4()
     soup = beautiful_soup(html, "lxml")
 
-    # Check for no results
+    # Check for zero results
     text = soup.get_text()
-    if "no records found" in text.lower() or "no results" in text.lower():
+    if "returned 0 results" in text.lower() or "0 results" in text.lower():
         return []
 
     results: list[dict] = []
 
-    # Look for the results table — IL portal uses a data table with class or id
-    table = soup.find("table", {"class": "searchResults"})
+    # Find the results table by title attribute (matches real portal)
+    table = soup.find("table", {"title": "UCC Search Results"})
     if not table:
-        table = soup.find("table", {"id": "searchResults"})
-    if not table:
-        # Try any table with filing data
+        # Fallback: find table with "File Number" header
         tables = soup.find_all("table")
         for t in tables:
-            header_text = t.get_text().lower()
-            if "filing number" in header_text or "debtor" in header_text:
+            if "File Number" in t.get_text():
                 table = t
                 break
 
@@ -165,28 +194,29 @@ def parse_il_results(html: str) -> list[dict]:
         if len(cells) < 4:
             continue
 
-        # Extract text from cells — exact column mapping will be adjusted
-        # once real HTML is captured. Placeholder assumes:
-        # [filing_number, filing_date, lapse_date, filing_type, debtor_name,
-        #  debtor_address, secured_party_name, secured_party_address, status]
-        cell_texts = [c.get_text(strip=True) for c in cells]
-
-        filing_number = cell_texts[0] if len(cell_texts) > 0 else ""
+        # Column 0: File Number (inside <a> link)
+        link = cells[0].find("a")
+        filing_number = link.get_text(strip=True) if link else cells[0].get_text(strip=True)
         if not filing_number or not any(c.isdigit() for c in filing_number):
             continue
 
-        result = {
+        # Column 1: Filing Date/Time (date on first line, time on second)
+        date_text = cells[1].get_text(separator="\n", strip=True)
+
+        # Column 2: Debtor Name/Address (name first, then address lines via <br>)
+        debtor_name, debtor_addr = _parse_name_address_cell(cells[2])
+
+        # Column 3: Secured Party Name/Address (same format)
+        sp_name, sp_addr = _parse_name_address_cell(cells[3])
+
+        results.append({
             "filing_number": filing_number,
-            "filing_date": cell_texts[1] if len(cell_texts) > 1 else "",
-            "lapse_date": cell_texts[2] if len(cell_texts) > 2 else "",
-            "filing_type": cell_texts[3] if len(cell_texts) > 3 else "",
-            "debtor_name": cell_texts[4] if len(cell_texts) > 4 else "",
-            "debtor_address": cell_texts[5] if len(cell_texts) > 5 else "",
-            "secured_party_name": cell_texts[6] if len(cell_texts) > 6 else "",
-            "secured_party_address": cell_texts[7] if len(cell_texts) > 7 else "",
-            "status": cell_texts[8] if len(cell_texts) > 8 else "active",
-        }
-        results.append(result)
+            "filing_date": date_text,
+            "debtor_name": debtor_name,
+            "debtor_address": debtor_addr,
+            "secured_party_name": sp_name,
+            "secured_party_address": sp_addr,
+        })
 
     return results
 
@@ -195,30 +225,27 @@ def _build_scraped_filings(results: list[dict]) -> list[ScrapedFiling]:
     """Convert parsed result dicts into ScrapedFiling objects."""
     filings = []
     for r in results:
-        filing_type_raw = r.get("filing_type", "")
-        filing_type = FILING_TYPE_MAP.get(filing_type_raw.lower().strip(), filing_type_raw.lower().strip())
-
         debtors = []
-        debtor_name = (r.get("debtor_name") or "").strip()
+        debtor_name = r.get("debtor_name", "")
         if debtor_name:
             debtors.append(
                 ScrapedParty(
                     name=debtor_name,
                     name_type="organization",
                     organization_name=debtor_name,
-                    address=_parse_address_il(r.get("debtor_address")),
+                    address=r.get("debtor_address", ScrapedAddress()),
                 )
             )
 
         secured = []
-        sp_name = (r.get("secured_party_name") or "").strip()
+        sp_name = r.get("secured_party_name", "")
         if sp_name:
             secured.append(
                 ScrapedParty(
                     name=sp_name,
                     name_type="organization",
                     organization_name=sp_name,
-                    address=_parse_address_il(r.get("secured_party_address")),
+                    address=r.get("secured_party_address", ScrapedAddress()),
                 )
             )
 
@@ -226,14 +253,12 @@ def _build_scraped_filings(results: list[dict]) -> list[ScrapedFiling]:
             ScrapedFiling(
                 jurisdiction="IL",
                 filing_number=r.get("filing_number", ""),
-                filing_type=filing_type,
-                filing_type_detail=filing_type_raw,
+                filing_type="initial",
                 filing_category="ucc",
                 filing_date=_parse_date_il(r.get("filing_date")),
-                lapse_date=_parse_date_il(r.get("lapse_date")),
-                status=(r.get("status") or "active").lower(),
+                status="active",
                 source_url=PORTAL_URL,
-                raw_data=r,
+                raw_data={k: v for k, v in r.items() if not isinstance(v, ScrapedAddress)},
                 debtors=debtors,
                 secured_parties=secured,
             )
@@ -311,42 +336,39 @@ class IllinoisScraper(BaseScraper):
     async def _search_debtor_org(self, page, prefix: str, human_type, human_delay) -> str | None:
         """Perform an organization debtor search on the IL portal.
 
+        Form flow: UCC Search radio → Search by Debtor Business Name radio →
+        RA-9 radio → Organization Name textbox → Submit button.
+
         Returns raw HTML of the results page, or None on error.
         """
         try:
-            # Navigate to search page if not already there
-            current_url = page.url
-            if "uccsearch" not in current_url:
-                await page.goto(PORTAL_URL)
-                await human_delay(1000, 2000)
+            # Navigate to search page
+            await page.goto(PORTAL_URL)
+            await human_delay(1000, 2000)
 
-            # Select Organization radio button
-            org_selector = (
-                "input[value='Organization'], input[value='ORG'], "
-                "input[name='searchType'][value='O']"
-            )
-            org_radio = page.locator(org_selector)
-            if await org_radio.count() > 0:
-                await org_radio.first.click()
-                await human_delay(300, 600)
+            # Step 1: Select "UCC Search" radio
+            ucc_radio = page.get_by_role("radio", name="UCC Search")
+            await ucc_radio.click()
+            await human_delay(300, 600)
 
-            # Type the search prefix
-            search_input = page.locator(
-                "input[name='debtorName'], input[name='orgName'], input[id='debtorName'], input[type='text']"
-            )
-            if await search_input.count() > 0:
-                await human_type(page, search_input.first, prefix)
-            else:
-                logger.warning("[IL] Could not find search input field")
-                return None
+            # Step 2: Select "Search by Debtor Business Name"
+            biz_radio = page.get_by_role("radio", name="Search by Debtor Business Name", exact=True)
+            await biz_radio.click()
+            await human_delay(300, 600)
 
-            # Click submit
-            submit_btn = page.locator("input[type='submit'], button[type='submit']")
-            if await submit_btn.count() > 0:
-                await submit_btn.first.click()
-            else:
-                logger.warning("[IL] Could not find submit button")
-                return None
+            # Step 3: Select "RA - 9" (Revised Article 9)
+            ra9_radio = page.get_by_role("radio", name="RA - 9", exact=True)
+            await ra9_radio.click()
+            await human_delay(300, 600)
+
+            # Step 4: Type the search prefix into Organization Name field
+            org_input = page.get_by_role("textbox", name="Organization Name required")
+            await human_type(page, org_input, prefix)
+            await human_delay(200, 400)
+
+            # Step 5: Submit
+            submit_btn = page.get_by_role("button", name="Submit")
+            await submit_btn.click()
 
             # Wait for results
             await page.wait_for_load_state("networkidle")
