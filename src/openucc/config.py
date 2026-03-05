@@ -13,6 +13,9 @@ class Settings(BaseSettings):
     # Socrata
     socrata_app_token: str | None = None
 
+    # California
+    ca_api_key: str | None = None
+
     # Rate limiting defaults
     default_rate_limit_seconds: float = 1.0
 
