@@ -14,7 +14,7 @@ Last validated: 2026-03-05
 
 ---
 
-## Working (6 states)
+## Working (7 states)
 
 | State | Source | Records | Last E2E Test | Notes |
 |-------|--------|---------|---------------|-------|
@@ -24,6 +24,7 @@ Last validated: 2026-03-05
 | **NM** | REST API | Validated 1 prefix | 2026-03-04 | Full crawl is 36 prefixes * N detail lookups. WAF 4s rate limit means hours. Address parser fixed for comma-separated format. |
 | **RI** | HTML scrape (httpx) | 118 (ZA/ZB only) | 2026-03-05 | Requires 2-char prefixes (single letters return nothing). 776 prefix searches for full crawl (~26 min). Debtor names, filing info, city/state. No secured party names (need detail page, deferred). |
 | **KY** | HTML scrape (httpx) | 4 (ZZ% only) | 2026-03-05 | Debtors + secured parties + collateral + history. Full crawl very slow (2s rate limit * detail pages per filing). |
+| **SC** | HTML scrape (httpx) | 44 (ZAK only) | 2026-03-05 | 3-step wizard, no CAPTCHA. Tier 3: filing index only (no party details without payment). Debtor names in raw_data. |
 
 ## Code Done — Needs E2E Verification (2 states)
 
@@ -48,8 +49,7 @@ Priority order based on effort vs value. Focus on states where we can get data w
 | # | State | Source | Effort | Notes |
 |---|-------|--------|--------|-------|
 | 1 | **AL** | HTML scrape | Low-Med | arc-sos.state.al.us/CGI/UCCNAME.MBR/INPUT. "Bulk download" page is actually blank forms, not data. Need to scrape search portal. |
-| 2 | **SC** | HTML scrape | Medium | ucconline.sc.gov. No CAPTCHA but complex 3-step wizard: search → name selection (checkboxes) → filing results. Free data = filing numbers, types, dates, lapse dates, debtor name (from search). No secured party, collateral, or addresses without payment. NonStandard search with PartyNameTextBox. Telerik RadGrid for results. |
-| 3 | **ND** | HTML scrape | Medium | cis.sos.nd.gov/UCCPublicSearch. Custom image CAPTCHA required for every search. All filings online since March 2016. |
+| 2 | **ND** | HTML scrape | Medium | cis.sos.nd.gov/UCCPublicSearch. Custom image CAPTCHA required for every search. All filings online since March 2016. |
 
 ### Medium Effort (WAF bypass or account setup needed)
 
