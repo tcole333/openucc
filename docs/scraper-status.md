@@ -14,25 +14,24 @@ Last validated: 2026-03-05
 
 ---
 
-## Working (8 states)
+## Working (10 states)
 
 | State | Source | Records | Last E2E Test | Notes |
 |-------|--------|---------|---------------|-------|
 | **AL** | HTML scrape (httpx) | 23 (ZZ only) | 2026-03-05 | Simple POST search + GET detail. Tier 2: debtors + secured parties with full addresses. Alphabetical prefix crawl with subdivision at 25 results. |
 | **CT** | Socrata | 5,343 (Feb 2026 only) | 2026-03-04 | Full dataset is ~831K. Flat denormalized. |
 | **CO** | Socrata | Not yet run full | 2026-03-04 (validated parser) | 4-dataset join. ~2.5M records. Will be slow but should work. |
-| **OR** | Socrata | 2,283 (full dataset) | 2026-03-04 | Small dataset (~5K rows). Fixed `image_link` dict bug. |
-| **NM** | REST API | Validated 1 prefix | 2026-03-04 | Full crawl is 36 prefixes * N detail lookups. WAF 4s rate limit means hours. Address parser fixed for comma-separated format. |
-| **RI** | HTML scrape (httpx) | 118 (ZA/ZB only) | 2026-03-05 | Requires 2-char prefixes (single letters return nothing). 776 prefix searches for full crawl (~26 min). Debtor names, filing info, city/state. No secured party names (need detail page, deferred). |
+| **FL** | SFTP bulk download | 99,434 (full quarterly) | 2026-03-05 | FLR only (federal liens, ~99% IRS). 23K filings with debtor/SP data, ~76K event records. Public creds. Commercial UCC is separate system (floridaucc.com). |
 | **KY** | HTML scrape (httpx) | 4 (ZZ% only) | 2026-03-05 | Debtors + secured parties + collateral + history. Full crawl very slow (2s rate limit * detail pages per filing). |
+| **NM** | REST API | Validated 1 prefix | 2026-03-04 | Full crawl is 36 prefixes * N detail lookups. WAF 4s rate limit means hours. Address parser fixed for comma-separated format. |
+| **NY** | HTML scrape (httpx) | 87 (ABC/XYZ/ZAK) | 2026-03-05 | No anti-bot. Portal has limited hours (offline ~11 PM ET). Debtors + secured parties with addresses. |
+| **OR** | Socrata | 2,283 (full dataset) | 2026-03-04 | Small dataset (~5K rows). Fixed `image_link` dict bug. |
+| **RI** | HTML scrape (httpx) | 118 (ZA/ZB only) | 2026-03-05 | Requires 2-char prefixes (single letters return nothing). 776 prefix searches for full crawl (~26 min). Debtor names, filing info, city/state. No secured party names (need detail page, deferred). |
 | **SC** | HTML scrape (httpx) | 44 (ZAK only) | 2026-03-05 | 3-step wizard, no CAPTCHA. Tier 3: filing index only (no party details without payment). Debtor names in raw_data. |
 
-## Code Done — Needs E2E Verification (2 states)
+## Code Done — Needs E2E Verification (0 states)
 
-| State | Source | Blocker | Notes |
-|-------|--------|---------|-------|
-| **NY** | HTML scrape (httpx) | Portal offline at night | Parser validated against live HTML. No anti-bot. Full crawl = alphabetical prefix enumeration. Portal has limited hours (offline ~11 PM ET). |
-| **FL** | SFTP bulk download | Needs SFTP test | Parser works on fixture data. Public creds (PubAccess1845!). FLR only (federal liens, ~99% IRS). Commercial UCC is separate system (floridaucc.com). |
+(All moved to Working!)
 
 ## Blocked (2 states)
 
