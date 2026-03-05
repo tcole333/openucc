@@ -31,6 +31,15 @@ def _parse_date(val: str | None) -> date | None:
         return None
 
 
+def _extract_image_url(val) -> str | None:
+    """Extract URL from Socrata URL field (dict with 'url' key) or plain string."""
+    if isinstance(val, dict):
+        return val.get("url") or None
+    if isinstance(val, str):
+        return val.strip() or None
+    return None
+
+
 def _parse_filing_number(raw: str) -> tuple[str, str | None]:
     """Oregon file_number may include amendment suffix (e.g. '62226-11').
     Returns (base_number, original_file_number)."""
@@ -82,7 +91,7 @@ class OregonScraper(SocrataScraper):
                     lapse_date=_parse_date(row.get("lapse_date")),
                     status="active",
                     original_filing_number=explicit_original or derived_original,
-                    image_url=(row.get("image_link") or "").strip() or None,
+                    image_url=_extract_image_url(row.get("image_link")),
                     source_url=f"https://data.oregon.gov/resource/snfi-f79b.json?file_number={raw_fn}",
                     raw_data=row,
                 )
