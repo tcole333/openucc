@@ -2,7 +2,7 @@
 
 Tracks the real, verified status of every scraper. A scraper is not "done" until it loads data into PostgreSQL via `uv run openucc scrape XX`.
 
-Last validated: 2026-03-04
+Last validated: 2026-03-05
 
 ## Status Key
 
@@ -14,7 +14,7 @@ Last validated: 2026-03-04
 
 ---
 
-## Working (4 states)
+## Working (6 states)
 
 | State | Source | Records | Last E2E Test | Notes |
 |-------|--------|---------|---------------|-------|
@@ -22,15 +22,15 @@ Last validated: 2026-03-04
 | **CO** | Socrata | Not yet run full | 2026-03-04 (validated parser) | 4-dataset join. ~2.5M records. Will be slow but should work. |
 | **OR** | Socrata | 2,283 (full dataset) | 2026-03-04 | Small dataset (~5K rows). Fixed `image_link` dict bug. |
 | **NM** | REST API | Validated 1 prefix | 2026-03-04 | Full crawl is 36 prefixes * N detail lookups. WAF 4s rate limit means hours. Address parser fixed for comma-separated format. |
+| **RI** | HTML scrape (httpx) | 118 (ZA/ZB only) | 2026-03-05 | Requires 2-char prefixes (single letters return nothing). 776 prefix searches for full crawl (~26 min). Debtor names, filing info, city/state. No secured party names (need detail page, deferred). |
+| **KY** | HTML scrape (httpx) | 4 (ZZ% only) | 2026-03-05 | Debtors + secured parties + collateral + history. Full crawl very slow (2s rate limit * detail pages per filing). |
 
-## Code Done — Needs E2E Verification (4 states)
+## Code Done — Needs E2E Verification (2 states)
 
 | State | Source | Blocker | Notes |
 |-------|--------|---------|-------|
-| **NY** | HTML scrape (httpx) | None — should work | Parser validated against live HTML. No anti-bot. Full crawl = alphabetical prefix enumeration. Need to run `uv run openucc scrape NY`. |
+| **NY** | HTML scrape (httpx) | Portal offline at night | Parser validated against live HTML. No anti-bot. Full crawl = alphabetical prefix enumeration. Portal has limited hours (offline ~11 PM ET). |
 | **FL** | SFTP bulk download | Needs SFTP test | Parser works on fixture data. Public creds (PubAccess1845!). FLR only (federal liens, ~99% IRS). Commercial UCC is separate system (floridaucc.com). |
-| **KY** | HTML scrape (httpx) | None — should work | ASP.NET portal, no anti-bot, cookieless sessions. Wildcard org search + detail pages for full data. Validated against live site. |
-| **RI** | HTML scrape (httpx) | None — should work | GET-based search, no CAPTCHA. Requires session cookie. Search results have debtor name, filing info, city, state. Missing secured party names (need detail page, deferred). |
 
 ## Blocked (2 states)
 
@@ -47,10 +47,9 @@ Priority order based on effort vs value. Focus on states where we can get data w
 
 | # | State | Source | Effort | Notes |
 |---|-------|--------|--------|-------|
-| 1 | **KY** | HTML scrape | Low | web.sos.ky.gov/ftucc/search.aspx. Free search, ASP.NET. No anti-bot. Cookieless sessions. All results in one page. |
-| 2 | **AL** | HTML scrape | Low-Med | arc-sos.state.al.us/CGI/UCCNAME.MBR/INPUT. "Bulk download" page is actually blank forms, not data. Need to scrape search portal. |
+| 1 | **AL** | HTML scrape | Low-Med | arc-sos.state.al.us/CGI/UCCNAME.MBR/INPUT. "Bulk download" page is actually blank forms, not data. Need to scrape search portal. |
+| 2 | **SC** | HTML scrape | Medium | ucconline.sc.gov. No CAPTCHA but complex 3-step wizard: search → name selection (checkboxes) → filing results. Free data = filing numbers, types, dates, lapse dates, debtor name (from search). No secured party, collateral, or addresses without payment. NonStandard search with PartyNameTextBox. Telerik RadGrid for results. |
 | 3 | **ND** | HTML scrape | Medium | cis.sos.nd.gov/UCCPublicSearch. Custom image CAPTCHA required for every search. All filings online since March 2016. |
-| 4 | **SC** | HTML scrape | Low-Med | ucconline.sc.gov. No CAPTCHA. ASP.NET wizard flow with ViewState. Free search shows filing numbers/dates but party details require payment. XML API is filing-only, not search. |
 
 ### Medium Effort (WAF bypass or account setup needed)
 
@@ -101,13 +100,19 @@ Priority order based on effort vs value. Focus on states where we can get data w
 
 ---
 
-## Bugs Found During Live Validation (2026-03-04)
+## Bugs Found During Live Validation
 
 These were only discovered by running scrapers against real data, not by unit tests:
 
+### 2026-03-04
 1. **OR `image_link` is a dict** — Socrata URL type returns `{"url": "..."}`, not a string. `AttributeError` on `.strip()`.
 2. **NM address parser** — Only split on newlines but live API returns comma-separated single-line addresses like `"PO Box 608, Albuquerque, NM 87103"`.
 3. **Migration 005 `CREATE INDEX CONCURRENTLY`** — Cannot run inside a transaction block. Alembic wraps migrations in transactions by default.
 4. **`psycopg2` not in dependencies** — Alembic needs sync driver, project only had asyncpg.
 5. **`browser.py:human_type` signature** — IL scraper passes Playwright Locator elements but function expected string selectors.
 6. **NM test fixtures were fabricated** — Multi-line address format didn't match real API. All 3 fixtures replaced with live data.
+
+### 2026-03-05
+7. **RI single-letter prefixes return nothing** — Portal requires 2+ character search prefixes. `A` returns no grid, `AB` returns 289 results. Changed initial queue from A-Z to AA-ZZ + 00-99 (776 prefixes).
+8. **NY portal has limited hours** — Returns "UCC Search Web Site Hours" page when offline (~11 PM ET). Need to run E2E during business hours.
+9. **SC portal is a 3-step wizard** — Not simple search → results. Flow: NonSubscriber button → Search form → Name Selection (checkboxes) → Filing Results. Free data is limited to filing numbers, types, dates — no party details without payment. Bumped from "easy" to "medium" effort.
