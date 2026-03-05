@@ -29,9 +29,11 @@ def list_scrapers() -> dict[str, type[BaseScraper]]:
 
 def _discover_scrapers() -> None:
     """Import all scraper modules to trigger registration."""
+    import openucc.scrapers.ca.scraper  # noqa: F401
     import openucc.scrapers.co.scraper  # noqa: F401
     import openucc.scrapers.ct.scraper  # noqa: F401
     import openucc.scrapers.fl.scraper  # noqa: F401
+    import openucc.scrapers.il.scraper  # noqa: F401
     import openucc.scrapers.nm.scraper  # noqa: F401
     import openucc.scrapers.ny.scraper  # noqa: F401
     import openucc.scrapers.or_.scraper  # noqa: F401
