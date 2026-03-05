@@ -1,0 +1,1646 @@
+{
+  "template": [
+    {
+      "label": "File Number",
+      "id": "TITLE",
+      "sortable": null
+    },
+    {
+      "label": "Debtor",
+      "id": "DEBTOR",
+      "sortable": null
+    },
+    {
+      "label": "Filing Type",
+      "id": "RECORD_TYPE",
+      "sortable": null
+    },
+    {
+      "label": "Secured Party",
+      "id": "SEC_PARTY",
+      "sortable": null
+    },
+    {
+      "label": "Status",
+      "id": "STATUS",
+      "sortable": null
+    },
+    {
+      "label": "Filing Date",
+      "id": "FILING_DATE",
+      "sortable": null
+    },
+    {
+      "label": "Lapse Date",
+      "id": "LAPSE_DATE",
+      "sortable": null
+    },
+    {
+      "label": "Page Count",
+      "id": "PAGE_COUNT",
+      "sortable": null
+    }
+  ],
+  "rows": {
+    "3184": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20190083758F",
+        ""
+      ],
+      "ID": 3184,
+      "DEBTOR": "Philip J Montoya, Trustee for the Bankruptcy Estate of Johnny Lee Chavez - Albuquerque, NM",
+      "RECORD_NUM": "20190083758F",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "Zia Trust, Inc., as Custodian for Richard Thom - Albuquerque, NM",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "10/23/2019 3:20 PM",
+      "LAPSE_DATE": "10/23/2024 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "4335": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20229782162B",
+        ""
+      ],
+      "ID": 4335,
+      "DEBTOR": "HOY, LONNIE R  - MAXWELL, NM",
+      "RECORD_NUM": "20180060225C",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "AIMBANK - RATON, NM",
+      "STATUS": "Terminated",
+      "FILING_DATE": "12/21/2022 2:12 PM",
+      "LAPSE_DATE": "1/6/2028 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "4458": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20239791868J",
+        ""
+      ],
+      "ID": 4458,
+      "DEBTOR": "BANK OF AMERICA, N.A. - CHARLOTTE, NC",
+      "RECORD_NUM": "20220127894H",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "RAMSELL, CRAIG EUGENE  - Sedona, AZ",
+      "STATUS": "Active",
+      "FILING_DATE": "11/3/2023 8:00 AM",
+      "LAPSE_DATE": "2/16/2027 12:00 AM",
+      "PAGE_COUNT": 2
+    },
+    "8180": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20229771664E",
+        ""
+      ],
+      "ID": 8180,
+      "DEBTOR": "THE CITIZENS BANK OF CLOVIS - CLOVIS, NM",
+      "RECORD_NUM": "2002062005225",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "FEDERAL HOME LOAN BANK OF DALLAS - IRVING, TX",
+      "STATUS": "Active",
+      "FILING_DATE": "1/10/2022 2:58 PM",
+      "LAPSE_DATE": "6/20/2027 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "9220": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20229779286A",
+        ""
+      ],
+      "ID": 9220,
+      "DEBTOR": "Citizens Bank of Las Cruces - Las Cruces, NM",
+      "RECORD_NUM": "20180060439D",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "Opulence, LLC DBA All Seasons Windows and Glass LLC - Las Cruces, NM",
+      "STATUS": "Active",
+      "FILING_DATE": "9/8/2022 2:39 PM",
+      "LAPSE_DATE": "1/11/2028 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "9260": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20229779288E",
+        ""
+      ],
+      "ID": 9260,
+      "DEBTOR": "Citizens Bank of Las Cruces - Las Cruces, NM",
+      "RECORD_NUM": "20180060474E",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "Two Bit Trucking Company - Las Cruces, NM",
+      "STATUS": "Active",
+      "FILING_DATE": "9/8/2022 3:18 PM",
+      "LAPSE_DATE": "1/12/2028 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "10279": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20200088695E",
+        ""
+      ],
+      "ID": 10279,
+      "DEBTOR": "U.S. BANK NATIONAL ASSOCIATION - MINNEAPOLIS, MN",
+      "RECORD_NUM": "20200088695E",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "MUKHTIAR S. KHALSA - SANTA CRUZ, NM",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "2/28/2020 1:06 PM",
+      "LAPSE_DATE": "2/28/2025 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "13961": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20220134946D",
+        ""
+      ],
+      "ID": 13961,
+      "DEBTOR": "CITIZENS BANK OF LAS CRUCES - Las Cruces, NM",
+      "RECORD_NUM": "20220134946D",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "DANIC, LLC - LAS CRUCES, NM",
+      "STATUS": "Active",
+      "FILING_DATE": "7/1/2022 5:04 PM",
+      "LAPSE_DATE": "7/1/2027 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "15149": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20230157264I",
+        ""
+      ],
+      "ID": 15149,
+      "DEBTOR": "Main Bank - Albuquerque, NM",
+      "RECORD_NUM": "20230157264I",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "Icon Development LLC - Albuquerque, NM",
+      "STATUS": "Active",
+      "FILING_DATE": "12/19/2023 9:45 AM",
+      "LAPSE_DATE": "12/19/2028 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "15832": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20220125936G",
+        ""
+      ],
+      "ID": 15832,
+      "DEBTOR": "New Mexico Bank & Trust - Albuquerque, NM",
+      "RECORD_NUM": "20220125936G",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "NEW MEXICO BANK & TRUST - ALBUQUERQUE, NM",
+      "STATUS": "Active",
+      "FILING_DATE": "1/7/2022 2:05 PM",
+      "LAPSE_DATE": "1/7/2027 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "16344": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20220137819H",
+        ""
+      ],
+      "ID": 16344,
+      "DEBTOR": "First New Mexico Bank - Deming, NM",
+      "RECORD_NUM": "20220137819H",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "Wells Fargo Financial Leasing, Inc. - Des Moines, IA",
+      "STATUS": "Active",
+      "FILING_DATE": "9/1/2022 10:18 AM",
+      "LAPSE_DATE": "9/1/2027 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "17718": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20230157162H",
+        ""
+      ],
+      "ID": 17718,
+      "DEBTOR": "The Bank of Clovis - Clovis, NM",
+      "RECORD_NUM": "20230157162H",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "Federal Home Loan Bank of Dallas - Irving, TX",
+      "STATUS": "Active",
+      "FILING_DATE": "12/4/2023 2:48 PM",
+      "LAPSE_DATE": "12/4/2028 12:00 AM",
+      "PAGE_COUNT": 4
+    },
+    "24519": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20200090568G",
+        ""
+      ],
+      "ID": 24519,
+      "DEBTOR": "Lea County State Bank - Hobbs, NM",
+      "RECORD_NUM": "20200090568G",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "Federal Reserve Bank of Dallas - Dallas, TX",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "4/18/2020 9:56 AM",
+      "LAPSE_DATE": "4/18/2025 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "24593": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20200090581F",
+        ""
+      ],
+      "ID": 24593,
+      "DEBTOR": "WELLS FARGO BANK, NATIONAL ASSOCIATION - San Francisco, CA",
+      "RECORD_NUM": "20200090581F",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "610281505118 TRUST - Santa Cruz, NM",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "4/20/2020 9:26 AM",
+      "LAPSE_DATE": "4/20/2025 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "25130": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20240158885D",
+        ""
+      ],
+      "ID": 25130,
+      "DEBTOR": "SOUTHWEST CAPITAL BANK - Albuquerque, NM",
+      "RECORD_NUM": "20240158885D",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "MARLIN  LEASING CORP - MOUNT LAUREL, NJ",
+      "STATUS": "Active",
+      "FILING_DATE": "2/2/2024 12:31 PM",
+      "LAPSE_DATE": "2/2/2029 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "25409": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20230156434G",
+        ""
+      ],
+      "ID": 25409,
+      "DEBTOR": "First New Mexico Bank - Deming, NM",
+      "RECORD_NUM": "20230156434G",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "Federal Home Loan Mortgage Corporation - Irving, TX",
+      "STATUS": "Active",
+      "FILING_DATE": "11/22/2023 12:38 PM",
+      "LAPSE_DATE": "11/22/2028 12:00 AM",
+      "PAGE_COUNT": 10
+    },
+    "26656": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20230146996C",
+        ""
+      ],
+      "ID": 26656,
+      "DEBTOR": "BANK of AMERICA - CHARLOTTE, NC",
+      "RECORD_NUM": "20230146996C",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "PURE BODY AWARENESS LLC - Kings County, NY",
+      "STATUS": "Active",
+      "FILING_DATE": "3/25/2023 6:59 AM",
+      "LAPSE_DATE": "3/25/2028 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "27736": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20200087670C",
+        ""
+      ],
+      "ID": 27736,
+      "DEBTOR": "Pioneer Bank (FSB) - Roswell, NM",
+      "RECORD_NUM": "20200087670C",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "Benchmark Business Solutions - Cedar Rapids, IA",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "2/3/2020 10:15 AM",
+      "LAPSE_DATE": "2/3/2025 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "29719": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20220142648F",
+        ""
+      ],
+      "ID": 29719,
+      "DEBTOR": "CNB Bank - Carlsbad, NM",
+      "RECORD_NUM": "20220142648F",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "Federal Home Loan Mortgage Corporation - McLean, VA",
+      "STATUS": "Active",
+      "FILING_DATE": "12/9/2022 1:30 PM",
+      "LAPSE_DATE": "12/9/2027 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "31740": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20229779742B",
+        ""
+      ],
+      "ID": 31740,
+      "DEBTOR": "The Citizens Bank of Clovis - Clovis, NM",
+      "RECORD_NUM": "20220138973F",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "CONE, KOBY   - Portales, NM",
+      "STATUS": "Terminated",
+      "FILING_DATE": "9/26/2022 9:39 AM",
+      "LAPSE_DATE": "9/26/2027 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "34702": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20210119721I",
+        ""
+      ],
+      "ID": 34702,
+      "DEBTOR": "Pioneer Bank (FSB) - Roswell, NM",
+      "RECORD_NUM": "20210119721I",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "Benchmark Business Solutions - Cedar Rapids, IA",
+      "STATUS": "Active",
+      "FILING_DATE": "8/31/2021 12:04 PM",
+      "LAPSE_DATE": "8/31/2026 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "35246": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20220142604B",
+        ""
+      ],
+      "ID": 35246,
+      "DEBTOR": "Farmers & Stockmens Bank - Clayton, NM",
+      "RECORD_NUM": "20220142604B",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "Federal Home Loan Mortgage Corporation - McLean, VA",
+      "STATUS": "Active",
+      "FILING_DATE": "12/9/2022 9:53 AM",
+      "LAPSE_DATE": "12/9/2027 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "38112": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20230155618B",
+        ""
+      ],
+      "ID": 38112,
+      "DEBTOR": "Main Bank - Albuquerque, NM",
+      "RECORD_NUM": "20230155618B",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "Longshot Golf LLC - Albuquerque, NM",
+      "STATUS": "Active",
+      "FILING_DATE": "11/1/2023 10:09 AM",
+      "LAPSE_DATE": "11/1/2028 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "38122": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20230155622I",
+        ""
+      ],
+      "ID": 38122,
+      "DEBTOR": "Main Bank - Albuquerque, NM",
+      "RECORD_NUM": "20230155622I",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "Ingram Properties North LLC - Albuquerque, NM",
+      "STATUS": "Active",
+      "FILING_DATE": "11/1/2023 10:23 AM",
+      "LAPSE_DATE": "11/1/2028 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "38201": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20230155614D",
+        ""
+      ],
+      "ID": 38201,
+      "DEBTOR": "Main Bank - Albuquerque, NM",
+      "RECORD_NUM": "20230155614D",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "24k Limited Liability, LLC - Albuquerque, NM",
+      "STATUS": "Active",
+      "FILING_DATE": "11/1/2023 9:51 AM",
+      "LAPSE_DATE": "11/1/2028 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "38213": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20230155624C",
+        ""
+      ],
+      "ID": 38213,
+      "DEBTOR": "Main Bank - Albuquerque, NM",
+      "RECORD_NUM": "20230155624C",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "JSH Ingram Enterprises INC - Albuquerque, NM",
+      "STATUS": "Active",
+      "FILING_DATE": "11/1/2023 10:28 AM",
+      "LAPSE_DATE": "11/1/2028 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "39720": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20190078915A",
+        ""
+      ],
+      "ID": 39720,
+      "DEBTOR": "SECURITY STATE BANK - FARWELL, TX",
+      "RECORD_NUM": "20190078915A",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "MEEKS, JUSTIN   - OLTON, TX",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "6/27/2019 2:01 PM",
+      "LAPSE_DATE": "6/27/2024 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "46404": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20159707584A",
+        ""
+      ],
+      "ID": 46404,
+      "DEBTOR": "Bank'34 - Alamogordo, NM",
+      "RECORD_NUM": "20100003129K",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "Diebold Incorporated - North Canton, OH",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "2/23/2015 12:52 PM",
+      "LAPSE_DATE": "3/1/2020 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "54733": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20209752303J",
+        ""
+      ],
+      "ID": 54733,
+      "DEBTOR": "James Polk Stone Community Bank - Portales, NM",
+      "RECORD_NUM": "20100008204J",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "Federal Home Loan Bank of Dallas - Irving, TX",
+      "STATUS": "Active",
+      "FILING_DATE": "3/4/2020 10:14 AM",
+      "LAPSE_DATE": "6/4/2030 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "55148": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20150034088B",
+        ""
+      ],
+      "ID": 55148,
+      "DEBTOR": "PLANTERS BANK INC - HOPKINSVILLE, KY",
+      "RECORD_NUM": "20150034088B",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "TC&S/F-W,LLC - SAN JUAN PUEBLO, NM",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "10/6/2015 12:21 PM",
+      "LAPSE_DATE": "10/6/2020 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "61703": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20120013575H",
+        ""
+      ],
+      "ID": 61703,
+      "DEBTOR": "AWAD, SAM   - ALBUQUERQUE, NM",
+      "RECORD_NUM": "20080000003E",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "AUTOMOTIVE FINANCE CORPORATION - CARMEL, IN",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "7/20/2012 6:38 AM",
+      "LAPSE_DATE": "1/2/2018 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "61742": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20120013577K",
+        ""
+      ],
+      "ID": 61742,
+      "DEBTOR": "AWAD, BASSAM   - ALBUQUERQUE, NM",
+      "RECORD_NUM": "20080000002C",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "AUTOMOTIVE FINANCE CORPORATION - CARMEL, IN",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "7/20/2012 6:38 AM",
+      "LAPSE_DATE": "1/2/2018 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "64290": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20159709158B",
+        ""
+      ],
+      "ID": 64290,
+      "DEBTOR": "Bank of New Mexico - Grants, NM",
+      "RECORD_NUM": "20090002455J",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "Federal Home Loan Bank of Dallas - Irving, TX",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "4/24/2015 9:50 AM",
+      "LAPSE_DATE": "2/13/2019 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "64375": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20239787601J",
+        ""
+      ],
+      "ID": 64375,
+      "DEBTOR": "The Bank of Clovis - Clovis, NM",
+      "RECORD_NUM": "20130019456B",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "Federal Home Loan Bank of Dallas - Irving, TX",
+      "STATUS": "Active",
+      "FILING_DATE": "6/23/2023 8:33 AM",
+      "LAPSE_DATE": "11/22/2028 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "66189": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20180069705A",
+        ""
+      ],
+      "ID": 66189,
+      "DEBTOR": "PIONEER BANK (FSB) - Roswell, NM",
+      "RECORD_NUM": "20180069705A",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "Benchmark Business Solutions - Cedar Rapids, IA",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "10/24/2018 8:30 AM",
+      "LAPSE_DATE": "10/24/2023 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "69084": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20229774496I",
+        ""
+      ],
+      "ID": 69084,
+      "DEBTOR": "PIONEER BANK - ROSWELL, NM",
+      "RECORD_NUM": "20120012458G",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "FEDERAL HOME LOAN BANK OF CHICAGO - Chicago, IL",
+      "STATUS": "Active",
+      "FILING_DATE": "4/17/2022 5:06 AM",
+      "LAPSE_DATE": "7/2/2027 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "69241": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20229774495B",
+        ""
+      ],
+      "ID": 69241,
+      "DEBTOR": "CITIZENS BANK OF LAS CRUCES - LAS CRUCES, NM",
+      "RECORD_NUM": "20120012439F",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "FEDERAL HOME LOAN BANK OF CHICAGO - Chicago, IL",
+      "STATUS": "Active",
+      "FILING_DATE": "4/17/2022 5:06 AM",
+      "LAPSE_DATE": "7/2/2027 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "71201": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20189736207H",
+        ""
+      ],
+      "ID": 71201,
+      "DEBTOR": "U.S. BANK NATIONAL ASSOCIATION - New York City, NM",
+      "RECORD_NUM": "20180064511C",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "SMITH, RENNE M  - Denver, CO",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "6/15/2018 11:49 AM",
+      "LAPSE_DATE": "5/21/2023 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "72900": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20180071448B",
+        ""
+      ],
+      "ID": 72900,
+      "DEBTOR": "THE CITIZENS BANK - FARMINGTON, NM",
+      "RECORD_NUM": "20180071448B",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "WEBBANK - Salt Lake City, UT",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "12/12/2018 1:37 PM",
+      "LAPSE_DATE": "12/12/2023 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "73119": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20199744284G",
+        ""
+      ],
+      "ID": 73119,
+      "DEBTOR": "JP MORGAN CHASE BANK NA - PHOENIX, AZ",
+      "RECORD_NUM": "20180071493B",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "MARIE E SEDILLO - Albuquerque, NM",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "5/8/2019 4:18 PM",
+      "LAPSE_DATE": "12/13/2023 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "73133": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20160046105J",
+        ""
+      ],
+      "ID": 73133,
+      "DEBTOR": "Geronimo Holding Corporation - Midland, TX",
+      "RECORD_NUM": "20160046105J",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "COG Operating LLC - Midland, TX",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "10/19/2016 8:00 AM",
+      "LAPSE_DATE": "10/19/2021 12:00 AM",
+      "PAGE_COUNT": 4
+    },
+    "74653": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20150026313F",
+        ""
+      ],
+      "ID": 74653,
+      "DEBTOR": "FIRST NATIONAL BANK OF SANTA FE - SANTA FE, NM",
+      "RECORD_NUM": "20150026313F",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "SANDIA RESORTS, INC., MAKER/ISSUER/ENTITLEMENT HOLDER (Harminder S. Sian owner/director) - ALBUQUERQUE, NM",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "2/10/2015 12:10 PM",
+      "LAPSE_DATE": "2/10/2020 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "75861": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20229777470F",
+        ""
+      ],
+      "ID": 75861,
+      "DEBTOR": "Lea County State Bank - Hobbs, NM",
+      "RECORD_NUM": "20120016098M",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "Fannie Mae - Washington, DC",
+      "STATUS": "Active",
+      "FILING_DATE": "7/12/2022 6:09 AM",
+      "LAPSE_DATE": "8/30/2027 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "76791": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20140004260M",
+        ""
+      ],
+      "ID": 76791,
+      "DEBTOR": "CENTINEL BANK OF TAOS, TAOS COUNTY, NEW MEXICO - TAOS, NM",
+      "RECORD_NUM": "20140004260M",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "WEBBANK - Salt Lake City, UT",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "3/14/2014 3:28 PM",
+      "LAPSE_DATE": "3/14/2019 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "78640": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20179724224A",
+        ""
+      ],
+      "ID": 78640,
+      "DEBTOR": "First Community Bank - Washington, DC",
+      "RECORD_NUM": "20120012949A",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "Wells Fargo Bank, National Association as Trustee* - Columbia, MD",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "2/1/2017 11:22 AM",
+      "LAPSE_DATE": "7/10/2022 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "79108": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20140003850E",
+        ""
+      ],
+      "ID": 79108,
+      "DEBTOR": "LOS ALAMOS NATIONAL BANK - LOS ALAMOS, NM",
+      "RECORD_NUM": "20140003850E",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "U.S. Bank Equipment Finance, a division of U.S. Bank National Association - Marshall, MN",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "3/10/2014 8:58 AM",
+      "LAPSE_DATE": "3/10/2019 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "79267": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20170049392J",
+        ""
+      ],
+      "ID": 79267,
+      "DEBTOR": "BANKS TRANSPORTS LLC - ROSWELL, NM",
+      "RECORD_NUM": "20170049392J",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "First Corporate Solutions, as representative - Sacramento, CA",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "2/9/2017 4:48 PM",
+      "LAPSE_DATE": "2/9/2022 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "81878": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20179731896J",
+        ""
+      ],
+      "ID": 81878,
+      "DEBTOR": "NOTE, LLC - Los Alamos, NM",
+      "RECORD_NUM": "20120019201K",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "Hurley, Toevs, Styles, Hamblin & Panter PA - Albuquerque, NM",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "12/26/2017 11:11 AM",
+      "LAPSE_DATE": "10/19/2022 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "82994": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20209754196F",
+        ""
+      ],
+      "ID": 82994,
+      "DEBTOR": "JPMORGAN CHASE BANK, NATIONAL ASSOCIATION, SUCCESSOR TO BANK ONE TRUST COMPANY, N.A., AS AGENT - SHREVEPORT, LA",
+      "RECORD_NUM": "20150029248H",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "INTERNATIONAL BANK OF COMMERCE - SAN ANTONIO, TX",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "5/15/2020 8:12 AM",
+      "LAPSE_DATE": "5/18/2025 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "84193": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20229779465J",
+        ""
+      ],
+      "ID": 84193,
+      "DEBTOR": "Los Alamos National Bank - Los Alamos, NM",
+      "RECORD_NUM": "20120019808B",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "Fannie Mae - Washington, DC",
+      "STATUS": "Active",
+      "FILING_DATE": "9/14/2022 3:03 PM",
+      "LAPSE_DATE": "10/30/2027 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "85488": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20199745094A",
+        ""
+      ],
+      "ID": 85488,
+      "DEBTOR": "NEW MEXICO BANK & TRUST - ALBUQUERQUE, NM",
+      "RECORD_NUM": "20150026069B",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "NEW MEXICO BANK & TRUST - ALBUQUERQUE, NM",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "6/4/2019 8:00 AM",
+      "LAPSE_DATE": "2/2/2020 12:00 AM",
+      "PAGE_COUNT": 2
+    },
+    "86116": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20150026133J",
+        ""
+      ],
+      "ID": 86116,
+      "DEBTOR": "PIONEER BANK (FSB) - ROSWELL, NM",
+      "RECORD_NUM": "20150026133J",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "GENERAL ELECTRIC CAPITAL CORPORATION - BILLINGS, MT",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "2/4/2015 10:00 AM",
+      "LAPSE_DATE": "2/4/2020 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "86562": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20199750157E",
+        ""
+      ],
+      "ID": 86562,
+      "DEBTOR": "Bank of New Mexico - ALBUQUERQUE, NM",
+      "RECORD_NUM": "20150025155C",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "BANK OF NEW MEXICO - ALBUQUERQUE, NM",
+      "STATUS": "Active",
+      "FILING_DATE": "12/18/2019 10:45 AM",
+      "LAPSE_DATE": "1/2/2030 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "88313": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20140005816J",
+        ""
+      ],
+      "ID": 88313,
+      "DEBTOR": "MY BANK - Belen, NM",
+      "RECORD_NUM": "20140005816J",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "DE LAGE LANDEN FINANCIAL SERVICES, INC. - Wayne, PA",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "4/8/2014 8:00 AM",
+      "LAPSE_DATE": "4/8/2019 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "94883": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20160040384E",
+        ""
+      ],
+      "ID": 94883,
+      "DEBTOR": "First National Bank - El Paso, TX",
+      "RECORD_NUM": "20160040384E",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "COLORADO TIMBER RESOURCES, INC. - SANTA TERESA, NM",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "4/20/2016 1:33 PM",
+      "LAPSE_DATE": "4/20/2021 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "95389": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20220130969G",
+        ""
+      ],
+      "ID": 95389,
+      "DEBTOR": "Coal Bank Holdings, Ltd. - Rio Rancho, NM",
+      "RECORD_NUM": "20220130969G",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "Century Bank - Santa Fe, NM",
+      "STATUS": "Active",
+      "FILING_DATE": "4/28/2022 11:53 AM",
+      "LAPSE_DATE": "4/28/2027 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "97062": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20239787499C",
+        ""
+      ],
+      "ID": 97062,
+      "DEBTOR": "Los alamos National Bank - Los Alamos, NM",
+      "RECORD_NUM": "20180066566A",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "ENTERPRISE BANK & TRUST, AS SUCCESSOR-BY-MERGR TO LOS ALAMOS NATIONAL BANK - Saint Louis, MO",
+      "STATUS": "Active",
+      "FILING_DATE": "6/15/2023 3:02 PM",
+      "LAPSE_DATE": "7/24/2028 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "103904": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20219770838B",
+        ""
+      ],
+      "ID": 103904,
+      "DEBTOR": "FIRST SAVINGS BANK - Alamogordo, NM",
+      "RECORD_NUM": "20210115622C",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "FEENEY, WILLIAM J JR. - PARADISE, TX",
+      "STATUS": "Terminated",
+      "FILING_DATE": "12/15/2021 10:19 AM",
+      "LAPSE_DATE": "6/14/2026 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "104164": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20210115651C",
+        ""
+      ],
+      "ID": 104164,
+      "DEBTOR": "Western Commerce Bank - Carlsbad, NM",
+      "RECORD_NUM": "20210115651C",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "Main Logging Inc - Carlsbad, NM",
+      "STATUS": "Active",
+      "FILING_DATE": "6/15/2021 8:13 AM",
+      "LAPSE_DATE": "6/15/2026 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "104632": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20180060683A",
+        ""
+      ],
+      "ID": 104632,
+      "DEBTOR": "FOUR CORNERS COMMUNITY BANK - CORTEZ, CO",
+      "RECORD_NUM": "20180060683A",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "IMAGENET CONSULTING LLC - OKC, OK",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "1/19/2018 3:05 PM",
+      "LAPSE_DATE": "1/19/2023 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "107396": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20200104796F",
+        ""
+      ],
+      "ID": 107396,
+      "DEBTOR": "Deuthe Bank National Trust Company - Santa Anna, CA",
+      "RECORD_NUM": "20200104796F",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "JoCarol Losee - Lava Hot Springs, ID",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "10/30/2020 10:39 AM",
+      "LAPSE_DATE": "10/30/2025 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "111610": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20209759881F",
+        ""
+      ],
+      "ID": 111610,
+      "DEBTOR": "Farmers and Stockmens Bank - Clayton, NM",
+      "RECORD_NUM": "010524087",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "FEDERAL HOME LOAN BANK OF DALLAS - IRVING, TX",
+      "STATUS": "Active",
+      "FILING_DATE": "12/8/2020 2:37 PM",
+      "LAPSE_DATE": "5/24/2031 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "111629": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20209759852F",
+        ""
+      ],
+      "ID": 111629,
+      "DEBTOR": "THE CARLSBAD NATIONAL BANK - CARLSBAD, NM",
+      "RECORD_NUM": "010524085",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "FEDERAL HOME LOAN BANK OF DALLAS - IRVING, TX",
+      "STATUS": "Active",
+      "FILING_DATE": "12/8/2020 10:34 AM",
+      "LAPSE_DATE": "5/24/2031 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "111646": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20209759851I",
+        ""
+      ],
+      "ID": 111646,
+      "DEBTOR": "WESTERN BANK OF CLOVIS - CLOVIS, NM",
+      "RECORD_NUM": "010524088",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "FEDERAL HOME LOAN BANK OF DALLAS - IRVING, TX",
+      "STATUS": "Active",
+      "FILING_DATE": "12/8/2020 10:33 AM",
+      "LAPSE_DATE": "5/24/2026 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "113185": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20220135197I",
+        ""
+      ],
+      "ID": 113185,
+      "DEBTOR": "ACME IRON AND METAL CO., INC. - Albuquerque, NM",
+      "RECORD_NUM": "20220135197I",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "First National 1870, A division of Sunflower Bank, N.A - Salina, KS",
+      "STATUS": "Active",
+      "FILING_DATE": "7/5/2022 8:00 AM",
+      "LAPSE_DATE": "7/5/2027 12:00 AM",
+      "PAGE_COUNT": 2
+    },
+    "119141": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20249795346H",
+        ""
+      ],
+      "ID": 119141,
+      "DEBTOR": "First Savings Bank - Truth or Consequences, NM",
+      "RECORD_NUM": "20240159758J",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "Taylor'd Esthetics - Truth or Consequences, NM",
+      "STATUS": "Terminated",
+      "FILING_DATE": "2/28/2024 12:35 PM",
+      "LAPSE_DATE": "2/28/2029 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "120002": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20229778287I",
+        ""
+      ],
+      "ID": 120002,
+      "DEBTOR": "FOUR CORNERS COMMUNITY BANK - FARMINGTON, NM",
+      "RECORD_NUM": "2002100713623",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "FEDERAL HOME LOAN BANK OF DALLAS - IRVING, TX",
+      "STATUS": "Active",
+      "FILING_DATE": "8/4/2022 9:56 AM",
+      "LAPSE_DATE": "10/7/2027 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "125939": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20230157356A",
+        ""
+      ],
+      "ID": 125939,
+      "DEBTOR": "Lea County State Bank - Hobbs, NM",
+      "RECORD_NUM": "20230157356A",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "OROZCO, MIGUEL   - Eunice, NM",
+      "STATUS": "Terminated",
+      "FILING_DATE": "12/20/2023 3:02 PM",
+      "LAPSE_DATE": "12/20/2028 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "126334": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20240159156D",
+        ""
+      ],
+      "ID": 126334,
+      "DEBTOR": "PIONEER BANK - Roswell, NM",
+      "RECORD_NUM": "20240159156D",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "MI PUEBLITO MEAT MARKET, LLC - HOBBS, NM",
+      "STATUS": "Active",
+      "FILING_DATE": "2/12/2024 2:44 PM",
+      "LAPSE_DATE": "2/12/2029 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "127700": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20230143699F",
+        ""
+      ],
+      "ID": 127700,
+      "DEBTOR": "Pioneer Bank (FSB) - Roswell, NM",
+      "RECORD_NUM": "20230143699F",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "Benchmark Business Solutions - Cedar Rapids, IA",
+      "STATUS": "Active",
+      "FILING_DATE": "1/3/2023 2:05 PM",
+      "LAPSE_DATE": "1/3/2028 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "127941": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20200091434D",
+        ""
+      ],
+      "ID": 127941,
+      "DEBTOR": "BANK OF AMERICA NATIONAL ASSOCIATION - DALLAS, TX",
+      "RECORD_NUM": "20200091434D",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "JOE MARK MCHANEY - Fort Worth, TX",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "5/10/2020 5:58 PM",
+      "LAPSE_DATE": "5/10/2025 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "137387": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20200092764A",
+        ""
+      ],
+      "ID": 137387,
+      "DEBTOR": "FARMERS & STOCKMENS BANK - CLAYTON, NM",
+      "RECORD_NUM": "20200092764A",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "FEDERAL RESERVE BANK OF KANSAS CITY - KANSAS CITY, MO",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "5/28/2020 4:38 PM",
+      "LAPSE_DATE": "5/28/2025 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "137389": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20200092763D",
+        ""
+      ],
+      "ID": 137389,
+      "DEBTOR": "NEW MEXICO BANK & TRUST - Albuquerque, NM",
+      "RECORD_NUM": "20200092763D",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "FEDERAL RESERVE BANK OF KANSAS CITY - Kansas City, MO",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "5/28/2020 4:31 PM",
+      "LAPSE_DATE": "5/28/2025 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "137444": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20230152541F",
+        ""
+      ],
+      "ID": 137444,
+      "DEBTOR": "CNB Bank - Carlsbad, NM",
+      "RECORD_NUM": "20230152541F",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "Cal's Shade Western Lounge & Package Inc - Carlsbad, NM",
+      "STATUS": "Active",
+      "FILING_DATE": "8/10/2023 9:48 AM",
+      "LAPSE_DATE": "8/10/2028 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "138722": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20239787102B",
+        ""
+      ],
+      "ID": 138722,
+      "DEBTOR": "American Heritage Bank - Clovis, NM",
+      "RECORD_NUM": "20080017951E",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "Federal Home Loan Bank of Dallas - Irving, TX",
+      "STATUS": "Active",
+      "FILING_DATE": "6/6/2023 12:35 AM",
+      "LAPSE_DATE": "9/18/2028 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "143361": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20209751253I",
+        ""
+      ],
+      "ID": 143361,
+      "DEBTOR": "NEW MEXICO BANK & TRUST - ALBUQUERQUE, NM",
+      "RECORD_NUM": "20110005855J",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "NEW MEXICO BANK & TRUST - RIO RANCHO, NM",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "1/28/2020 9:17 AM",
+      "LAPSE_DATE": "4/12/2021 12:00 AM",
+      "PAGE_COUNT": 2
+    },
+    "143398": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20169716252F",
+        ""
+      ],
+      "ID": 143398,
+      "DEBTOR": "LOS ALAMOS NATIONAL BANK - LOS ALAMOS, NM",
+      "RECORD_NUM": "010523057",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "FEDERAL HOME LOAN BANK OF DALLAS - IRVING, TX",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "2/23/2016 10:26 AM",
+      "LAPSE_DATE": "5/23/2021 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "143404": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20169717051D",
+        ""
+      ],
+      "ID": 143404,
+      "DEBTOR": "My Bank - Belen, NM",
+      "RECORD_NUM": "010524083",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "FEDERAL HOME LOAN BANK OF DALLAS - IRVING, TX",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "3/25/2016 10:12 AM",
+      "LAPSE_DATE": "5/24/2021 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "143410": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20169716461B",
+        ""
+      ],
+      "ID": 143410,
+      "DEBTOR": "The First National Bank of Santa Fe - Albuquerque, NM",
+      "RECORD_NUM": "010523062",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "FEDERAL HOME LOAN BANK OF DALLAS - IRVING, TX",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "3/2/2016 11:41 AM",
+      "LAPSE_DATE": "5/23/2021 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "143420": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20169714918C",
+        ""
+      ],
+      "ID": 143420,
+      "DEBTOR": "WESTERN BANK - ALAMOGORDO, NM",
+      "RECORD_NUM": "010524072",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "FEDERAL HOME LOAN BANK OF DALLAS - IRVING, TX",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "1/5/2016 10:45 AM",
+      "LAPSE_DATE": "5/24/2021 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "143688": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20169717289A",
+        ""
+      ],
+      "ID": 143688,
+      "DEBTOR": "Valley National Bank - Espanola, NM",
+      "RECORD_NUM": "010523044",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "FEDERAL HOME LOAN BANK OF DALLAS - IRVING, TX",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "4/7/2016 10:09 AM",
+      "LAPSE_DATE": "5/23/2021 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "152040": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20180069451G",
+        ""
+      ],
+      "ID": 152040,
+      "DEBTOR": "SOUTHWEST CAPITAL BANK - LAS VEGAS, NM",
+      "RECORD_NUM": "20180069451G",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "MARLIN BUSINESS BANK - SALT LAKE CITY, UT",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "10/17/2018 9:42 AM",
+      "LAPSE_DATE": "10/17/2023 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "153576": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20179728937F",
+        ""
+      ],
+      "ID": 153576,
+      "DEBTOR": "FOUR CORNERS COMMUNITY BANK - FARMINGTON, NM",
+      "RECORD_NUM": "20150032963D",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "CILLESSEN, BRIAN G  - ALBUQUERQUE, NM",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "8/18/2017 9:58 AM",
+      "LAPSE_DATE": "8/31/2020 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "154121": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20199746212H",
+        ""
+      ],
+      "ID": 154121,
+      "DEBTOR": "Western Bank - Lordsburg, NM",
+      "RECORD_NUM": "20090017747J",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "Federal Reserve Bank of Dallas - Dallas, TX",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "7/17/2019 1:03 PM",
+      "LAPSE_DATE": "11/18/2024 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "154535": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20150033707C",
+        ""
+      ],
+      "ID": 154535,
+      "DEBTOR": "Los Alamos National Bank - Los Alamos, NM",
+      "RECORD_NUM": "20150033707C",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "Federal Reserve Bank of Kansas City - Kansas City, MO",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "9/24/2015 3:55 PM",
+      "LAPSE_DATE": "9/24/2020 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "162298": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20229776927F",
+        ""
+      ],
+      "ID": 162298,
+      "DEBTOR": "First National Bank of Santa Fe - Santa Fe, NM",
+      "RECORD_NUM": "20120014198K",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "Fannie Mae - Washington, DC",
+      "STATUS": "Active",
+      "FILING_DATE": "6/21/2022 1:26 PM",
+      "LAPSE_DATE": "7/31/2027 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "163855": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20169722965F",
+        ""
+      ],
+      "ID": 163855,
+      "DEBTOR": "Citizens Bankshares, Inc. - Farmington, NM",
+      "RECORD_NUM": "20090009043J",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "Bankers' Bank of the West - Denver, CO",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "12/9/2016 8:00 AM",
+      "LAPSE_DATE": "6/8/2019 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "167737": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20180070579D",
+        ""
+      ],
+      "ID": 167737,
+      "DEBTOR": "Western Heritage Bank - Las Cruces, NM",
+      "RECORD_NUM": "20180070579D",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "A A Chile Inc - Hatch, NM",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "11/19/2018 9:31 AM",
+      "LAPSE_DATE": "11/19/2023 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "170631": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20229780919D",
+        ""
+      ],
+      "ID": 170631,
+      "DEBTOR": "Roadrunner Food Bank, Inc. - Albuquerque, NM",
+      "RECORD_NUM": "20110021567G",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "BBVA USA - Birmingham, AL",
+      "STATUS": "Terminated",
+      "FILING_DATE": "11/3/2022 11:22 AM",
+      "LAPSE_DATE": "12/28/2026 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "178053": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20199743376J",
+        ""
+      ],
+      "ID": 178053,
+      "DEBTOR": "CITIZENS BANK OF LAS CRUCES - LAS CRUCES, NM",
+      "RECORD_NUM": "20140019512D",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "FEDERAL HOME LOAN BANK OF DALLAS - IRVING, TX",
+      "STATUS": "Active",
+      "FILING_DATE": "4/3/2019 4:45 PM",
+      "LAPSE_DATE": "7/14/2029 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "181251": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20160039914H",
+        ""
+      ],
+      "ID": 181251,
+      "DEBTOR": "JP MORGAN CHASE BANK, N.A. - DEERFIELD BEACH, FL",
+      "RECORD_NUM": "20160039914H",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "CONTRERAS, YOLANDA   - LAS VEGAS, NM",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "4/7/2016 12:13 PM",
+      "LAPSE_DATE": "4/7/2021 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "182785": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20209759794I",
+        ""
+      ],
+      "ID": 182785,
+      "DEBTOR": "Bank of New Mexico - Albuquerque, NM",
+      "RECORD_NUM": "20160037839F",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "Bank of New Mexico - Albuquerque, NM",
+      "STATUS": "Terminated",
+      "FILING_DATE": "12/6/2020 1:13 AM",
+      "LAPSE_DATE": "2/4/2026 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "183293": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20199745758B",
+        ""
+      ],
+      "ID": 183293,
+      "DEBTOR": "First American Bank - Las Cruces, NM",
+      "RECORD_NUM": "20170056376J",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "Spotted Dog Brewery LLC - Las Cruces, NM",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "7/1/2019 3:11 PM",
+      "LAPSE_DATE": "9/5/2022 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "184980": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20170051879A",
+        ""
+      ],
+      "ID": 184980,
+      "DEBTOR": "First American Bank - Las Cruces, NM",
+      "RECORD_NUM": "20170051879A",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "Spotted Dog Brewery LLC - Las Cruces, NM",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "4/25/2017 9:15 AM",
+      "LAPSE_DATE": "4/25/2022 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "188768": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20219770349C",
+        ""
+      ],
+      "ID": 188768,
+      "DEBTOR": "POLING, BRETT L  - CLAYTON, NM",
+      "RECORD_NUM": "2002031504428",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "NEW MEXICO BANK & TRUST - ALBUQUERQUE, NM",
+      "STATUS": "Active",
+      "FILING_DATE": "11/30/2021 9:37 AM",
+      "LAPSE_DATE": "3/15/2027 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "188887": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20170057983I",
+        ""
+      ],
+      "ID": 188887,
+      "DEBTOR": "FOUR CORNERS COMMUNITY BANK - FARMINGTON, NM",
+      "RECORD_NUM": "20170057983I",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "IMAGENET CONSULTING LLC - OKC, OK",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "10/24/2017 8:00 AM",
+      "LAPSE_DATE": "10/24/2022 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "189756": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20209754693J",
+        ""
+      ],
+      "ID": 189756,
+      "DEBTOR": "Century Bank - Santa Fe, NM",
+      "RECORD_NUM": "20150031920H",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "ederal Home Loan Bank of Dallas - Irving, NM",
+      "STATUS": "Active",
+      "FILING_DATE": "6/2/2020 8:00 AM",
+      "LAPSE_DATE": "8/3/2030 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "189811": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20220128610C",
+        ""
+      ],
+      "ID": 189811,
+      "DEBTOR": "COMMUNITY LOAN SERVICING, LLC FORMALLY KNOWN AS BAYVIEW LOAN SERVICING, LLC - Coral Gables, FL",
+      "RECORD_NUM": "20220128610C",
+      "RECORD_TYPE": "Lien Financing Statement",
+      "SEC_PARTY": "SMOLEY, CINTHIA ANN  - Ruidoso, NM",
+      "STATUS": "Active",
+      "FILING_DATE": "3/6/2022 8:50 PM",
+      "LAPSE_DATE": "3/6/2027 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "196301": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20169715605A",
+        ""
+      ],
+      "ID": 196301,
+      "DEBTOR": "ACHEN, HOWARD   - Las Cruces, NM",
+      "RECORD_NUM": "20140020772H",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "First New Mexico Bank, Las Crucse - Las Cruces, NM",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "2/1/2016 9:59 AM",
+      "LAPSE_DATE": "8/19/2019 12:00 AM",
+      "PAGE_COUNT": 1
+    },
+    "196672": {
+      "SORT_INDEX": 0,
+      "TITLE": [
+        "20209759855G",
+        ""
+      ],
+      "ID": 196672,
+      "DEBTOR": "LEA COUNTY STATE BANK - HOBBS, NM",
+      "RECORD_NUM": "010523048",
+      "RECORD_TYPE": "Lien Amendment",
+      "SEC_PARTY": "FEDERAL HOME LOAN BANK OF DALLAS - IRVING, TX",
+      "STATUS": "Active",
+      "FILING_DATE": "12/8/2020 10:34 AM",
+      "LAPSE_DATE": "5/23/2031 12:00 AM",
+      "PAGE_COUNT": 1
+    }
+  }
+}

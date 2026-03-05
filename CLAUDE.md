@@ -51,7 +51,18 @@ pytest -m integration             # Integration tests (needs Docker)
 4. Register with `@register_scraper` decorator
 5. Import in `registry.py:_discover_scrapers()`
 6. Add jurisdiction seed data to migration
-7. Add tests with recorded fixture data
+7. **Capture real fixtures from the live portal** (see below)
+8. Add tests using those captured fixtures
+9. **Validate the scraper against the live site** before considering it done
+
+### Fixture and Validation Rules (CRITICAL)
+- **NEVER guess or fabricate HTML/JSON fixtures.** Always capture real responses from the live data source.
+- For REST APIs / Socrata: make real API calls with httpx/curl and save the actual JSON responses as test fixtures.
+- For HTML scrapers: fetch real pages with httpx (or browser if auth required) and save the actual response HTML.
+- **After writing the parser, run it against live data** — not just fixtures. Use `scripts/validate_scrapers.py` or write a quick script that fetches + parses + prints results.
+- **A scraper is not done until `uv run openucc scrape XX` successfully loads data into PostgreSQL.** Passing unit tests alone is not sufficient — run the full pipeline end-to-end.
+- If a data source requires credentials not yet available (e.g., API key pending), document clearly which parts are placeholders and will need validation once access is granted.
+- If anti-bot measures (reCAPTCHA, WAF) block the scraper, **do not mark it as working**. Investigate alternatives or document it as blocked.
 
 ## Conventions
 - All scrapers yield `ScrapedFiling` dataclasses — the loader handles DB persistence

@@ -1,0 +1,35 @@
+[
+  {
+    "collateralid": "5205",
+    "fileid": "6386",
+    "actiontypecode": "A",
+    "actiontype": "add",
+    "recordstatuscode": "A",
+    "recordstatus": "active",
+    "farmproductflag": true,
+    "farmproductallyears": true,
+    "collateraldescription": "ALL LIVESTOCK"
+  },
+  {
+    "collateralid": "11859",
+    "fileid": "14033",
+    "actiontypecode": "A",
+    "actiontype": "add",
+    "recordstatuscode": "A",
+    "recordstatus": "active",
+    "farmproductflag": true,
+    "farmproductallyears": true,
+    "collateraldescription": "ALL FIELD CROPS"
+  },
+  {
+    "collateralid": "11860",
+    "fileid": "14033",
+    "actiontypecode": "A",
+    "actiontype": "add",
+    "recordstatuscode": "A",
+    "recordstatus": "active",
+    "farmproductflag": true,
+    "farmproductallyears": true,
+    "collateraldescription": "HAY"
+  }
+]

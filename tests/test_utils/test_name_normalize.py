@@ -1,5 +1,3 @@
-import pytest
-
 from openucc.utils.name_normalize import (
     normalize_entity_name,
     normalize_name,

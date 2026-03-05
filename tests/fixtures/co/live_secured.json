@@ -1,0 +1,43 @@
+[
+  {
+    "spid": "1",
+    "fileid": "1",
+    "actiontypecode": "A",
+    "actiontype": "add",
+    "recordstatuscd": "A",
+    "recordstatus": "active",
+    "organizationname": "GENERAL MOTORS ACCEPTANCE CORP",
+    "address1": "8055 E TUFTS AVE #300",
+    "city": "DENVER",
+    "state": "CO",
+    "country": "United States",
+    "zipcode": "80237",
+    "assignor": "0"
+  },
+  {
+    "spid": "2",
+    "fileid": "1",
+    "actiontypecode": "A",
+    "actiontype": "add",
+    "recordstatuscd": "A",
+    "recordstatus": "active",
+    "organizationname": "GENERAL MOTORS ACCEPTANCE",
+    "address1": "CORPORATION",
+    "address2": "7951 E. MAPLEWOOD AVE., SUITE 300",
+    "city": "ENGLEWOOD",
+    "state": "CO",
+    "country": "United States",
+    "zipcode": "80111",
+    "assignor": "0"
+  },
+  {
+    "spid": "3",
+    "fileid": "20",
+    "actiontypecode": "A",
+    "actiontype": "add",
+    "recordstatuscd": "A",
+    "recordstatus": "active",
+    "organizationname": "GENERAL MOTORS ACCEPTANCE CORPORATION",
+    "assignor": "0"
+  }
+]

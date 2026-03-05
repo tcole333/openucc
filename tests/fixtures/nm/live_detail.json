@@ -1,0 +1,67 @@
+{
+  "SPECIAL_AMENDMENT_BUTTON_LABEL": null,
+  "HIDE_CERT_BUTTON": true,
+  "HIDE_REQUEST_ACCESS": true,
+  "HIDE_MANAGE_ACCESS": true,
+  "HIDE_HISTORY": false,
+  "HIDE_AMENDMENT_BUTTON": true,
+  "HIDE_SPECIAL_AMENDMENT_BUTTON": true,
+  "CURRENT_RECORD_HAS_OWNERS": false,
+  "CERT_BUTTON_REDIRECTS_TO": null,
+  "DRAWER_DETAIL_LIST": [
+    {
+      "LABEL": "Document Type",
+      "VALUE": "Record Information",
+      "ALERT_YN": false,
+      "TITLE": null,
+      "MODAL_SIZE": null,
+      "TYPE": null,
+      "LINKLABEL": null
+    },
+    {
+      "LABEL": "Record Number",
+      "VALUE": "20190083758F",
+      "ALERT_YN": false,
+      "TITLE": null,
+      "MODAL_SIZE": null,
+      "TYPE": null,
+      "LINKLABEL": null
+    },
+    {
+      "LABEL": "Debtor Name",
+      "VALUE": "Philip J Montoya, Trustee for the Bankruptcy Estate of Johnny Lee Chavez",
+      "ALERT_YN": false,
+      "TITLE": null,
+      "MODAL_SIZE": null,
+      "TYPE": null,
+      "LINKLABEL": null
+    },
+    {
+      "LABEL": "Debtor Address",
+      "VALUE": "PO Box 608, Albuquerque, NM 87103",
+      "ALERT_YN": false,
+      "TITLE": null,
+      "MODAL_SIZE": null,
+      "TYPE": null,
+      "LINKLABEL": null
+    },
+    {
+      "LABEL": "Secured Party Name",
+      "VALUE": "Zia Trust, Inc., as Custodian for Richard Thom",
+      "ALERT_YN": false,
+      "TITLE": null,
+      "MODAL_SIZE": null,
+      "TYPE": null,
+      "LINKLABEL": null
+    },
+    {
+      "LABEL": "Secured Party Address",
+      "VALUE": "PO Box 30928, Albuquerque, NM 87190",
+      "ALERT_YN": false,
+      "TITLE": null,
+      "MODAL_SIZE": null,
+      "TYPE": null,
+      "LINKLABEL": null
+    }
+  ]
+}

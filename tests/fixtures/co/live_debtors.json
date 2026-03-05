@@ -1,0 +1,47 @@
+[
+  {
+    "debtorid": "1",
+    "fileid": "1",
+    "actiontypecode": "A",
+    "actiontype": "add",
+    "recordstatuscode": "A",
+    "recordstatus": "active",
+    "organizationname": "BURT CHEVROLET INC",
+    "address1": "5200 S BROADWAY",
+    "city": "ENGLEWOOD",
+    "state": "CO",
+    "country": "United States",
+    "zipcode": "80110",
+    "efsuniqueid": "7215022039"
+  },
+  {
+    "debtorid": "3",
+    "fileid": "24",
+    "actiontypecode": "A",
+    "actiontype": "add",
+    "recordstatuscode": "A",
+    "recordstatus": "active",
+    "organizationname": "HAJEK CHEVROLET-OLDSMOBILE INC.",
+    "address1": "540 MAIN",
+    "city": "LONGMONT",
+    "state": "CO",
+    "country": "United States",
+    "zipcode": "80501",
+    "efsuniqueid": "10080030"
+  },
+  {
+    "debtorid": "2",
+    "fileid": "24",
+    "actiontypecode": "A",
+    "actiontype": "add",
+    "recordstatuscode": "A",
+    "recordstatus": "active",
+    "organizationname": "HAJEK CHEVROLET-OLDSMOBILE, INC.",
+    "address1": "1330 NO. MAIN",
+    "city": "LONGMONT",
+    "state": "CO",
+    "country": "United States",
+    "zipcode": "80501",
+    "efsuniqueid": "6014089033"
+  }
+]

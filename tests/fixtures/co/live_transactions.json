@@ -1,0 +1,38 @@
+[
+  {
+    "transactionid": "2008F072376",
+    "masterdocumentid": "19872000080",
+    "transactiontype": "Amendment",
+    "filingdate": "2008-07-18T00:00:00.000",
+    "lapsedate": "2016-07-01T00:00:00.000",
+    "filingtype": "ucc",
+    "documenttype": "UCC amendment",
+    "continuation": false,
+    "terminationflag": false,
+    "fileid": "21"
+  },
+  {
+    "transactionid": "20042009974",
+    "masterdocumentid": "19872000243",
+    "transactiontype": "Amendment",
+    "filingdate": "2004-01-29T00:00:00.000",
+    "lapsedate": "2011-07-01T00:00:00.000",
+    "filingtype": "ucc",
+    "documenttype": "UCC amendment",
+    "continuation": false,
+    "terminationflag": false,
+    "fileid": "116"
+  },
+  {
+    "transactionid": "19962041881",
+    "masterdocumentid": "19872000207",
+    "transactiontype": "Amendment",
+    "filingdate": "1996-05-31T00:00:00.000",
+    "lapsedate": "2011-07-01T00:00:00.000",
+    "filingtype": "ucc",
+    "documenttype": "UCC amendment-continuation",
+    "continuation": true,
+    "terminationflag": false,
+    "fileid": "79"
+  }
+]
