@@ -1,10 +1,19 @@
 {
+  "SPECIAL_AMENDMENT_BUTTON_LABEL": null,
+  "HIDE_CERT_BUTTON": true,
+  "HIDE_REQUEST_ACCESS": true,
+  "HIDE_MANAGE_ACCESS": true,
+  "HIDE_HISTORY": false,
+  "HIDE_AMENDMENT_BUTTON": true,
+  "HIDE_SPECIAL_AMENDMENT_BUTTON": true,
+  "CURRENT_RECORD_HAS_OWNERS": false,
+  "CERT_BUTTON_REDIRECTS_TO": null,
   "DRAWER_DETAIL_LIST": [
     {"LABEL": "Document Type", "VALUE": "Record Information"},
-    {"LABEL": "Record Number", "VALUE": "010417005"},
-    {"LABEL": "Debtor Name", "VALUE": "ACME CORPORATION"},
-    {"LABEL": "Debtor Address", "VALUE": "123 CENTRAL AVE\r\nSUITE 400\r\nALBUQUERQUE, NM 87102"},
-    {"LABEL": "Secured Party Name", "VALUE": "FIRST NATIONAL BANK"},
-    {"LABEL": "Secured Party Address", "VALUE": "456 PALACE AVE\r\nSANTA FE, NM 87501"}
+    {"LABEL": "Record Number", "VALUE": "20190083758F"},
+    {"LABEL": "Debtor Name", "VALUE": "Philip J Montoya, Trustee for the Bankruptcy Estate of Johnny Lee Chavez"},
+    {"LABEL": "Debtor Address", "VALUE": "PO Box 608, Albuquerque, NM 87103"},
+    {"LABEL": "Secured Party Name", "VALUE": "Zia Trust, Inc., as Custodian for Richard Thom"},
+    {"LABEL": "Secured Party Address", "VALUE": "PO Box 30928, Albuquerque, NM 87190"}
   ]
 }

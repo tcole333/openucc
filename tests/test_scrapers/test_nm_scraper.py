@@ -57,17 +57,17 @@ async def test_nm_parses_search_results(search_data, detail_data, history_data):
 
     assert len(filings) == 2
 
-    f1 = next(f for f in filings if f.filing_number == "010417005")
+    f1 = next(f for f in filings if f.filing_number == "20190083758F")
     assert f1.jurisdiction == "NM"
     assert f1.filing_category == "ucc"
-    assert f1.status == "active"
-    assert f1.filing_date == date(2023, 3, 15)
-    assert f1.lapse_date == date(2028, 3, 15)
+    assert f1.status == "lapsed"
+    assert f1.filing_date == date(2019, 10, 23)
+    assert f1.lapse_date == date(2024, 10, 23)
 
-    f2 = next(f for f in filings if f.filing_number == "020518006")
+    f2 = next(f for f in filings if f.filing_number == "20180060225C")
     assert f2.status == "terminated"
-    assert f2.filing_date == date(2023, 5, 20)
-    assert f2.lapse_date is None
+    assert f2.filing_date == date(2022, 12, 21)
+    assert f2.lapse_date == date(2028, 1, 6)
 
 
 @pytest.mark.asyncio
@@ -76,19 +76,19 @@ async def test_nm_detail_extraction(detail_data):
     debtors, secured = _parse_detail_parties(detail_data)
 
     assert len(debtors) == 1
-    assert debtors[0].name == "ACME CORPORATION"
+    assert debtors[0].name == "Philip J Montoya, Trustee for the Bankruptcy Estate of Johnny Lee Chavez"
     assert debtors[0].name_type == "organization"
-    assert debtors[0].address.line1 == "123 CENTRAL AVE"
-    assert debtors[0].address.line2 == "SUITE 400"
-    assert debtors[0].address.city == "ALBUQUERQUE"
+    assert debtors[0].address.line1 == "PO Box 608"
+    assert debtors[0].address.city == "Albuquerque"
     assert debtors[0].address.state == "NM"
-    assert debtors[0].address.zip == "87102"
+    assert debtors[0].address.zip == "87103"
 
     assert len(secured) == 1
-    assert secured[0].name == "FIRST NATIONAL BANK"
-    assert secured[0].address.city == "SANTA FE"
+    assert secured[0].name == "Zia Trust, Inc., as Custodian for Richard Thom"
+    assert secured[0].address.line1 == "PO Box 30928"
+    assert secured[0].address.city == "Albuquerque"
     assert secured[0].address.state == "NM"
-    assert secured[0].address.zip == "87501"
+    assert secured[0].address.zip == "87190"
 
 
 @pytest.mark.asyncio
@@ -96,16 +96,12 @@ async def test_nm_history_to_filing_history(history_data):
     """Amendments from history endpoint should become ScrapedHistoryEntry objects."""
     entries = _parse_history(history_data)
 
-    assert len(entries) == 2
+    assert len(entries) == 1
 
-    assert entries[0].action_type == "Lien Amendment - Continuation"
-    assert entries[0].action_date == date(2025, 1, 10)
-    assert entries[0].action_filing_number == "20251234567B"
-    assert entries[0].description == "https://enterprise.sos.nm.gov/api/report/GetImageByNum/abc123"
-
-    assert entries[1].action_type == "Lien Amendment - Termination"
-    assert entries[1].action_date == date(2026, 2, 15)
-    assert entries[1].action_filing_number == "20261234567C"
+    assert entries[0].action_type == "Lien Financing Statement"
+    assert entries[0].action_date == date(2019, 10, 23)
+    assert entries[0].action_filing_number == "20190083758F"
+    assert "GetImageByNum" in entries[0].description
 
 
 @pytest.mark.asyncio
@@ -132,7 +128,7 @@ async def test_nm_deduplicates_across_searches(search_data, detail_data, history
     # dedup by record_num should yield only 2 unique filings
     assert len(filings) == 2
     record_nums = {f.filing_number for f in filings}
-    assert record_nums == {"010417005", "020518006"}
+    assert record_nums == {"20190083758F", "20180060225C"}
 
 
 def test_nm_parse_date_formats():

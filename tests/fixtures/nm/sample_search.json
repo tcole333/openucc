@@ -1,29 +1,28 @@
 {
   "template": [],
   "rows": {
-    "1": {
-      "TITLE": ["20231234567", ""],
-      "ID": 100,
-      "DEBTOR": "ACME CORPORATION - ALBUQUERQUE, NM",
-      "RECORD_NUM": "010417005",
+    "3184": {
+      "TITLE": ["20190083758F", ""],
+      "ID": 3184,
+      "DEBTOR": "Philip J Montoya, Trustee for the Bankruptcy Estate of Johnny Lee Chavez - Albuquerque, NM",
+      "RECORD_NUM": "20190083758F",
       "RECORD_TYPE": "Lien Initial",
-      "SEC_PARTY": "FIRST NATIONAL BANK - SANTA FE, NM",
-      "STATUS": "Active",
-      "FILING_DATE": "3/15/2023 10:30 AM",
-      "LAPSE_DATE": "3/15/2028 12:00 AM",
+      "SEC_PARTY": "Zia Trust, Inc., as Custodian for Richard Thom - Albuquerque, NM",
+      "STATUS": "Lapsed",
+      "FILING_DATE": "10/23/2019 3:20 PM",
+      "LAPSE_DATE": "10/23/2024 12:00 AM",
       "PAGE_COUNT": 3
     },
-    "2": {
-      "TITLE": ["20239876543", ""],
-      "ID": 200,
-      "DEBTOR": "BETA LLC - LAS CRUCES, NM",
-      "RECORD_NUM": "020518006",
+    "4335": {
+      "TITLE": ["20229782162B", ""],
+      "ID": 4335,
+      "DEBTOR": "HOY, LONNIE R  - MAXWELL, NM",
+      "RECORD_NUM": "20180060225C",
       "RECORD_TYPE": "Lien Initial",
-      "SEC_PARTY": "WELLS FARGO BANK - DENVER, CO",
+      "SEC_PARTY": "AIMBANK - RATON, NM",
       "STATUS": "Terminated",
-      "FILING_DATE": "5/20/2023 2:15 PM",
-      "LAPSE_DATE": "",
-      "PAGE_COUNT": 2
+      "FILING_DATE": "12/21/2022 2:12 PM",
+      "LAPSE_DATE": "1/6/2028 12:00 AM"
     }
   }
 }

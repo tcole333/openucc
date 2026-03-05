@@ -143,14 +143,48 @@ def _parse_detail_parties(detail_data: dict) -> tuple[list[ScrapedParty], list[S
 
 
 def _parse_address(addr_str: str) -> ScrapedAddress:
-    """Parse a multi-line address string into ScrapedAddress."""
+    """Parse an address string into ScrapedAddress.
+
+    Handles both multi-line format (newline-separated) and single-line
+    comma-separated format (e.g. "PO Box 608, Albuquerque, NM 87103").
+    """
     lines = [ln.strip() for ln in addr_str.replace("\r\n", "\n").split("\n") if ln.strip()]
     if not lines:
         return ScrapedAddress()
+
+    # If single line with commas, split on commas instead
+    if len(lines) == 1 and ", " in lines[0]:
+        parts = [p.strip() for p in lines[0].split(",")]
+        if len(parts) >= 2:
+            # Last part should be "ST ZIP" or "ST"
+            last = parts[-1].strip()
+            tokens = last.split()
+            state = None
+            zip_code = None
+            if len(tokens) >= 2 and len(tokens[0]) == 2 and tokens[0].isalpha():
+                state = tokens[0].upper()
+                zip_code = tokens[1]
+            elif len(tokens) == 1 and len(tokens[0]) == 2 and tokens[0].isalpha():
+                state = tokens[0].upper()
+            else:
+                # Can't parse state/zip, treat whole thing as line1
+                return ScrapedAddress(line1=lines[0])
+
+            city = parts[-2].strip() if len(parts) >= 2 else None
+            line1 = ", ".join(parts[:-2]).strip() if len(parts) > 2 else None
+
+            return ScrapedAddress(
+                line1=line1,
+                city=city,
+                state=state,
+                zip=zip_code,
+            )
+        return ScrapedAddress(line1=lines[0])
+
     if len(lines) == 1:
         return ScrapedAddress(line1=lines[0])
 
-    # Last line is typically "CITY, ST ZIP" or "CITY, ST"
+    # Multi-line: last line is typically "CITY, ST ZIP" or "CITY, ST"
     last = lines[-1]
     address = ScrapedAddress(line1=lines[0])
     if len(lines) > 2:

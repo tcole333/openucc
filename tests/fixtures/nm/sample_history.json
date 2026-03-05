@@ -1,20 +1,18 @@
 {
   "AMENDMENT_LIST": [
     {
-      "AMENDMENT_TYPE": "Lien Amendment - Continuation",
-      "AMENDMENT_NUM": "20251234567B",
-      "AMENDMENT_DATE": "01/10/2025",
-      "AMENDMENT_ID": 150,
-      "DOWNLOAD_LINK": "/api/report/GetImageByNum/abc123"
-    },
-    {
-      "AMENDMENT_TYPE": "Lien Amendment - Termination",
-      "AMENDMENT_NUM": "20261234567C",
-      "AMENDMENT_DATE": "02/15/2026",
-      "AMENDMENT_ID": 151,
-      "DOWNLOAD_LINK": "/api/report/GetImageByNum/def456"
+      "AMENDMENT_TYPE": "Lien Financing Statement",
+      "AMENDMENT_NUM": "20190083758F",
+      "AMENDMENT_DATE": "10/23/2019",
+      "AMENDMENT_ID": 3184,
+      "DOWNLOAD_LINK": "/api/report/GetImageByNum/162086177085058086055052186218163254181168065018"
     }
   ],
   "HISTORY_LIST": [],
-  "TEMPLATE": [{"label": "UCC Type", "id": "AMENDMENT_TYPE"}]
+  "TEMPLATE": [
+    {"label": "UCC Type", "id": "AMENDMENT_TYPE"},
+    {"label": "Control ID", "id": "AMENDMENT_NUM"},
+    {"label": "Date", "id": "AMENDMENT_DATE"},
+    {"label": "Image Download", "id": "DOWNLOAD_LINK", "type": "download"}
+  ]
 }
