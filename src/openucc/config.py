@@ -16,6 +16,11 @@ class Settings(BaseSettings):
     # California
     ca_api_key: str | None = None
 
+    # Anti-bot / CAPTCHA
+    capsolver_api_key: str | None = None
+    proxy_url: str | None = None
+    headless: bool = True
+
     # Rate limiting defaults
     default_rate_limit_seconds: float = 1.0
 

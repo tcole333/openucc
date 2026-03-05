@@ -45,6 +45,17 @@ browser = [
     "beautifulsoup4>=4.12.0",
     "lxml>=5.0.0",
 ]
+tls = [
+    "curl_cffi>=0.7.0",
+]
+stealth = [
+    "patchright>=1.0.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=5.0.0",
+]
+captcha = [
+    "capsolver-python>=1.0.0",
+]
 
 [project.scripts]
 openucc = "openucc.cli.main:app"
