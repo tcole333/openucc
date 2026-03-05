@@ -38,6 +38,7 @@ def _discover_scrapers() -> None:
     import openucc.scrapers.ky.scraper  # noqa: F401
     import openucc.scrapers.nm.scraper  # noqa: F401
     import openucc.scrapers.ny.scraper  # noqa: F401
+    import openucc.scrapers.ok.scraper  # noqa: F401
     import openucc.scrapers.or_.scraper  # noqa: F401
     import openucc.scrapers.ri.scraper  # noqa: F401
     import openucc.scrapers.sc.scraper  # noqa: F401
