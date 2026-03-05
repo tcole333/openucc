@@ -52,12 +52,13 @@ async def human_delay(min_ms: int = 500, max_ms: int = 2000) -> None:
     await asyncio.sleep(delay)
 
 
-async def human_type(page, selector: str, text: str) -> None:
+async def human_type(page, element_or_selector, text: str) -> None:
     """Type text into a form field with human-like keystroke timing.
 
+    Accepts either a Playwright Locator element or a CSS selector string.
     Clears the field first, then types each character with random delay.
     """
-    element = page.locator(selector)
+    element = page.locator(element_or_selector) if isinstance(element_or_selector, str) else element_or_selector
     await element.click()
     await element.fill("")
     for char in text:
