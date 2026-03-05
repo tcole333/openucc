@@ -1,0 +1,61 @@
+{
+  "filing_type": "UCC1 - Financing Statement",
+  "filings": [
+    {
+      "file_number": "20060108516M",
+      "filing_date": "5/19/2006",
+      "filing_type": "UCC1 - Financing Statement",
+      "lapse_date": "5/19/2031",
+      "parties": [
+        {
+          "record_type": "Debtor",
+          "name": "Porter, John",
+          "address": "400 E Adams Ave, Greenwood, MS, 38930-3104"
+        },
+        {
+          "record_type": "Debtor",
+          "name": "M & P Equipment Co",
+          "address": "10047 County Rd 253, Sidon, MS, 38954-9707"
+        },
+        {
+          "record_type": "SecuredParty",
+          "name": "Deere & Company",
+          "address": "6400 Nw 86th Street, Johnston, IA, 50131"
+        }
+      ]
+    },
+    {
+      "file_number": "20110300273B",
+      "filing_date": "1/20/2011",
+      "filing_type": "UCC3 - Amendment Continuation",
+      "lapse_date": "",
+      "parties": [
+        {
+          "record_type": "Assignor",
+          "name": "Deere & Company",
+          "address": ", , ,"
+        }
+      ]
+    },
+    {
+      "file_number": "20110324961B",
+      "filing_date": "2/23/2011",
+      "filing_type": "UCC3 - Amendment Parties",
+      "lapse_date": "",
+      "parties": [
+        {
+          "record_type": "Debtor",
+          "name": "Deere & Company",
+          "address": "6400 NW 86TH ST, JOHNSTON, IA, 50131-2945"
+        }
+      ]
+    },
+    {
+      "file_number": "20110400465B",
+      "filing_date": "5/25/2011",
+      "filing_type": "UCC3 - Amendment Termination",
+      "lapse_date": "",
+      "parties": []
+    }
+  ]
+}

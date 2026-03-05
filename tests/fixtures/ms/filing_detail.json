@@ -1,0 +1,33 @@
+{
+  "filing_type": "UCC1 - Public Finance",
+  "filings": [
+    {
+      "file_number": "20254613500A",
+      "filing_date": "6/2/2025",
+      "filing_type": "UCC1 - Public Finance",
+      "lapse_date": "6/2/2055",
+      "parties": [
+        {
+          "record_type": "Debtor",
+          "name": "REGIONS FINANCIAL",
+          "address": "417 20TH ST N, BIRMINGHAM, AL, 35203"
+        },
+        {
+          "record_type": "Debtor",
+          "name": "REGIONS BANK",
+          "address": "105 OFFICE PARK DR, MOUNTAIN BRK, AL, 35223"
+        },
+        {
+          "record_type": "SecuredParty",
+          "name": "M WASHINGTON LIVING ESTATE TRUST",
+          "address": "PO BOX 1681, RIDGELAND, MS, 39158"
+        },
+        {
+          "record_type": "SecuredParty",
+          "name": "Washington, Melody",
+          "address": "PO BOX 1464, RIDGELAND, MS, 39158"
+        }
+      ]
+    }
+  ]
+}
