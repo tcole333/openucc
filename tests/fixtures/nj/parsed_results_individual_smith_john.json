@@ -1,0 +1,102 @@
+[
+  {
+    "last_name": "SMITH",
+    "first_name": "JOHN",
+    "middle_name": "J",
+    "city": "TUCKERTON",
+    "filing_number": "51656300",
+    "filing_status": "Active",
+    "filing_date": "04/29/2016",
+    "page_count": "3"
+  },
+  {
+    "last_name": "SMITH",
+    "first_name": "JOHN",
+    "middle_name": "S",
+    "city": "CLEMENTON",
+    "filing_number": "57210751",
+    "filing_status": "Active",
+    "filing_date": "05/17/2024",
+    "page_count": "2"
+  },
+  {
+    "last_name": "SMITH",
+    "first_name": "JOHN",
+    "middle_name": "O",
+    "city": "VERNON",
+    "filing_number": "57248774",
+    "filing_status": "Active",
+    "filing_date": "06/11/2024",
+    "page_count": "2"
+  },
+  {
+    "last_name": "SMITH",
+    "first_name": "JOHN",
+    "middle_name": "W",
+    "city": "HILLSBOROUGH",
+    "filing_number": "57149660",
+    "filing_status": "Active",
+    "filing_date": "04/10/2024",
+    "page_count": "2"
+  },
+  {
+    "last_name": "SMITH",
+    "first_name": "JOHN",
+    "middle_name": "A",
+    "city": "COLUMBUS",
+    "filing_number": "51458401",
+    "filing_status": "Active",
+    "filing_date": "12/16/2015",
+    "page_count": "3"
+  },
+  {
+    "last_name": "SMITH",
+    "first_name": "JOHN",
+    "middle_name": "CURTIS",
+    "city": "FRANKLIN",
+    "filing_number": "58125915",
+    "filing_status": "Active",
+    "filing_date": "12/06/2025",
+    "page_count": "2"
+  },
+  {
+    "last_name": "SMITH",
+    "first_name": "JOHN",
+    "middle_name": "",
+    "city": "TOMS RIVER",
+    "filing_number": "58103265",
+    "filing_status": "Active",
+    "filing_date": "12/02/2025",
+    "page_count": "2"
+  },
+  {
+    "last_name": "SMITH",
+    "first_name": "JOHN",
+    "middle_name": "W",
+    "city": "HILLSBOROUGH",
+    "filing_number": "55155944",
+    "filing_status": "Active",
+    "filing_date": "04/15/2021",
+    "page_count": "1"
+  },
+  {
+    "last_name": "SMITH",
+    "first_name": "JOHN",
+    "middle_name": "",
+    "city": "SOUTH AMBOY",
+    "filing_number": "54351363",
+    "filing_status": "Active",
+    "filing_date": "06/29/2020",
+    "page_count": "2"
+  },
+  {
+    "last_name": "SMITH",
+    "first_name": "JOHN",
+    "middle_name": "S",
+    "city": "SOMERDALE",
+    "filing_number": "55904256",
+    "filing_status": "Active",
+    "filing_date": "04/22/2022",
+    "page_count": "2"
+  }
+]

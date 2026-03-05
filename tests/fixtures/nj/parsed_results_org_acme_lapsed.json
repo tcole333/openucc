@@ -1,0 +1,72 @@
+[
+  {
+    "org_name": "ACME MOTORS INC",
+    "city": "SOUTH BRUNSWICK",
+    "filing_number": "22635044",
+    "filing_status": "Active",
+    "filing_date": "10/21/2004"
+  },
+  {
+    "org_name": "ACME FURNITURE (NEW JERSEY) INDUSTRY INC",
+    "city": "DAYTON",
+    "filing_number": "24735827",
+    "filing_status": "Active",
+    "filing_date": "05/14/2008"
+  },
+  {
+    "org_name": "ACME SMART LIVING",
+    "city": "WEST ORANGE",
+    "filing_number": "54274743",
+    "filing_status": "Active",
+    "filing_date": "06/27/2020"
+  },
+  {
+    "org_name": "ACMETEK GLOBAL SOLUTIONS, INC.",
+    "city": "PRINCETON",
+    "filing_number": "51780382",
+    "filing_status": "Active",
+    "filing_date": "07/20/2016"
+  },
+  {
+    "org_name": "ACME DEVELOPMENT, L.L.C.",
+    "city": "NUTLEY",
+    "filing_number": "26135854",
+    "filing_status": "Active",
+    "filing_date": "02/02/2012"
+  },
+  {
+    "org_name": "ACME TOWING OCEAN COUNTY LLC",
+    "city": "LAKEWOOD",
+    "filing_number": "57305950",
+    "filing_status": "Active",
+    "filing_date": "07/18/2024"
+  },
+  {
+    "org_name": "ACME FURNITURE INDUSTRY INC",
+    "city": "DAYTON",
+    "filing_number": "25312287",
+    "filing_status": "Active",
+    "filing_date": "07/24/2009"
+  },
+  {
+    "org_name": "ACME CUSTOMS BROKERAGE LLC",
+    "city": "LYNDHURST",
+    "filing_number": "54132694",
+    "filing_status": "Lapsed",
+    "filing_date": "06/11/2020"
+  },
+  {
+    "org_name": "ACMETEK GLOBAL SOLUTIONS INC",
+    "city": "PRINCETON",
+    "filing_number": "54209871",
+    "filing_status": "Lapsed",
+    "filing_date": "06/15/2020"
+  },
+  {
+    "org_name": "ACME MOTORS, INC.",
+    "city": "MONMOUTH JUNCTION",
+    "filing_number": "25181258",
+    "filing_status": "Active",
+    "filing_date": "04/03/2009"
+  }
+]
