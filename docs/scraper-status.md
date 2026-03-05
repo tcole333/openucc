@@ -14,7 +14,7 @@ Last validated: 2026-03-05
 
 ---
 
-## Working (10 states)
+## Working (12 states)
 
 | State | Source | Records | Last E2E Test | Notes |
 |-------|--------|---------|---------------|-------|
@@ -27,7 +27,9 @@ Last validated: 2026-03-05
 | **NY** | HTML scrape (httpx) | 87 (ABC/XYZ/ZAK) | 2026-03-05 | No anti-bot. Portal has limited hours (offline ~11 PM ET). Debtors + secured parties with addresses. |
 | **OR** | Socrata | 2,283 (full dataset) | 2026-03-04 | Small dataset (~5K rows). Fixed `image_link` dict bug. |
 | **RI** | HTML scrape (httpx) | 118 (ZA/ZB only) | 2026-03-05 | Requires 2-char prefixes (single letters return nothing). 776 prefix searches for full crawl (~26 min). Debtor names, filing info, city/state. No secured party names (need detail page, deferred). |
+| **OK** | JSON API (httpx) | 24 (ZZ only) | 2026-03-05 | okcc.online (County Clerk portal). Search + detail endpoints. Debtors, secured parties, collateral, cross-references. Alphabetical prefix crawl with subdivision. |
 | **SC** | HTML scrape (httpx) | 44 (ZAK only) | 2026-03-05 | 3-step wizard, no CAPTCHA. Tier 3: filing index only (no party details without payment). Debtor names in raw_data. |
+| **WI** | JSON API (httpx) | 27 (ZZ only) | 2026-03-05 | wimsapi.dfi.wi.gov. Backend API has no CAPTCHA despite frontend reCAPTCHA v2. Full debtor addresses from detail endpoint. Dedup by lien number (API returns one row per debtor variant). |
 
 ## Code Done — Needs E2E Verification (0 states)
 
@@ -43,13 +45,6 @@ Last validated: 2026-03-05
 ## Next Up — Easy Targets (states to build next)
 
 Priority order based on effort vs value. Focus on states where we can get data without fighting anti-bot.
-
-### Immediate (no anti-bot, free)
-
-| # | State | Source | Effort | Notes |
-|---|-------|--------|--------|-------|
-| 1 | **OK** | HTML scrape | Low | okcc.online (Oklahoma County Clerk, not SOS). Free, no CAPTCHA, no login. Debtor/SP names, filing dates, collateral. SOS only handles agricultural liens (sos.ok.gov/cfs). |
-| 2 | **WI** | HTML scrape | Low-Med | wims.dfi.wi.gov (Dept of Financial Institutions, not SOS). Free basic search, no CAPTCHA. Free account for full search with sorting/filtering. Paid bulk: $250/week. |
 
 ### Medium Effort (WAF, CAPTCHA, or session auth needed)
 
