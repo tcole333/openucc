@@ -35,11 +35,11 @@ def upgrade() -> None:
     # Create pg_trgm extension and GIN indexes on name_normalized
     op.execute("CREATE EXTENSION IF NOT EXISTS pg_trgm")
     op.execute(
-        "CREATE INDEX CONCURRENTLY IF NOT EXISTS ix_debtor_name_trgm "
+        "CREATE INDEX IF NOT EXISTS ix_debtor_name_trgm "
         "ON ucc_debtors USING gin (name_normalized gin_trgm_ops)"
     )
     op.execute(
-        "CREATE INDEX CONCURRENTLY IF NOT EXISTS ix_sp_name_trgm "
+        "CREATE INDEX IF NOT EXISTS ix_sp_name_trgm "
         "ON ucc_secured_parties USING gin (name_normalized gin_trgm_ops)"
     )
 
