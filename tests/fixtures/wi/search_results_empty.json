@@ -1,0 +1,16 @@
+{
+    "data": {
+        "data": [],
+        "totalSumValues": null,
+        "currentPage": 1,
+        "totalPages": 0,
+        "totalCount": 0,
+        "pageSize": 10,
+        "hasPreviousPage": false,
+        "hasNextPage": false,
+        "messages": null,
+        "succeeded": true
+    },
+    "messages": [],
+    "succeeded": true
+}

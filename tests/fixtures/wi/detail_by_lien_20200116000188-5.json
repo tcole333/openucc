@@ -1,0 +1,25 @@
+{
+    "data": {
+        "idLien": 300984,
+        "lienGuid": "33888c2a-865d-4ca1-9bdf-597159c4aa0a",
+        "filingHistoryGuid": null,
+        "lienNumber": "20200116000188-5",
+        "lienType": "Initial Financing Statement",
+        "filingType": "UCC1 Initial Financing Statement",
+        "filingDate": "2020-01-16T10:25:49.897",
+        "lapseDate": "2030-01-16T00:00:00",
+        "purgedDate": "2037-01-16T00:00:00",
+        "expungedDate": null,
+        "isExpunged": false,
+        "terminationDate": null,
+        "lienStatus": "Active",
+        "isOnlineFiling": false,
+        "isFollow": false,
+        "auditEmail": [],
+        "debtorName": "Lake View Motors LLC",
+        "debtorType": "Organization",
+        "debtorAddress": "9555 S Chicago Rd, Oak Creek, WI, 53154, USA"
+    },
+    "messages": [],
+    "succeeded": true
+}
