@@ -166,6 +166,7 @@ class ScrapeRun(Base):
     records_fetched: int = Column(Integer, default=0)
     records_created: int = Column(Integer, default=0)
     records_updated: int = Column(Integer, default=0)
+    records_failed: int = Column(Integer, default=0)
     error_message: str | None = Column(Text)
     config: dict | None = Column(JSONB)
 

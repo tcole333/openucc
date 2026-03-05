@@ -111,6 +111,7 @@ async def run_scrape(scraper: BaseScraper, since: date | None = None) -> dict:
             run.records_fetched = stats["records_fetched"]
             run.records_created = stats["records_created"]
             run.records_updated = stats["records_updated"]
+            run.records_failed = stats["records_failed"]
             await session.commit()
 
         logger.info(
