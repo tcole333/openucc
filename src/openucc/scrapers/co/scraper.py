@@ -73,6 +73,15 @@ class ColoradoScraper(SocrataScraper):
     }
 
     async def fetch_all(self) -> AsyncIterator[ScrapedFiling]:
+        async for filing in self._fetch_filings():
+            yield filing
+
+    async def fetch_updates(self, since: date) -> AsyncIterator[ScrapedFiling]:
+        where = f"filingdate >= '{since.isoformat()}'"
+        async for filing in self._fetch_filings(txn_where=where):
+            yield filing
+
+    async def _fetch_filings(self, txn_where: str | None = None) -> AsyncIterator[ScrapedFiling]:
         """Load all 4 datasets, join on fileid, yield unified filings."""
 
         # Phase 1: Load transactions (filings) keyed by fileid
@@ -80,7 +89,7 @@ class ColoradoScraper(SocrataScraper):
         fileid_to_txnid: dict[str, str] = {}
 
         logger.info("[CO] Loading transactions...")
-        async for row in self._paginate(self.dataset_ids["transactions"]):
+        async for row in self._paginate(self.dataset_ids["transactions"], where=txn_where):
             fileid = (row.get("fileid") or "").strip()
             txn_id = (row.get("transactionid") or "").strip()
             if not fileid or not txn_id:

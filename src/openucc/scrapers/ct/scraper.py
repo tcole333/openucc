@@ -92,13 +92,22 @@ class ConnecticutScraper(SocrataScraper):
     dataset_ids = {"filings": "xfev-8smz"}
 
     async def fetch_all(self) -> AsyncIterator[ScrapedFiling]:
+        async for filing in self._fetch_filings():
+            yield filing
+
+    async def fetch_updates(self, since: date) -> AsyncIterator[ScrapedFiling]:
+        where = f"dt_accept >= '{since.isoformat()}'"
+        async for filing in self._fetch_filings(where=where):
+            yield filing
+
+    async def _fetch_filings(self, where: str | None = None) -> AsyncIterator[ScrapedFiling]:
         """CT is denormalized: each row has one debtor + one secured party.
         We group by filing_number to merge parties onto a single filing."""
         filings: dict[str, ScrapedFiling] = {}
         seen_debtors: dict[str, set[str]] = {}
         seen_secured: dict[str, set[str]] = {}
 
-        async for row in self._paginate(self.dataset_ids["filings"]):
+        async for row in self._paginate(self.dataset_ids["filings"], where=where):
             fn = (row.get("id_ucc_flng_nbr") or "").strip()
             if not fn:
                 continue

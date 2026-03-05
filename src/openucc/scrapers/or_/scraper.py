@@ -49,12 +49,21 @@ class OregonScraper(SocrataScraper):
     dataset_ids = {"filings": "snfi-f79b"}
 
     async def fetch_all(self) -> AsyncIterator[ScrapedFiling]:
+        async for filing in self._fetch_filings():
+            yield filing
+
+    async def fetch_updates(self, since: date) -> AsyncIterator[ScrapedFiling]:
+        where = f"filing_date >= '{since.isoformat()}'"
+        async for filing in self._fetch_filings(where=where):
+            yield filing
+
+    async def _fetch_filings(self, where: str | None = None) -> AsyncIterator[ScrapedFiling]:
         """OR has party_type rows — group by file_number, split DB/SP."""
         filings: dict[str, ScrapedFiling] = {}
         seen_debtors: dict[str, set[str]] = {}
         seen_secured: dict[str, set[str]] = {}
 
-        async for row in self._paginate(self.dataset_ids["filings"]):
+        async for row in self._paginate(self.dataset_ids["filings"], where=where):
             raw_fn = (row.get("file_number") or "").strip()
             if not raw_fn:
                 continue
