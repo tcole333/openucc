@@ -31,9 +31,13 @@ Last validated: 2026-03-05
 | **SC** | HTML scrape (httpx) | 44 (ZAK only) | 2026-03-05 | 3-step wizard, no CAPTCHA. Tier 3: filing index only (no party details without payment). Debtor names in raw_data. |
 | **WI** | JSON API (httpx) | 27 (ZZ only) | 2026-03-05 | wimsapi.dfi.wi.gov. Backend API has no CAPTCHA despite frontend reCAPTCHA v2. Full debtor addresses from detail endpoint. Dedup by lien number (API returns one row per debtor variant). |
 
-## Code Done — Needs E2E Verification (0 states)
+## Code Done — Needs E2E Verification (3 states)
 
-(All moved to Working!)
+| State | Source | Tests | Notes |
+|-------|--------|-------|-------|
+| **MS** | HTML scrape (curl_cffi) | 21 passing | business.sos.ms.gov STAR portal. ASP.NET WebForms + Kendo UI. Non-standard StartsWith prefix search + filing chain detail. Full party info with addresses, filing history. Dedup by filing number. |
+| **NE** | JSON API (curl_cffi) | 28 passing | business.nebraska.gov REST API. New React SPA system (Dec 2025). Day-by-day date enumeration with alphabetical subdivision at 100-result limit. SSL cert chain issues (verify=False). Debtor/SP names in "NAME - CITY, ST" format. |
+| **NJ** | HTML scrape (curl_cffi) | 22 passing | njportal.com ASP.NET 3-step wizard. Free non-certified search. Tier 3: filing index only (debtor name/city, filing number, status, date — no secured party/collateral). Org + individual search with __doPostBack pagination. |
 
 ## Blocked (2 states)
 
@@ -50,27 +54,24 @@ Priority order based on effort vs value. Focus on states where we can get data w
 
 | # | State | Source | Effort | Notes |
 |---|-------|--------|--------|-------|
-| 3 | **ND** | HTML scrape | Medium | cis.sos.nd.gov/UCCPublicSearch. Custom image CAPTCHA required for every search. All filings online since March 2016. |
-| 4 | **MS** | HTML scrape | Medium | business.sos.ms.gov. Free public tier + $5/search subscription tier. Session auth required on search portals. No WAF detected. Bulk download portal exists (login required). |
-| 5 | **IN** | HTML scrape | Medium | bsd.sos.in.gov/PublicUCCSearch. reCAPTCHA v2 on every search (IP allowlist exists but won't apply to us). |
-| 6 | **TN** | JSON API | Medium | tncab.tnsos.gov (new system, replaced tnbear Feb 2025). Cloudflare Turnstile CAPTCHA + CSRF token. JSON responses. |
-| 7 | **IA** | JSON API | Medium | filings.sos.iowa.gov. reCAPTCHA v3 + Akamai WAF blocks non-browser clients. JSON endpoints behind server-signed URL tokens. |
-| 8 | **VA** | HTML scrape | Medium | reCAPTCHA v3 but Playwright scored 0.9 (passable). Rich structured data. |
-| 9 | **OH** | HTML scrape | Medium | Cloudflare WAF. Free portal. |
-| 10 | **GA** | HTML scrape | Medium | County-based (GSCCCA). Free limited-use account. |
-| 11 | **MO** | HTML scrape | Medium | 403 on direct fetch — needs session/cookies. |
-| 12 | **MI** | HTML scrape | Medium | Cloudflare WAF. Playwright session needed. |
-| 13 | **NJ** | HTML scrape | Medium | Free non-certified search. Wildcard supported. |
-| 14 | **NE** | HTML scrape | Medium | New system (Dec 2025). |
-| 15 | **MT** | HTML scrape | Medium-High | biz.sosmt.gov. 403 on direct fetch. $7/name search or $25/mo subscription. Bulk: $1,000/mo. |
+| 1 | **ND** | HTML scrape | Medium | cis.sos.nd.gov/UCCPublicSearch. Custom image CAPTCHA required for every search. All filings online since March 2016. |
+| 2 | **IN** | HTML scrape | Medium | bsd.sos.in.gov/PublicUCCSearch. reCAPTCHA v2 on every search (IP allowlist exists but won't apply to us). |
+| 3 | **TN** | JSON API | Medium | tncab.tnsos.gov (new system, replaced tnbear Feb 2025). Cloudflare Turnstile CAPTCHA + CSRF token. JSON responses. |
+| 4 | **IA** | JSON API | Medium | filings.sos.iowa.gov. reCAPTCHA v3 + Akamai WAF blocks non-browser clients. JSON endpoints behind server-signed URL tokens. |
+| 5 | **VA** | HTML scrape | Medium | reCAPTCHA v3 but Playwright scored 0.9 (passable). Rich structured data. |
+| 6 | **OH** | HTML scrape | Medium | Cloudflare WAF. Free portal. |
+| 7 | **GA** | HTML scrape | Medium | County-based (GSCCCA). Free limited-use account. |
+| 8 | **MI** | HTML scrape | Medium | Cloudflare WAF. Playwright session needed. |
+| 9 | **MT** | HTML scrape | Medium-High | biz.sosmt.gov. 403 on direct fetch. $7/name search or $25/mo subscription. Bulk: $1,000/mo. |
 
 ### High Effort (aggressive WAF)
 
 | # | State | Source | Effort | Notes |
 |---|-------|--------|--------|-------|
-| 16 | **MA** | HTML scrape | High | Incapsula WAF. |
-| 17 | **MN** | HTML scrape | High | Radware Bot Manager WAF on all sos.mn.gov pages. $20/name search. Bulk CSV via license agreement. |
-| 18 | **VT** | HTML scrape | High | Imperva Incapsula WAF confirmed (incident ID blocks on fetch). Uncertified search possibly free, certified $20/debtor. Bulk download exists (account required). |
+| 10 | **MA** | HTML scrape | High | Incapsula WAF. |
+| 11 | **MN** | HTML scrape | High | Radware Bot Manager WAF on all sos.mn.gov pages. $20/name search. Bulk CSV via license agreement. |
+| 12 | **MO** | HTML scrape | High | sos.mo.gov UCC search requires paid auth ($27/search). Account creation blocked by Cloudflare. |
+| 13 | **VT** | HTML scrape | High | Imperva Incapsula WAF confirmed (incident ID blocks on fetch). Uncertified search possibly free, certified $20/debtor. Bulk download exists (account required). |
 
 ### Subscription/Paid (worth it if cheap)
 
@@ -121,3 +122,5 @@ These were only discovered by running scrapers against real data, not by unit te
 7. **RI single-letter prefixes return nothing** — Portal requires 2+ character search prefixes. `A` returns no grid, `AB` returns 289 results. Changed initial queue from A-Z to AA-ZZ + 00-99 (776 prefixes).
 8. **NY portal has limited hours** — Returns "UCC Search Web Site Hours" page when offline (~11 PM ET). Need to run E2E during business hours.
 9. **SC portal is a 3-step wizard** — Not simple search → results. Flow: NonSubscriber button → Search form → Name Selection (checkboxes) → Filing Results. Free data is limited to filing numbers, types, dates — no party details without payment. Bumped from "easy" to "medium" effort.
+10. **MO requires paid auth** — UCC search at sos.mo.gov is $27/search. Account creation page blocked by Cloudflare. Not a TLS-only problem — moved to deferred.
+11. **NE SSL cert chain issues** — business.nebraska.gov has broken certificate chain. Requires `verify=False` to connect. curl_cffi handles it fine.
