@@ -1,0 +1,112 @@
+# Scraper Implementation Status
+
+Tracks the real, verified status of every scraper. A scraper is not "done" until it loads data into PostgreSQL via `uv run openucc scrape XX`.
+
+Last validated: 2026-03-04
+
+## Status Key
+
+- **Working** — End-to-end verified: scrapes live data, loads into DB
+- **Code Done** — Scraper written and tests pass, but not yet run end-to-end
+- **Blocked** — Cannot proceed without external dependency (API key, subscription, anti-bot)
+- **Planned** — Research done, no code yet
+- **Not Started** — State identified but not researched or prioritized
+
+---
+
+## Working (4 states)
+
+| State | Source | Records | Last E2E Test | Notes |
+|-------|--------|---------|---------------|-------|
+| **CT** | Socrata | 5,343 (Feb 2026 only) | 2026-03-04 | Full dataset is ~831K. Flat denormalized. |
+| **CO** | Socrata | Not yet run full | 2026-03-04 (validated parser) | 4-dataset join. ~2.5M records. Will be slow but should work. |
+| **OR** | Socrata | 2,283 (full dataset) | 2026-03-04 | Small dataset (~5K rows). Fixed `image_link` dict bug. |
+| **NM** | REST API | Validated 1 prefix | 2026-03-04 | Full crawl is 36 prefixes * N detail lookups. WAF 4s rate limit means hours. Address parser fixed for comma-separated format. |
+
+## Code Done — Needs E2E Verification (2 states)
+
+| State | Source | Blocker | Notes |
+|-------|--------|---------|-------|
+| **NY** | HTML scrape (httpx) | None — should work | Parser validated against live HTML. No anti-bot. Full crawl = alphabetical prefix enumeration. Need to run `uv run openucc scrape NY`. |
+| **FL** | SFTP bulk download | Needs SFTP test | Parser works on fixture data. Public creds (PubAccess1845!). FLR only (federal liens, ~99% IRS). Commercial UCC is separate system (floridaucc.com). |
+
+## Blocked (2 states)
+
+| State | Source | Blocker | Notes |
+|-------|--------|---------|-------|
+| **CA** | REST API | **No API key** | Scraper structurally complete. Endpoint paths are placeholders. Free sign-up at calicodev.sos.ca.gov — need to register and subscribe to get key. |
+| **IL** | Browser (camoufox) | **reCAPTCHA v3 blocks headless** | Even camoufox headless gets blocked. Returns 1,823 byte challenge page. Parser works on captured fixtures. Need alternative approach (headful mode? session warm-up? different data source?). |
+
+## Next Up — Easy Targets (states to build next)
+
+Priority order based on effort vs value. Focus on states where we can get data without fighting anti-bot.
+
+### Immediate (no anti-bot, structured data)
+
+| # | State | Source | Effort | Notes |
+|---|-------|--------|--------|-------|
+| 1 | **AL** | Bulk download | Low | sos.alabama.gov/business-services/ucc-downloads. Mirrors FL pattern. |
+| 2 | **KY** | HTML scrape | Low | web.sos.ky.gov/ftucc/search.aspx. Free search, ASP.NET. |
+| 3 | **ND** | HTML scrape | Low | cis.sos.nd.gov/UCCPublicSearch. Free, no login. All filings online since March 2016. |
+| 4 | **SC** | XML API? | Low-Med | ucconline.sc.gov. XML Web Service API available — verify if it supports search. |
+| 5 | **RI** | HTML scrape | Low | business.sos.ri.gov/UCC/Default.aspx. ASP.NET, minimal anti-bot. |
+| 6 | **WY** | HTML scrape | Low | ucc.wyo.gov. Free official searches. |
+| 7 | **ME** | HTML scrape | Low | Perl CGI. Free unofficial debtor search. |
+| 8 | **IN** | HTML scrape | Low | inbiz.in.gov. Free online search. |
+| 9 | **TN** | HTML scrape | Low | tnbear.tn.gov/UCC/. Free search via TNBEAR. |
+| 10 | **IA** | HTML scrape | Low | filings.sos.iowa.gov. Free certified lien search. |
+
+### Medium Effort (WAF bypass or account setup needed)
+
+| # | State | Source | Effort | Notes |
+|---|-------|--------|--------|-------|
+| 11 | **VA** | HTML scrape | Medium | reCAPTCHA v3 but Playwright scored 0.9 (passable). Rich structured data. |
+| 12 | **OH** | HTML scrape | Medium | Cloudflare WAF. Free portal. |
+| 13 | **GA** | HTML scrape | Medium | County-based (GSCCCA). Free limited-use account. |
+| 14 | **MO** | HTML scrape | Medium | 403 on direct fetch — needs session/cookies. |
+| 15 | **MI** | HTML scrape | Medium | Cloudflare WAF. Playwright session needed. |
+| 16 | **MA** | HTML scrape | Medium | Incapsula WAF. |
+| 17 | **NJ** | HTML scrape | Medium | Free non-certified search. Wildcard supported. |
+| 18 | **NE** | HTML scrape | Medium | New system (Dec 2025). |
+
+### Subscription/Paid (worth it if cheap)
+
+| # | State | Source | Cost | Notes |
+|---|-------|--------|------|-------|
+| 19 | **AR** | FTP bulk | $150/yr | Tyler Technologies. ftp.ark.org. |
+| 20 | **TX** | REST/HTML | $1/search | SOSDirect. All-electronic since Aug 2025. |
+| 21 | **AZ** | Bulk download | $1,800+/yr | Free web search available (Cloudflare WAF). Bulk is expensive. |
+| 22 | **SD** | Bulk download | Unknown | Subscription form required. |
+| 23 | **NC** | CSV subscription | Unknown | Contact SoS office. |
+
+### Not Prioritized (expensive or restricted)
+
+| State | Reason |
+|-------|--------|
+| **DE** | Authorized searcher only. $50/search minimum. |
+| **PA** | $12/search. No bulk API. |
+| **KS** | $10-20/search. |
+| **WA** | $9-18/search. Dept of Licensing. |
+| **LA** | $400/yr or $30/search. XML API is filing-only, not search. |
+| **ID** | $3/search non-certified. |
+| **MD** | $4.50/filing. Tyler platform. |
+| **WV** | Fees apply. |
+| **NH** | Fees apply. No dedicated free search. |
+| **UT** | Free basic but 2FA required. |
+| **HI** | $25/search + $5/creditor. WCI cloud. |
+| **AK** | Dept of Natural Resources. myAlaska account. |
+| **NV** | Transitioning portals. ORION module new Dec 2025. |
+| **DC** | $4/document + surcharges. |
+
+---
+
+## Bugs Found During Live Validation (2026-03-04)
+
+These were only discovered by running scrapers against real data, not by unit tests:
+
+1. **OR `image_link` is a dict** — Socrata URL type returns `{"url": "..."}`, not a string. `AttributeError` on `.strip()`.
+2. **NM address parser** — Only split on newlines but live API returns comma-separated single-line addresses like `"PO Box 608, Albuquerque, NM 87103"`.
+3. **Migration 005 `CREATE INDEX CONCURRENTLY`** — Cannot run inside a transaction block. Alembic wraps migrations in transactions by default.
+4. **`psycopg2` not in dependencies** — Alembic needs sync driver, project only had asyncpg.
+5. **`browser.py:human_type` signature** — IL scraper passes Playwright Locator elements but function expected string selectors.
+6. **NM test fixtures were fabricated** — Multi-line address format didn't match real API. All 3 fixtures replaced with live data.
