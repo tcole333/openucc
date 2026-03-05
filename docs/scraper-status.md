@@ -48,26 +48,25 @@ Priority order based on effort vs value. Focus on states where we can get data w
 | 1 | **KY** | HTML scrape | Low | web.sos.ky.gov/ftucc/search.aspx. Free search, ASP.NET. No anti-bot. Cookieless sessions. All results in one page. |
 | 2 | **AL** | HTML scrape | Low-Med | arc-sos.state.al.us/CGI/UCCNAME.MBR/INPUT. "Bulk download" page is actually blank forms, not data. Need to scrape search portal. |
 | 3 | **ND** | HTML scrape | Medium | cis.sos.nd.gov/UCCPublicSearch. Custom image CAPTCHA required for every search. All filings online since March 2016. |
-| 4 | **SC** | XML API? | Low-Med | ucconline.sc.gov. XML Web Service API available — verify if it supports search. |
-| 5 | **RI** | HTML scrape | Low | business.sos.ri.gov/UCC/Default.aspx. ASP.NET, minimal anti-bot. |
-| 6 | **WY** | HTML scrape | Low | ucc.wyo.gov. Free official searches. |
-| 7 | **ME** | HTML scrape | Low | Perl CGI. Free unofficial debtor search. |
-| 8 | **IN** | HTML scrape | Low | inbiz.in.gov. Free online search. |
-| 9 | **TN** | HTML scrape | Low | tnbear.tn.gov/UCC/. Free search via TNBEAR. |
-| 10 | **IA** | HTML scrape | Low | filings.sos.iowa.gov. Free certified lien search. |
+| 4 | **RI** | HTML scrape (GET) | Low | business.sos.ri.gov/CorpWeb/UCCSearch. No CAPTCHA, no WAF. GET-based search — no ViewState needed. |
+| 5 | **SC** | XML API? | Low-Med | ucconline.sc.gov. XML Web Service API available — verify if it supports search. |
+| 6 | **ME** | HTML scrape | Low | Perl CGI. Free unofficial debtor search. |
+| 7 | **IA** | HTML scrape | Low | filings.sos.iowa.gov. Free certified lien search. |
 
 ### Medium Effort (WAF bypass or account setup needed)
 
 | # | State | Source | Effort | Notes |
 |---|-------|--------|--------|-------|
-| 11 | **VA** | HTML scrape | Medium | reCAPTCHA v3 but Playwright scored 0.9 (passable). Rich structured data. |
-| 12 | **OH** | HTML scrape | Medium | Cloudflare WAF. Free portal. |
-| 13 | **GA** | HTML scrape | Medium | County-based (GSCCCA). Free limited-use account. |
-| 14 | **MO** | HTML scrape | Medium | 403 on direct fetch — needs session/cookies. |
-| 15 | **MI** | HTML scrape | Medium | Cloudflare WAF. Playwright session needed. |
-| 16 | **MA** | HTML scrape | Medium | Incapsula WAF. |
-| 17 | **NJ** | HTML scrape | Medium | Free non-certified search. Wildcard supported. |
-| 18 | **NE** | HTML scrape | Medium | New system (Dec 2025). |
+| 11 | **IN** | HTML scrape | Medium | bsd.sos.in.gov/PublicUCCSearch. reCAPTCHA v2 on every search (IP allowlist exists but won't apply to us). |
+| 12 | **TN** | JSON API | Medium | tncab.tnsos.gov (new system, replaced tnbear Feb 2025). Cloudflare Turnstile CAPTCHA + CSRF token. JSON responses. |
+| 13 | **VA** | HTML scrape | Medium | reCAPTCHA v3 but Playwright scored 0.9 (passable). Rich structured data. |
+| 14 | **OH** | HTML scrape | Medium | Cloudflare WAF. Free portal. |
+| 15 | **GA** | HTML scrape | Medium | County-based (GSCCCA). Free limited-use account. |
+| 16 | **MO** | HTML scrape | Medium | 403 on direct fetch — needs session/cookies. |
+| 17 | **MI** | HTML scrape | Medium | Cloudflare WAF. Playwright session needed. |
+| 18 | **MA** | HTML scrape | Medium | Incapsula WAF. |
+| 19 | **NJ** | HTML scrape | Medium | Free non-certified search. Wildcard supported. |
+| 20 | **NE** | HTML scrape | Medium | New system (Dec 2025). |
 
 ### Subscription/Paid (worth it if cheap)
 
@@ -95,6 +94,7 @@ Priority order based on effort vs value. Focus on states where we can get data w
 | **UT** | Free basic but 2FA required. |
 | **HI** | $25/search + $5/creditor. WCI cloud. |
 | **AK** | Dept of Natural Resources. myAlaska account. |
+| **WY** | UCC search requires paid subscription at ucc.wyo.gov. Public portal (wyobiz.wyo.gov) is entity search only, has F5/Shape WAF. |
 | **NV** | Transitioning portals. ORION module new Dec 2025. |
 | **DC** | $4/document + surcharges. |
 
