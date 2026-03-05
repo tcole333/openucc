@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from openucc.db.models import Collateral, Debtor, Filing, FilingHistory, Jurisdiction, SecuredParty
 from openucc.scrapers.types import ScrapedFiling
+from openucc.utils.name_normalize import normalize_name
 
 logger = logging.getLogger(__name__)
 
@@ -111,6 +112,7 @@ async def batch_upsert_filings(
                 "filing_id": fid,
                 "name": d.name,
                 "name_type": d.name_type,
+                "name_normalized": normalize_name(d.name, d.name_type),
                 "first_name": d.first_name,
                 "middle_name": d.middle_name,
                 "last_name": d.last_name,
@@ -131,6 +133,7 @@ async def batch_upsert_filings(
                 "filing_id": fid,
                 "name": sp.name,
                 "name_type": sp.name_type,
+                "name_normalized": normalize_name(sp.name, sp.name_type),
                 "first_name": sp.first_name,
                 "middle_name": sp.middle_name,
                 "last_name": sp.last_name,

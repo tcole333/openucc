@@ -5,6 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from openucc.api.schemas.models import SearchResult
 from openucc.db.engine import get_session
 from openucc.db.models import Collateral, Debtor, Filing, SecuredParty
+from openucc.utils.name_normalize import normalize_name
 
 router = APIRouter(prefix="/search", tags=["search"])
 
@@ -20,7 +21,8 @@ async def unified_search(
     """Unified FTS across debtors, secured parties, and collateral."""
 
     if fuzzy:
-        # Trigram similarity search (names only, not collateral)
+        # Trigram similarity search on normalized names
+        q_normalized = normalize_name(q)
         debtor_q = (
             select(
                 Debtor.filing_id,
@@ -33,11 +35,11 @@ async def unified_search(
                 literal(None).label("matched_text"),
             )
             .join(Filing, Debtor.filing_id == Filing.id)
-            .where(Debtor.name.op("%")(q))
+            .where(Debtor.name_normalized.op("%")(q_normalized))
         )
         if jurisdiction:
             debtor_q = debtor_q.where(Filing.jurisdiction == jurisdiction.upper())
-        debtor_q = debtor_q.order_by(func.similarity(Debtor.name, q).desc()).limit(limit)
+        debtor_q = debtor_q.order_by(func.similarity(Debtor.name_normalized, q_normalized).desc()).limit(limit)
 
         sp_q = (
             select(
@@ -51,11 +53,11 @@ async def unified_search(
                 literal(None).label("matched_text"),
             )
             .join(Filing, SecuredParty.filing_id == Filing.id)
-            .where(SecuredParty.name.op("%")(q))
+            .where(SecuredParty.name_normalized.op("%")(q_normalized))
         )
         if jurisdiction:
             sp_q = sp_q.where(Filing.jurisdiction == jurisdiction.upper())
-        sp_q = sp_q.order_by(func.similarity(SecuredParty.name, q).desc()).limit(limit)
+        sp_q = sp_q.order_by(func.similarity(SecuredParty.name_normalized, q_normalized).desc()).limit(limit)
 
         combined = union_all(debtor_q, sp_q).limit(limit)
     else:
