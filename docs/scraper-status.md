@@ -14,10 +14,11 @@ Last validated: 2026-03-05
 
 ---
 
-## Working (7 states)
+## Working (8 states)
 
 | State | Source | Records | Last E2E Test | Notes |
 |-------|--------|---------|---------------|-------|
+| **AL** | HTML scrape (httpx) | 23 (ZZ only) | 2026-03-05 | Simple POST search + GET detail. Tier 2: debtors + secured parties with full addresses. Alphabetical prefix crawl with subdivision at 25 results. |
 | **CT** | Socrata | 5,343 (Feb 2026 only) | 2026-03-04 | Full dataset is ~831K. Flat denormalized. |
 | **CO** | Socrata | Not yet run full | 2026-03-04 (validated parser) | 4-dataset join. ~2.5M records. Will be slow but should work. |
 | **OR** | Socrata | 2,283 (full dataset) | 2026-03-04 | Small dataset (~5K rows). Fixed `image_link` dict bug. |
@@ -48,8 +49,7 @@ Priority order based on effort vs value. Focus on states where we can get data w
 
 | # | State | Source | Effort | Notes |
 |---|-------|--------|--------|-------|
-| 1 | **AL** | HTML scrape | Low-Med | arc-sos.state.al.us/CGI/UCCNAME.MBR/INPUT. "Bulk download" page is actually blank forms, not data. Need to scrape search portal. |
-| 2 | **ND** | HTML scrape | Medium | cis.sos.nd.gov/UCCPublicSearch. Custom image CAPTCHA required for every search. All filings online since March 2016. |
+| 1 | **ND** | HTML scrape | Medium | cis.sos.nd.gov/UCCPublicSearch. Custom image CAPTCHA required for every search. All filings online since March 2016. |
 
 ### Medium Effort (WAF bypass or account setup needed)
 
