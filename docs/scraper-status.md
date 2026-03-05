@@ -45,9 +45,9 @@ Priority order based on effort vs value. Focus on states where we can get data w
 
 | # | State | Source | Effort | Notes |
 |---|-------|--------|--------|-------|
-| 1 | **AL** | Bulk download | Low | sos.alabama.gov/business-services/ucc-downloads. Mirrors FL pattern. |
-| 2 | **KY** | HTML scrape | Low | web.sos.ky.gov/ftucc/search.aspx. Free search, ASP.NET. |
-| 3 | **ND** | HTML scrape | Low | cis.sos.nd.gov/UCCPublicSearch. Free, no login. All filings online since March 2016. |
+| 1 | **KY** | HTML scrape | Low | web.sos.ky.gov/ftucc/search.aspx. Free search, ASP.NET. No anti-bot. Cookieless sessions. All results in one page. |
+| 2 | **AL** | HTML scrape | Low-Med | arc-sos.state.al.us/CGI/UCCNAME.MBR/INPUT. "Bulk download" page is actually blank forms, not data. Need to scrape search portal. |
+| 3 | **ND** | HTML scrape | Medium | cis.sos.nd.gov/UCCPublicSearch. Custom image CAPTCHA required for every search. All filings online since March 2016. |
 | 4 | **SC** | XML API? | Low-Med | ucconline.sc.gov. XML Web Service API available — verify if it supports search. |
 | 5 | **RI** | HTML scrape | Low | business.sos.ri.gov/UCC/Default.aspx. ASP.NET, minimal anti-bot. |
 | 6 | **WY** | HTML scrape | Low | ucc.wyo.gov. Free official searches. |
