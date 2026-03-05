@@ -1,0 +1,25 @@
+{
+  "FilingNumber": "2023-0501234",
+  "FilingDate": "2023-05-15",
+  "LapseDate": "2028-05-15",
+  "FilingType": "UCC-1",
+  "Status": "Active",
+  "Debtors": [
+    {
+      "Name": "PACIFIC COAST ENTERPRISES LLC",
+      "Address": "1200 MARKET ST",
+      "City": "SAN FRANCISCO",
+      "State": "CA",
+      "Zip": "94103"
+    }
+  ],
+  "SecuredParties": [
+    {
+      "Name": "BANK OF THE WEST",
+      "Address": "180 MONTGOMERY ST",
+      "City": "SAN FRANCISCO",
+      "State": "CA",
+      "Zip": "94104"
+    }
+  ]
+}

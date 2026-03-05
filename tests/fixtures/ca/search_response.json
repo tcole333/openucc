@@ -1,0 +1,31 @@
+{
+  "Results": [
+    {
+      "FilingNumber": "2023-0501234",
+      "FilingDate": "2023-05-15",
+      "LapseDate": "2028-05-15",
+      "FilingType": "UCC-1",
+      "Status": "Active",
+      "DebtorName": "PACIFIC COAST ENTERPRISES LLC",
+      "SecuredPartyName": "BANK OF THE WEST"
+    },
+    {
+      "FilingNumber": "2024-0102345",
+      "FilingDate": "2024-01-20",
+      "LapseDate": "2029-01-20",
+      "FilingType": "UCC-1",
+      "Status": "Active",
+      "DebtorName": "GOLDEN STATE LOGISTICS INC",
+      "SecuredPartyName": "WELLS FARGO BANK NA"
+    },
+    {
+      "FilingNumber": "2022-0789012",
+      "FilingDate": "2022-07-10",
+      "LapseDate": null,
+      "FilingType": "Amendment",
+      "Status": "Terminated",
+      "DebtorName": "SUNSET HOLDINGS CORP",
+      "SecuredPartyName": "JPMORGAN CHASE BANK"
+    }
+  ]
+}
