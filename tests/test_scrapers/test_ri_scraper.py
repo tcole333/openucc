@@ -129,7 +129,7 @@ async def test_fetch_all_deduplicates(search_html, no_results_html):
 
     async def mock_search(prefix):
         call_count["search"] += 1
-        if prefix == "C":
+        if prefix == "CV":
             return parse_search_results(search_html)
         return []
 
@@ -143,9 +143,9 @@ async def test_fetch_all_deduplicates(search_html, no_results_html):
     ):
         filings = [f async for f in scraper.fetch_all()]
 
-    # 26 letter searches
-    assert call_count["search"] == 26
-    # All filings from the C prefix should be deduped by filing_number
+    # 676 alpha pairs (AA-ZZ) + 100 digit pairs (00-99) = 776 searches
+    assert call_count["search"] == 776
+    # All filings from the CV prefix should be deduped by filing_number
     filing_numbers = [f.filing_number for f in filings]
     assert len(filing_numbers) == len(set(filing_numbers))
     assert len(filings) > 0

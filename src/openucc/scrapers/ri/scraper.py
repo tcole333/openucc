@@ -48,6 +48,12 @@ HEADERS = {
 MAX_RETRIES = 3
 ALPHABET = list(string.ascii_uppercase)
 MAX_RESULTS_THRESHOLD = 500
+# RI portal requires at least 2-character prefixes — single letters return no results
+DIGITS = list(string.digits)
+TWO_CHAR_PREFIXES = (
+    [a + b for a in string.ascii_uppercase for b in string.ascii_uppercase]  # AA-ZZ
+    + [d1 + d2 for d1 in DIGITS for d2 in DIGITS]  # 00-99
+)
 
 FILING_TYPE_MAP = {
     "ucc-1": "initial",
@@ -297,7 +303,7 @@ class RhodeIslandScraper(BaseScraper):
             if not await self._init_session():
                 return
 
-            queue: list[str] = list(ALPHABET)
+            queue: list[str] = list(TWO_CHAR_PREFIXES)
 
             while queue:
                 prefix = queue.pop(0)
@@ -307,7 +313,7 @@ class RhodeIslandScraper(BaseScraper):
                 logger.info("[RI] Prefix '%s': %d rows", prefix, len(results))
 
                 if len(results) >= MAX_RESULTS_THRESHOLD and len(prefix) < 4:
-                    subdivided = [prefix + c for c in ALPHABET]
+                    subdivided = [prefix + c for c in ALPHABET + DIGITS]
                     queue = subdivided + queue
                     logger.info("[RI] Prefix '%s' hit threshold, subdividing", prefix)
                     continue
