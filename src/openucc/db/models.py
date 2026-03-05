@@ -78,6 +78,7 @@ class Debtor(Base):
     country: str = Column(String(5), default="US")
     record_status: str = Column(String(20), default="active")
     source_id: str | None = Column(String(50))
+    name_normalized: str | None = Column(Text)
     name_tsv = Column(TSVECTOR, Computed("to_tsvector('simple', name)", persisted=True))
 
     filing = relationship("Filing", back_populates="debtors")
@@ -109,6 +110,7 @@ class SecuredParty(Base):
     record_status: str = Column(String(20), default="active")
     source_id: str | None = Column(String(50))
     is_assignor: bool = Column(Boolean, default=False)
+    name_normalized: str | None = Column(Text)
     name_tsv = Column(TSVECTOR, Computed("to_tsvector('simple', name)", persisted=True))
 
     filing = relationship("Filing", back_populates="secured_parties")
