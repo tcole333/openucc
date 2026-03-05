@@ -44,27 +44,38 @@ Last validated: 2026-03-05
 
 Priority order based on effort vs value. Focus on states where we can get data without fighting anti-bot.
 
-### Immediate (no anti-bot, structured data)
+### Immediate (no anti-bot, free)
 
 | # | State | Source | Effort | Notes |
 |---|-------|--------|--------|-------|
-| 1 | **ND** | HTML scrape | Medium | cis.sos.nd.gov/UCCPublicSearch. Custom image CAPTCHA required for every search. All filings online since March 2016. |
+| 1 | **OK** | HTML scrape | Low | okcc.online (Oklahoma County Clerk, not SOS). Free, no CAPTCHA, no login. Debtor/SP names, filing dates, collateral. SOS only handles agricultural liens (sos.ok.gov/cfs). |
+| 2 | **WI** | HTML scrape | Low-Med | wims.dfi.wi.gov (Dept of Financial Institutions, not SOS). Free basic search, no CAPTCHA. Free account for full search with sorting/filtering. Paid bulk: $250/week. |
 
-### Medium Effort (WAF bypass or account setup needed)
+### Medium Effort (WAF, CAPTCHA, or session auth needed)
 
 | # | State | Source | Effort | Notes |
 |---|-------|--------|--------|-------|
-| 11 | **IN** | HTML scrape | Medium | bsd.sos.in.gov/PublicUCCSearch. reCAPTCHA v2 on every search (IP allowlist exists but won't apply to us). |
-| 12 | **TN** | JSON API | Medium | tncab.tnsos.gov (new system, replaced tnbear Feb 2025). Cloudflare Turnstile CAPTCHA + CSRF token. JSON responses. |
-| 13a | **IA** | JSON API | Medium | filings.sos.iowa.gov. reCAPTCHA v3 + Akamai WAF blocks non-browser clients. JSON endpoints behind server-signed URL tokens. |
-| 14 | **VA** | HTML scrape | Medium | reCAPTCHA v3 but Playwright scored 0.9 (passable). Rich structured data. |
-| 15 | **OH** | HTML scrape | Medium | Cloudflare WAF. Free portal. |
-| 16 | **GA** | HTML scrape | Medium | County-based (GSCCCA). Free limited-use account. |
-| 17 | **MO** | HTML scrape | Medium | 403 on direct fetch — needs session/cookies. |
-| 18 | **MI** | HTML scrape | Medium | Cloudflare WAF. Playwright session needed. |
-| 19 | **MA** | HTML scrape | Medium | Incapsula WAF. |
-| 20 | **NJ** | HTML scrape | Medium | Free non-certified search. Wildcard supported. |
-| 21 | **NE** | HTML scrape | Medium | New system (Dec 2025). |
+| 3 | **ND** | HTML scrape | Medium | cis.sos.nd.gov/UCCPublicSearch. Custom image CAPTCHA required for every search. All filings online since March 2016. |
+| 4 | **MS** | HTML scrape | Medium | business.sos.ms.gov. Free public tier + $5/search subscription tier. Session auth required on search portals. No WAF detected. Bulk download portal exists (login required). |
+| 5 | **IN** | HTML scrape | Medium | bsd.sos.in.gov/PublicUCCSearch. reCAPTCHA v2 on every search (IP allowlist exists but won't apply to us). |
+| 6 | **TN** | JSON API | Medium | tncab.tnsos.gov (new system, replaced tnbear Feb 2025). Cloudflare Turnstile CAPTCHA + CSRF token. JSON responses. |
+| 7 | **IA** | JSON API | Medium | filings.sos.iowa.gov. reCAPTCHA v3 + Akamai WAF blocks non-browser clients. JSON endpoints behind server-signed URL tokens. |
+| 8 | **VA** | HTML scrape | Medium | reCAPTCHA v3 but Playwright scored 0.9 (passable). Rich structured data. |
+| 9 | **OH** | HTML scrape | Medium | Cloudflare WAF. Free portal. |
+| 10 | **GA** | HTML scrape | Medium | County-based (GSCCCA). Free limited-use account. |
+| 11 | **MO** | HTML scrape | Medium | 403 on direct fetch — needs session/cookies. |
+| 12 | **MI** | HTML scrape | Medium | Cloudflare WAF. Playwright session needed. |
+| 13 | **NJ** | HTML scrape | Medium | Free non-certified search. Wildcard supported. |
+| 14 | **NE** | HTML scrape | Medium | New system (Dec 2025). |
+| 15 | **MT** | HTML scrape | Medium-High | biz.sosmt.gov. 403 on direct fetch. $7/name search or $25/mo subscription. Bulk: $1,000/mo. |
+
+### High Effort (aggressive WAF)
+
+| # | State | Source | Effort | Notes |
+|---|-------|--------|--------|-------|
+| 16 | **MA** | HTML scrape | High | Incapsula WAF. |
+| 17 | **MN** | HTML scrape | High | Radware Bot Manager WAF on all sos.mn.gov pages. $20/name search. Bulk CSV via license agreement. |
+| 18 | **VT** | HTML scrape | High | Imperva Incapsula WAF confirmed (incident ID blocks on fetch). Uncertified search possibly free, certified $20/debtor. Bulk download exists (account required). |
 
 ### Subscription/Paid (worth it if cheap)
 
@@ -80,22 +91,22 @@ Priority order based on effort vs value. Focus on states where we can get data w
 
 | State | Reason |
 |-------|--------|
-| **DE** | Authorized searcher only. $50/search minimum. |
-| **PA** | $12/search. No bulk API. |
-| **KS** | $10-20/search. |
-| **WA** | $9-18/search. Dept of Licensing. |
-| **LA** | $400/yr or $30/search. XML API is filing-only, not search. |
-| **ID** | $3/search non-certified. |
-| **MD** | $4.50/filing. Tyler platform. |
-| **WV** | Fees apply. |
-| **NH** | Fees apply. No dedicated free search. |
-| **UT** | Free basic but 2FA required. |
-| **HI** | $25/search + $5/creditor. WCI cloud. |
 | **AK** | Dept of Natural Resources. myAlaska account. |
-| **ME** | Free unofficial search only returns debtor names — no filing data. Official search costs $12/search. |
-| **WY** | UCC search requires paid subscription at ucc.wyo.gov. Public portal (wyobiz.wyo.gov) is entity search only, has F5/Shape WAF. |
-| **NV** | Transitioning portals. ORION module new Dec 2025. |
 | **DC** | $4/document + surcharges. |
+| **DE** | Authorized searcher only. $50/search minimum. |
+| **HI** | $25/search + $5/creditor. WCI cloud. |
+| **ID** | $3/search non-certified. |
+| **KS** | $10-20/search. |
+| **LA** | $400/yr or $30/search. XML API is filing-only, not search. |
+| **MD** | $4.50/filing. Tyler platform. |
+| **ME** | Free unofficial search only returns debtor names — no filing data. Official search costs $12/search. |
+| **NH** | Fees apply. No dedicated free search. |
+| **NV** | Transitioning portals. ORION module new Dec 2025. |
+| **PA** | $12/search. No bulk API. |
+| **UT** | Free basic but 2FA required. |
+| **WA** | $9-18/search. Dept of Licensing. |
+| **WV** | Fees apply. |
+| **WY** | UCC search requires paid subscription at ucc.wyo.gov. Public portal (wyobiz.wyo.gov) is entity search only, has F5/Shape WAF. |
 
 ---
 
