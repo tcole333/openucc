@@ -477,12 +477,6 @@ class NewYorkScraper(BaseScraper):
         finally:
             await self.close()
 
-    async def fetch_updates(self, since: date) -> AsyncIterator[ScrapedFiling]:
-        """Fetch filings updated since a date. Filters fetch_all by filing_date."""
-        async for filing in self.fetch_all():
-            if filing.filing_date and filing.filing_date >= since:
-                yield filing
-
     async def health_check(self) -> bool:
         """Check if the NY UCC portal is accessible."""
         try:
