@@ -35,6 +35,10 @@ dev = [
 sftp = [
     "paramiko>=4.0.0",
 ]
+scrape = [
+    "beautifulsoup4>=4.12.0",
+    "lxml>=5.0.0",
+]
 
 [project.scripts]
 openucc = "openucc.cli.main:app"
