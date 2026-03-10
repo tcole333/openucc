@@ -190,30 +190,15 @@ async def upsert_filing(session: AsyncSession, filing: ScrapedFiling) -> tuple[i
 async def update_jurisdiction_stats(
     session: AsyncSession,
     jurisdiction: str,
-    stats: dict | None = None,
 ) -> None:
-    """Update total_filings count and last_successful_scrape for a jurisdiction.
+    """Recompute total filings and mark the latest successful scrape time."""
+    result = await session.execute(
+        select(func.count()).select_from(Filing).where(Filing.jurisdiction == jurisdiction)
+    )
+    count = result.scalar_one()
 
-    If stats dict is provided (from pipeline), increments total_filings by records_created.
-    Otherwise falls back to COUNT(*) for CLI reconciliation.
-    """
-    if stats and stats.get("records_created", 0) > 0:
-        await session.execute(
-            update(Jurisdiction)
-            .where(Jurisdiction.code == jurisdiction)
-            .values(
-                total_filings=Jurisdiction.total_filings + stats["records_created"],
-                last_successful_scrape=func.now(),
-            )
-        )
-    else:
-        result = await session.execute(
-            select(func.count()).select_from(Filing).where(Filing.jurisdiction == jurisdiction)
-        )
-        count = result.scalar_one()
-
-        await session.execute(
-            update(Jurisdiction)
-            .where(Jurisdiction.code == jurisdiction)
-            .values(total_filings=count, last_successful_scrape=func.now())
-        )
+    await session.execute(
+        update(Jurisdiction)
+        .where(Jurisdiction.code == jurisdiction)
+        .values(total_filings=count, last_successful_scrape=func.now())
+    )

@@ -1,0 +1,53 @@
+{
+  "status": "OK",
+  "notOk": false,
+  "messages": [],
+  "payload": {
+    "prevRowNumber": null,
+    "nextRowNumber": null,
+    "uccNumber": "202503376981",
+    "status": "Filed",
+    "fileDate": "2025-08-25T12:00:00Z",
+    "isTransUtil": false,
+    "expirationDate": "2030-08-25T12:00:00Z",
+    "filingsCompletedThrough": "2026-03-03T05:00:00Z",
+    "ucc1Number": "202503376981",
+    "filingEvents": 0,
+    "securedPartiesTotalCount": 1,
+    "debtorPartiesTotalCount": 2,
+    "debtors": [
+      {
+        "actionNameType": "D",
+        "name": "SMITH  AMBER   ",
+        "address": "19 CATALPA CT ",
+        "city": "FORT MYERS ",
+        "state": "FL",
+        "zipCode": "33919-7500"
+      },
+      {
+        "actionNameType": "D",
+        "name": "SMITH  DANIEL   ",
+        "address": "19 CATALPA CT ",
+        "city": "FORT MYERS ",
+        "state": "FL",
+        "zipCode": "33919-7500"
+      }
+    ],
+    "secureds": [
+      {
+        "actionNameType": "D",
+        "name": "SPACE COAST CREDIT UNION ",
+        "address": "P.O. BOX 419001",
+        "city": "MELBOURNE ",
+        "state": "FL",
+        "zipCode": "32941"
+      }
+    ],
+    "numberOfPagesInAllAssociatedForms": 1,
+    "documentType": "UCC1",
+    "documentPagesCount": 1,
+    "fileImageExists": true
+  },
+  "messageSummary": "",
+  "friendlyMessageSummary": ""
+}

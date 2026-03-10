@@ -44,11 +44,25 @@ async def list_filings(
     if filed_before:
         query = query.where(Filing.filing_date <= filed_before)
     if debtor_name:
-        query = query.join(Debtor).where(Debtor.name_tsv.op("@@")(func.plainto_tsquery("simple", debtor_name)))
-    if secured_party_name:
-        query = query.join(SecuredParty).where(
-            SecuredParty.name_tsv.op("@@")(func.plainto_tsquery("simple", secured_party_name))
+        debtor_match = (
+            select(Debtor.id)
+            .where(
+                Debtor.filing_id == Filing.id,
+                Debtor.name_tsv.op("@@")(func.plainto_tsquery("simple", debtor_name)),
+            )
+            .exists()
         )
+        query = query.where(debtor_match)
+    if secured_party_name:
+        sp_match = (
+            select(SecuredParty.id)
+            .where(
+                SecuredParty.filing_id == Filing.id,
+                SecuredParty.name_tsv.op("@@")(func.plainto_tsquery("simple", secured_party_name)),
+            )
+            .exists()
+        )
+        query = query.where(sp_match)
     if cursor:
         query = query.where(Filing.id > cursor)
 

@@ -1,0 +1,34 @@
+#cloud-config
+package_update: true
+package_upgrade: false
+packages:
+  - ca-certificates
+  - curl
+  - docker.io
+  - docker-compose-v2
+  - gpg
+  - git
+  - unzip
+  - ufw
+write_files:
+  - path: /etc/docker/daemon.json
+    permissions: "0644"
+    content: |
+      {
+        "log-driver": "json-file",
+        "log-opts": {
+          "max-size": "10m",
+          "max-file": "5"
+        }
+      }
+runcmd:
+  - systemctl daemon-reload
+  - systemctl enable --now docker
+  - [bash, -lc, 'if ! command -v aws >/dev/null 2>&1; then tmp_dir="$(mktemp -d)"; curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "$tmp_dir/awscliv2.zip"; unzip -q "$tmp_dir/awscliv2.zip" -d "$tmp_dir"; "$tmp_dir/aws/install" --update; rm -rf "$tmp_dir"; fi']
+  - ufw allow 22/tcp
+  - ufw allow 80/tcp
+  - ufw allow 443/tcp
+  - ufw --force enable
+  - mkdir -p /opt/openucc
+  - chown root:root /opt/openucc
+final_message: "OpenUCC production host bootstrap complete."

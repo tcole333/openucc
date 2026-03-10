@@ -1,9 +1,12 @@
 from __future__ import annotations
 
 from collections.abc import AsyncGenerator, Generator
+from pathlib import Path
 
 import pytest
 import pytest_asyncio
+from alembic import command
+from alembic.config import Config
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
     AsyncSession,
@@ -11,7 +14,7 @@ from sqlalchemy.ext.asyncio import (
 )
 from testcontainers.postgres import PostgresContainer
 
-from openucc.db.models import Base
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
 @pytest.fixture(scope="session")
@@ -22,16 +25,15 @@ def postgres_container() -> Generator[PostgresContainer, None, None]:
 
 @pytest_asyncio.fixture(scope="session", loop_scope="session")
 async def async_engine(postgres_container: PostgresContainer) -> AsyncGenerator[AsyncEngine, None]:
-    url = postgres_container.get_connection_url()
-    engine = create_async_engine(url, echo=False, pool_pre_ping=True)
+    async_url = postgres_container.get_connection_url()
+    sync_url = async_url.replace("+asyncpg", "")
+    alembic_cfg = Config(str(PROJECT_ROOT / "alembic.ini"))
+    alembic_cfg.set_main_option("sqlalchemy.url", sync_url)
+    command.upgrade(alembic_cfg, "head")
 
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
+    engine = create_async_engine(async_url, echo=False, pool_pre_ping=True)
 
     yield engine
-
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.drop_all)
 
     await engine.dispose()
 

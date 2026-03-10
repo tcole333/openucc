@@ -16,6 +16,7 @@ Note: SSL cert on business.nebraska.gov has chain issues — requires verify=Fal
 
 import logging
 import re
+import string
 from collections.abc import AsyncIterator
 from datetime import date, datetime, timedelta
 
@@ -37,6 +38,8 @@ DOMAIN = "https://business.nebraska.gov"
 
 MAX_RESULTS = 100
 DEFAULT_START_DATE = date(2000, 1, 1)
+PREFIX_SEEDS = list(string.digits) + list(string.ascii_uppercase)
+MAX_PREFIX_LENGTH = 3
 
 FILING_TYPE_MAP = {
     "ucc financing statement": "initial",
@@ -141,6 +144,18 @@ def parse_search_results(data: dict) -> list[dict]:
     return results
 
 
+def _dedupe_results(results: list[dict]) -> list[dict]:
+    deduped: list[dict] = []
+    seen: set[str] = set()
+    for result in results:
+        filing_number = result.get("filing_number")
+        if not filing_number or filing_number in seen:
+            continue
+        seen.add(filing_number)
+        deduped.append(result)
+    return deduped
+
+
 def _build_scraped_filing(result: dict) -> ScrapedFiling:
     """Build ScrapedFiling from a parsed search result."""
     filing_number = result["filing_number"]
@@ -209,6 +224,17 @@ class NebraskaScraper(BaseScraper):
     jurisdiction = "NE"
     tier = 2
     data_source_type = "json_api"
+    implementation_status = "validated"
+    coverage_level = "partial"
+    coverage_notes = (
+        "Date-range enumeration is implemented with recursive organization-name "
+        "subdivision, but the public API does not expose a working person-name "
+        "search surface."
+    )
+    supports_incremental = True
+    supports_individual_debtors = False
+    enumeration_strategy = "date_range"
+    validation_level = "end_to_end"
     rate_limit_seconds = 1.0
 
     def __init__(self) -> None:
@@ -309,31 +335,45 @@ class NebraskaScraper(BaseScraper):
 
             logger.info("[NE] Crawl complete: %d unique filings", total)
 
-    async def _search_subdivided(self, session, date_str: str) -> list[dict]:
-        """Subdivide a date search alphabetically when results hit 100 limit."""
-        import string
-
-        all_results = []
-        for letter in string.ascii_uppercase:
-            results = await self._search(
-                session,
-                start_date=date_str,
-                end_date=date_str,
-                org_name=letter,
-            )
-            all_results.extend(results)
-
-        # Also search with empty org name for filings with empty debtor (amendments)
+    async def _search_subdivided(self, session, date_str: str, prefix: str = "") -> list[dict]:
+        """Recursively subdivide a capped date search by deterministic org prefixes."""
         results = await self._search(
-            session, start_date=date_str, end_date=date_str, org_name=""
+            session,
+            start_date=date_str,
+            end_date=date_str,
+            org_name=prefix,
         )
-        # Add any that weren't in the alphabetical search
-        existing_fns = {r["filing_number"] for r in all_results}
-        for r in results:
-            if r["filing_number"] not in existing_fns:
-                all_results.append(r)
 
-        return all_results
+        if len(results) < MAX_RESULTS:
+            return results
+
+        if len(prefix) >= MAX_PREFIX_LENGTH:
+            logger.warning(
+                "[NE] Prefix '%s' on %s still hit %d results at max depth",
+                prefix or "<blank>",
+                date_str,
+                len(results),
+            )
+            return results
+
+        logger.info(
+            "[NE] Date %s prefix '%s' hit %d results, subdividing",
+            date_str,
+            prefix or "<blank>",
+            len(results),
+        )
+
+        all_results: list[dict] = []
+        for seed in PREFIX_SEEDS:
+            child_results = await self._search_subdivided(session, date_str, prefix + seed)
+            all_results.extend(child_results)
+
+        if not prefix:
+            for result in results:
+                if not result.get("debtor"):
+                    all_results.append(result)
+
+        return _dedupe_results(all_results)
 
     async def fetch_updates(self, since: date) -> AsyncIterator[ScrapedFiling]:
         """Fetch filings from a specific date onwards."""

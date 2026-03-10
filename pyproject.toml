@@ -71,6 +71,7 @@ asyncio_default_fixture_loop_scope = "session"
 markers = [
     "integration: requires PostgreSQL testcontainer",
     "slow: long-running scraper tests",
+    "live: hits live public data sources",
 ]
 
 [tool.ruff]

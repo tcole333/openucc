@@ -20,7 +20,7 @@ async def test_ct_groups_by_filing_number(ct_sample_rows):
     """CT rows with same filing number should be grouped into one filing."""
     scraper = ConnecticutScraper()
 
-    async def mock_paginate(dataset_id, where=None):
+    async def mock_paginate(dataset_id, where=None, order_by=":id"):
         for row in ct_sample_rows:
             yield row
 
@@ -36,7 +36,7 @@ async def test_ct_debtor_merging(ct_sample_rows):
     """Filing 0005229652 has 2 rows with different debtors — both should be attached."""
     scraper = ConnecticutScraper()
 
-    async def mock_paginate(dataset_id, where=None):
+    async def mock_paginate(dataset_id, where=None, order_by=":id"):
         for row in ct_sample_rows:
             yield row
 
@@ -56,7 +56,7 @@ async def test_ct_individual_debtor_name_assembly(ct_sample_rows):
     """Individual debtor names should be assembled from first/middle/last fields."""
     scraper = ConnecticutScraper()
 
-    async def mock_paginate(dataset_id, where=None):
+    async def mock_paginate(dataset_id, where=None, order_by=":id"):
         for row in ct_sample_rows:
             yield row
 
@@ -77,7 +77,7 @@ async def test_ct_9999_lapse_date_normalized(ct_sample_rows):
     """9999-12-31 lapse dates should be normalized to None."""
     scraper = ConnecticutScraper()
 
-    async def mock_paginate(dataset_id, where=None):
+    async def mock_paginate(dataset_id, where=None, order_by=":id"):
         for row in ct_sample_rows:
             yield row
 
@@ -92,7 +92,7 @@ async def test_ct_9999_lapse_date_normalized(ct_sample_rows):
 async def test_ct_filing_type_mapping(ct_sample_rows):
     scraper = ConnecticutScraper()
 
-    async def mock_paginate(dataset_id, where=None):
+    async def mock_paginate(dataset_id, where=None, order_by=":id"):
         for row in ct_sample_rows:
             yield row
 
@@ -108,7 +108,7 @@ async def test_ct_filing_type_mapping(ct_sample_rows):
 async def test_ct_category_mapping(ct_sample_rows):
     scraper = ConnecticutScraper()
 
-    async def mock_paginate(dataset_id, where=None):
+    async def mock_paginate(dataset_id, where=None, order_by=":id"):
         for row in ct_sample_rows:
             yield row
 
@@ -117,3 +117,20 @@ async def test_ct_category_mapping(ct_sample_rows):
 
     assert filings["0005229652"].filing_category == "ucc"
     assert filings["0005229653"].filing_category == "irs_lien"
+
+
+@pytest.mark.asyncio
+async def test_ct_raw_data_is_sectioned(ct_sample_rows):
+    scraper = ConnecticutScraper()
+
+    async def mock_paginate(dataset_id, where=None, order_by=":id"):
+        for row in ct_sample_rows:
+            yield row
+
+    with patch.object(scraper, "_paginate", mock_paginate):
+        filings = {f.filing_number: f async for f in scraper.fetch_all()}
+
+    filing = filings["0005229652"]
+    assert set(filing.raw_data) == {"filing", "debtors", "secured_parties", "collateral", "history"}
+    assert len(filing.raw_data["debtors"]) == 2
+    assert len(filing.raw_data["secured_parties"]) == 1

@@ -1,0 +1,13 @@
+/var/log/openucc/*.log {
+    daily
+    rotate 14
+    missingok
+    notifempty
+    compress
+    delaycompress
+    copytruncate
+    dateext
+    dateformat -%Y%m%d
+    maxsize 50M
+    create 0640 root adm
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=Monthly OpenUCC restore drill
+
+[Timer]
+OnCalendar=monthly
+Persistent=true
+RandomizedDelaySec=30m
+Unit=openucc-restore-drill.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,70 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    image: ${APP_IMAGE}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      OPENUCC_DATABASE_URL: ${OPENUCC_DATABASE_URL}
+      OPENUCC_DATABASE_URL_SYNC: ${OPENUCC_DATABASE_URL_SYNC}
+      OPENUCC_APP_ENV: production
+      OPENUCC_LOG_JSON: "true"
+      OPENUCC_API_REQUIRE_KEYS: "true"
+      OPENUCC_API_ENABLE_DOCS: "false"
+      OPENUCC_LOG_LEVEL: ${OPENUCC_LOG_LEVEL:-INFO}
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/v1/health').read()"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+  app:
+    image: ${APP_IMAGE}
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      OPENUCC_DATABASE_URL: ${OPENUCC_DATABASE_URL}
+      OPENUCC_DATABASE_URL_SYNC: ${OPENUCC_DATABASE_URL_SYNC}
+      OPENUCC_APP_ENV: production
+      OPENUCC_LOG_JSON: "true"
+      OPENUCC_API_REQUIRE_KEYS: "true"
+      OPENUCC_API_ENABLE_DOCS: "false"
+      OPENUCC_LOG_LEVEL: ${OPENUCC_LOG_LEVEL:-INFO}
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      OPENUCC_DOMAIN: ${OPENUCC_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:

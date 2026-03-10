@@ -19,24 +19,24 @@ Last validated: 2026-03-05
 | State | Source | Records | Last E2E Test | Notes |
 |-------|--------|---------|---------------|-------|
 | **AL** | HTML scrape (httpx) | 23 (ZZ only) | 2026-03-05 | Simple POST search + GET detail. Tier 2: debtors + secured parties with full addresses. Alphabetical prefix crawl with subdivision at 25 results. |
-| **CT** | Socrata | 5,343 (Feb 2026 only) | 2026-03-04 | Full dataset is ~831K. Flat denormalized. |
-| **CO** | Socrata | Not yet run full | 2026-03-04 (validated parser) | 4-dataset join. ~2.5M records. Will be slow but should work. |
-| **FL** | SFTP bulk download | 99,434 (full quarterly) | 2026-03-05 | FLR only (federal liens, ~99% IRS). 23K filings with debtor/SP data, ~76K event records. Public creds. Commercial UCC is separate system (floridaucc.com). |
+| **CT** | Socrata | Recent-window live E2E passed | 2026-03-05 | `validated/full`. Flat statewide dataset with sectioned debtor and secured-party provenance. |
+| **CO** | Socrata | Recent-window live E2E passed | 2026-03-05 | `validated/full`. Public four-dataset export now preserves both organization and individual parties. |
 | **KY** | HTML scrape (httpx) | 4 (ZZ% only) | 2026-03-05 | Debtors + secured parties + collateral + history. Full crawl very slow (2s rate limit * detail pages per filing). |
-| **NM** | REST API | Validated 1 prefix | 2026-03-04 | Full crawl is 36 prefixes * N detail lookups. WAF 4s rate limit means hours. Address parser fixed for comma-separated format. |
+| **NE** | JSON API (curl_cffi) | One-day incremental live E2E passed | 2026-03-05 | `validated/partial`. Date-range enumeration works with recursive org-name subdivision. Public person-name surface is not reliable enough to prove exhaustive individual coverage. |
+| **NM** | REST API | Live sample ingest passed | 2026-03-05 | `validated/partial`. Generic prefix surface returns mixed debtor types, but dedicated person-name queries are not prefix-enumerable enough to prove exhaustive individual coverage. |
 | **NY** | HTML scrape (httpx) | 87 (ABC/XYZ/ZAK) | 2026-03-05 | No anti-bot. Portal has limited hours (offline ~11 PM ET). Debtors + secured parties with addresses. |
-| **OR** | Socrata | 2,283 (full dataset) | 2026-03-04 | Small dataset (~5K rows). Fixed `image_link` dict bug. |
+| **OR** | Socrata | Recent-window live E2E passed | 2026-03-05 | `validated/full`. Monthly export with debtor and secured-party rows plus image links. |
 | **RI** | HTML scrape (httpx) | 118 (ZA/ZB only) | 2026-03-05 | Requires 2-char prefixes (single letters return nothing). 776 prefix searches for full crawl (~26 min). Debtor names, filing info, city/state. No secured party names (need detail page, deferred). |
 | **OK** | JSON API (httpx) | 24 (ZZ only) | 2026-03-05 | okcc.online (County Clerk portal). Search + detail endpoints. Debtors, secured parties, collateral, cross-references. Alphabetical prefix crawl with subdivision. |
 | **SC** | HTML scrape (httpx) | 44 (ZAK only) | 2026-03-05 | 3-step wizard, no CAPTCHA. Tier 3: filing index only (no party details without payment). Debtor names in raw_data. |
-| **WI** | JSON API (httpx) | 27 (ZZ only) | 2026-03-05 | wimsapi.dfi.wi.gov. Backend API has no CAPTCHA despite frontend reCAPTCHA v2. Full debtor addresses from detail endpoint. Dedup by lien number (API returns one row per debtor variant). |
+| **WI** | JSON API (httpx) | Live sample ingest passed | 2026-03-05 | `validated/full`. Dual-mode organization and individual prefix enumeration across `0-9` + `A-Z`, with detail hydration and cross-mode dedupe by lien number. |
 
 ## Code Done — Needs E2E Verification (3 states)
 
 | State | Source | Tests | Notes |
 |-------|--------|-------|-------|
+| **FL** | Public bulk/API | Sample E2E passed | Production `floridaucc.com` Article 9 source replaced the old federal lien feed. Full live bulk ingest still pending before promotion from `experimental/partial`. |
 | **MS** | HTML scrape (curl_cffi) | 21 passing | business.sos.ms.gov STAR portal. ASP.NET WebForms + Kendo UI. Non-standard StartsWith prefix search + filing chain detail. Full party info with addresses, filing history. Dedup by filing number. |
-| **NE** | JSON API (curl_cffi) | 28 passing | business.nebraska.gov REST API. New React SPA system (Dec 2025). Day-by-day date enumeration with alphabetical subdivision at 100-result limit. SSL cert chain issues (verify=False). Debtor/SP names in "NAME - CITY, ST" format. |
 | **NJ** | HTML scrape (curl_cffi) | 22 passing | njportal.com ASP.NET 3-step wizard. Free non-certified search. Tier 3: filing index only (debtor name/city, filing number, status, date — no secured party/collateral). Org + individual search with __doPostBack pagination. |
 
 ## Blocked (2 states)

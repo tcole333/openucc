@@ -1,0 +1,11 @@
+[Unit]
+Description=Nightly OpenUCC OR scrape
+
+[Timer]
+OnCalendar=*-*-* 01:30:00
+Persistent=true
+RandomizedDelaySec=10m
+Unit=openucc-scrape@or.service
+
+[Install]
+WantedBy=timers.target

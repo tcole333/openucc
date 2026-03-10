@@ -184,3 +184,47 @@ async def test_batch_upsert_replaces_children_on_update(session):
     assert len(debtor_list) == 2
     assert debtor_list[0].name == "NEW DEBTOR A"
     assert debtor_list[1].name == "NEW DEBTOR B"
+
+
+@pytest.mark.integration
+@pytest.mark.asyncio
+async def test_upsert_persists_individual_party_fields(session):
+    filing = _make_filing(
+        filing_number="INDIVIDUAL_001",
+        debtors=[
+            ScrapedParty(
+                name="Ellen E Jimenez",
+                name_type="individual",
+                first_name="Ellen",
+                middle_name="E",
+                last_name="Jimenez",
+            )
+        ],
+        secured_parties=[
+            ScrapedParty(
+                name="Robert B Palmer",
+                name_type="individual",
+                first_name="Robert",
+                middle_name="B",
+                last_name="Palmer",
+            )
+        ],
+    )
+
+    filing_id, _ = await upsert_filing(session, filing)
+    await session.flush()
+
+    debtor = (
+        await session.execute(select(Debtor).where(Debtor.filing_id == filing_id))
+    ).scalar_one()
+    secured = (
+        await session.execute(select(SecuredParty).where(SecuredParty.filing_id == filing_id))
+    ).scalar_one()
+
+    assert debtor.first_name == "Ellen"
+    assert debtor.middle_name == "E"
+    assert debtor.last_name == "Jimenez"
+    assert debtor.organization_name is None
+    assert secured.first_name == "Robert"
+    assert secured.last_name == "Palmer"
+    assert secured.organization_name is None

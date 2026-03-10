@@ -351,6 +351,10 @@ class MississippiScraper(BaseScraper):
     jurisdiction = "MS"
     tier = 2
     data_source_type = "web_scrape"
+    implementation_status = "experimental"
+    coverage_level = "partial"
+    coverage_notes = "Organization-name prefix enumeration only; individual debtor coverage is not implemented."
+    enumeration_strategy = "prefix"
     rate_limit_seconds = 3.0  # STAR portal can be slow
 
     def __init__(self) -> None:

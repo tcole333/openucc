@@ -1,187 +1,167 @@
-"""Tests for Florida FLR scraper fixed-width parsing and field mapping."""
-from datetime import date
+"""Tests for the Florida commercial UCC bulk/API scraper."""
+
+import csv
+import json
 from pathlib import Path
+from zipfile import ZipFile
 
 import pytest
 
 from openucc.scrapers.fl.scraper import (
     ACTION_MAP,
-    FILING_FIELDS,
-    STATUS_MAP,
-    TYPE_MAP,
     FloridaScraper,
-    _build_party,
-    _parse_date_mmddyyyy,
-    _parse_line,
+    _build_filing,
+    _build_history_entry,
+    _build_party_from_bulk_row,
+    _normalize_status,
 )
 
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "fl"
 
 
-@pytest.mark.asyncio
-async def test_fl_parses_fixed_width_filings():
-    """82-char filing lines should be parsed into ScrapedFiling objects."""
-    scraper = FloridaScraper()
-    filings: dict = {}
-    scraper._parse_filings_file(FIXTURES / "sample_filings.txt", filings)
-
-    assert len(filings) == 3
-
-    # First filing: active federal lien
-    f1 = filings["26FLR0000270"]
-    assert f1.jurisdiction == "FL"
-    assert f1.filing_number == "26FLR0000270"
-    assert f1.status == "active"
-    assert f1.filing_type == "federal_lien"
-    assert f1.filing_category == "irs_lien"
-    assert f1.filing_date == date(2025, 1, 15)
-    assert f1.lapse_date == date(2025, 1, 15)
-
-    # Second filing: terminated UCC lien
-    f2 = filings["25FLR0000310"]
-    assert f2.status == "terminated"
-    assert f2.filing_type == "ucc_lien"
-    assert f2.filing_category == "ucc"
-    assert f2.filing_date == date(2024, 3, 20)
-
-    # Third filing: lapsed federal lien
-    f3 = filings["24FLR0000990"]
-    assert f3.status == "lapsed"
-    assert f3.filing_type == "federal_lien"
+def _load_csv_rows(name: str) -> list[dict[str, str]]:
+    with (FIXTURES / name).open(newline="", encoding="utf-8") as fixture:
+        return list(csv.DictReader(fixture, delimiter="|"))
 
 
-@pytest.mark.asyncio
-async def test_fl_parses_debtors_and_secured():
-    """206-char debtor/secured lines should be parsed with name and address."""
-    scraper = FloridaScraper()
-    filings: dict = {}
-
-    # Parse filings first, then debtors and secured
-    scraper._parse_filings_file(FIXTURES / "sample_filings.txt", filings)
-    scraper._parse_party_file(FIXTURES / "sample_debtors.txt", filings, is_secured=False)
-    scraper._parse_party_file(FIXTURES / "sample_secured.txt", filings, is_secured=True)
-
-    f1 = filings["26FLR0000270"]
-    assert len(f1.debtors) == 1
-    assert f1.debtors[0].name == "SMITH JOHN ROBERT"
-    assert f1.debtors[0].name_type == "individual"
-    assert f1.debtors[0].address.line1 == "123 MAIN ST"
-    assert f1.debtors[0].address.line2 == "APT 4B"
-    assert f1.debtors[0].address.city == "MIAMI"
-    assert f1.debtors[0].address.state == "FL"
-
-    assert len(f1.secured_parties) == 1
-    assert f1.secured_parties[0].name == "INTERNAL REVENUE SERVICE"
-    assert f1.secured_parties[0].name_type == "organization"
-    assert f1.secured_parties[0].organization_name == "INTERNAL REVENUE SERVICE"
-    assert f1.secured_parties[0].address.city == "WASHINGTON"
-    assert f1.secured_parties[0].address.state == "DC"
+def _load_json(name: str) -> dict:
+    return json.loads((FIXTURES / name).read_text())
 
 
-@pytest.mark.asyncio
-async def test_fl_events_become_history():
-    """Events file should be parsed into ScrapedHistoryEntry objects on the right filing."""
-    scraper = FloridaScraper()
-    filings: dict = {}
-    scraper._parse_filings_file(FIXTURES / "sample_filings.txt", filings)
-    scraper._parse_events_file(FIXTURES / "sample_events.txt", filings)
-
-    # Two events apply to 26FLR0000270
-    f1 = filings["26FLR0000270"]
-    assert len(f1.history) == 2
-    assert f1.history[0].action_type == "certificate_of_release"
-    assert f1.history[0].action_date == date(2026, 1, 1)
-    assert f1.history[0].action_filing_number == "27FLR0000101"
-    assert f1.history[0].description == "AMENDMENT TO CORRECT DEBTOR NAME"
-
-    assert f1.history[1].action_type == "termination"
-    assert f1.history[1].action_date == date(2026, 3, 1)
-
-    # One event applies to 25FLR0000310
-    f2 = filings["25FLR0000310"]
-    assert len(f2.history) == 1
-    assert f2.history[0].action_type == "amendment"
+def _zip_fixture(tmp_path: Path, fixture_name: str) -> Path:
+    fixture_path = FIXTURES / fixture_name
+    zip_path = tmp_path / f"{fixture_path.stem}.zip"
+    with ZipFile(zip_path, "w") as archive:
+        archive.write(fixture_path, arcname=fixture_path.name)
+    return zip_path
 
 
-@pytest.mark.asyncio
-async def test_fl_status_and_type_mapping():
-    """Status codes A/T/L and type codes U/F should be normalized."""
-    assert STATUS_MAP["A"] == "active"
-    assert STATUS_MAP["T"] == "terminated"
-    assert STATUS_MAP["L"] == "lapsed"
-    assert TYPE_MAP["U"] == "ucc_lien"
-    assert TYPE_MAP["F"] == "federal_lien"
+def test_fl_builds_individual_and_organization_parties_from_bulk_rows():
+    debtors = _load_csv_rows("sample_debtors.csv")
+    secureds = _load_csv_rows("sample_secureds.csv")
 
-    # Verify in parsed filings
-    scraper = FloridaScraper()
-    filings: dict = {}
-    scraper._parse_filings_file(FIXTURES / "sample_filings.txt", filings)
+    individual = _build_party_from_bulk_row(debtors[0], is_secured=False)
+    organization = _build_party_from_bulk_row(debtors[2], is_secured=False)
+    secured = _build_party_from_bulk_row(secureds[0], is_secured=True)
 
-    statuses = {f.filing_number: f.status for f in filings.values()}
-    assert statuses["26FLR0000270"] == "active"
-    assert statuses["25FLR0000310"] == "terminated"
-    assert statuses["24FLR0000990"] == "lapsed"
-
-
-@pytest.mark.asyncio
-async def test_fl_individual_vs_corporate_name():
-    """P=individual and C=organization name_format should map correctly."""
-    individual_rec = {
-        "name": "DOE JANE MARIE",
-        "name_format": "P",
-        "address1": "100 OAK AVE",
-        "address2": None,
-        "city": "TAMPA",
-        "state": "FL",
-        "zip_code": "33601",
-        "country": "US",
-    }
-    corp_rec = {
-        "name": "ACME CORPORATION",
-        "name_format": "C",
-        "address1": "500 CORP PKWY",
-        "address2": "STE 200",
-        "city": "ORLANDO",
-        "state": "FL",
-        "zip_code": "32801",
-        "country": "US",
-    }
-
-    individual = _build_party(individual_rec)
     assert individual is not None
+    assert individual.name == "JACKSON MARTINE"
     assert individual.name_type == "individual"
     assert individual.organization_name is None
+    assert individual.address.city == "PORT RICHEY"
+    assert individual.address.country == "US"
 
-    corp = _build_party(corp_rec)
-    assert corp is not None
-    assert corp.name_type == "organization"
-    assert corp.organization_name == "ACME CORPORATION"
+    assert organization is not None
+    assert organization.name == "CARGO WORLD LOGISTICS INC"
+    assert organization.name_type == "organization"
+    assert organization.organization_name == "CARGO WORLD LOGISTICS INC"
 
-
-def test_fl_parse_date_mmddyyyy():
-    """MMDDYYYY date parsing edge cases."""
-    assert _parse_date_mmddyyyy("01152025") == date(2025, 1, 15)
-    assert _parse_date_mmddyyyy("12312024") == date(2024, 12, 31)
-    assert _parse_date_mmddyyyy("00000000") is None
-    assert _parse_date_mmddyyyy("") is None
-    assert _parse_date_mmddyyyy(None) is None
-    assert _parse_date_mmddyyyy("  ") is None
-    # 9999 year = no expiration
-    assert _parse_date_mmddyyyy("12319999") is None
+    assert secured is not None
+    assert secured.name == "SOLAR MOSAIC LLC"
+    assert secured.name_type == "organization"
+    assert secured.address.country == "US"
 
 
-def test_fl_parse_line_handles_short_lines():
-    """Fixed-width parser should handle lines shorter than expected."""
-    short_line = "26FLR000027001152025"
-    rec = _parse_line(short_line, FILING_FIELDS)
-    assert rec["doc_number"] == "26FLR0000270"
-    assert rec["filing_date"] == "01152025"
-    # Fields beyond line length should be None
-    assert rec["filing_status"] is None
-    assert rec["cur_sec_ctr"] is None
+def test_fl_builds_history_entries_from_events():
+    events = _load_csv_rows("sample_events.csv")
+    entry = _build_history_entry(events[0])
+
+    assert entry.action_type == "change_entity"
+    assert entry.action_filing_number == "202400008599"
+    assert entry.description == "CHANGE ENTITY"
+    assert entry.raw_data == events[0]
 
 
-def test_fl_action_map_coverage():
-    """All expected action codes should be mapped."""
-    expected = {"COR", "COD", "A", "C", "T", "R", "BAN", "PR", "SUB", "ASG"}
-    assert set(ACTION_MAP.keys()) == expected
+def test_fl_builds_initial_filing_records():
+    filings = _load_csv_rows("sample_filings.csv")
+    filing = _build_filing(filings[0])
+
+    assert filing.jurisdiction == "FL"
+    assert filing.filing_number == "202203592131"
+    assert filing.filing_type == "initial"
+    assert filing.filing_type_detail == "UCC1"
+    assert filing.filing_category == "ucc"
+    assert filing.status == "active"
+    assert filing.source_url.endswith("filingNumber=202203592131&searchOptionType=DocumentNumber")
+    assert set(filing.raw_data) == {"filing", "debtors", "secured_parties", "collateral", "history"}
+
+
+@pytest.mark.asyncio
+async def test_fl_streams_bulk_archives_into_scraped_filings(tmp_path):
+    scraper = FloridaScraper()
+    archive_paths = {
+        "filings": _zip_fixture(tmp_path, "sample_filings.csv"),
+        "debtors": _zip_fixture(tmp_path, "sample_debtors.csv"),
+        "secured_parties": _zip_fixture(tmp_path, "sample_secureds.csv"),
+        "events": _zip_fixture(tmp_path, "sample_events.csv"),
+    }
+
+    filings = [filing async for filing in scraper._stream_bulk_archives(archive_paths)]
+
+    assert len(filings) == 2
+
+    first = filings[0]
+    assert first.filing_number == "202203592131"
+    assert first.status == "active"
+    assert len(first.debtors) == 2
+    assert first.debtors[0].name_type == "individual"
+    assert first.debtors[0].name == "JACKSON MARTINE"
+    assert len(first.secured_parties) == 1
+    assert first.secured_parties[0].name == "SOLAR MOSAIC LLC"
+    assert len(first.history) == 1
+    assert first.history[0].action_type == "change_entity"
+    assert len(first.raw_data["debtors"]) == 2
+    assert len(first.raw_data["secured_parties"]) == 1
+    assert len(first.raw_data["history"]) == 1
+    assert first.raw_data["collateral"] == []
+
+    second = filings[1]
+    assert second.filing_number == "202303441402"
+    assert second.debtors[0].name_type == "organization"
+    assert second.secured_parties[0].name == "AMPLUS 223 TRUST"
+    assert second.history[0].action_filing_number == "202400000938"
+
+
+@pytest.mark.asyncio
+async def test_fl_stream_limit_stops_after_max_filings(tmp_path):
+    scraper = FloridaScraper(max_filings=1)
+    archive_paths = {
+        "filings": _zip_fixture(tmp_path, "sample_filings.csv"),
+        "debtors": _zip_fixture(tmp_path, "sample_debtors.csv"),
+        "secured_parties": _zip_fixture(tmp_path, "sample_secureds.csv"),
+        "events": _zip_fixture(tmp_path, "sample_events.csv"),
+    }
+
+    filings = [filing async for filing in scraper._stream_bulk_archives(archive_paths)]
+
+    assert len(filings) == 1
+    assert filings[0].filing_number == "202203592131"
+
+
+def test_fl_public_detail_fixture_matches_expected_contract():
+    detail = _load_json("detail_202503376981.json")
+    payload = detail["payload"]
+
+    assert payload["uccNumber"] == "202503376981"
+    assert payload["documentType"] == "UCC1"
+    assert payload["fileImageExists"] is True
+    assert payload["securedPartiesTotalCount"] == 1
+    assert payload["debtorPartiesTotalCount"] == 2
+
+
+def test_fl_search_types_fixture_includes_org_and_individual_modes():
+    payload = _load_json("search_types.json")["payload"]
+    ids = {item["id"] for item in payload}
+
+    assert "OrganizationDebtorName" in ids
+    assert "IndividualDebtorName" in ids
+    assert "DocumentNumber" in ids
+
+
+def test_fl_action_map_and_status_normalization():
+    assert ACTION_MAP["CHA"] == "change_entity"
+    assert ACTION_MAP["DE"] == "delete_entity"
+    assert ACTION_MAP["T"] == "termination"
+    assert _normalize_status("Filed") == "active"
+    assert _normalize_status("Lapsed") == "lapsed"
+    assert _normalize_status("Terminated") == "terminated"

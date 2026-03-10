@@ -219,6 +219,13 @@ class CaliforniaScraper(BaseScraper):
     jurisdiction = "CA"
     tier = 1
     data_source_type = "rest_api"
+    implementation_status = "blocked"
+    coverage_level = "partial"
+    coverage_notes = (
+        "UCC endpoints and payload contracts are placeholders pending live API access "
+        "and captured fixtures."
+    )
+    enumeration_strategy = "prefix"
     rate_limit_seconds = 2.0
 
     def __init__(self) -> None:

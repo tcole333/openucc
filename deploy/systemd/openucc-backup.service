@@ -1,0 +1,12 @@
+[Unit]
+Description=Nightly OpenUCC PostgreSQL backup
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/openucc
+Environment=PROJECT_DIR=/opt/openucc
+Environment=ENV_FILE=/opt/openucc/deploy/.env.prod
+Environment=COMPOSE_FILE=/opt/openucc/deploy/compose.prod.yml
+ExecStart=/opt/openucc/scripts/backup_db.sh

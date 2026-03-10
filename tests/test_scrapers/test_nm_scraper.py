@@ -8,6 +8,7 @@ import pytest
 
 from openucc.scrapers.nm.scraper import (
     NewMexicoScraper,
+    _infer_name_type,
     _parse_date_nm,
     _parse_detail_parties,
     _parse_history,
@@ -148,8 +149,13 @@ def test_nm_parse_search_party():
     party = _parse_search_party("ACME CORPORATION - ALBUQUERQUE, NM")
     assert party is not None
     assert party.name == "ACME CORPORATION"
+    assert party.name_type == "organization"
     assert party.address.city == "ALBUQUERQUE"
     assert party.address.state == "NM"
+
+    party_individual = _parse_search_party("HOY, LONNIE R  - MAXWELL, NM")
+    assert party_individual is not None
+    assert party_individual.name_type == "individual"
 
     # Party with no location
     party2 = _parse_search_party("BETA LLC")
@@ -159,3 +165,93 @@ def test_nm_parse_search_party():
     # Empty string
     assert _parse_search_party("") is None
     assert _parse_search_party(None) is None
+
+
+def test_nm_infer_name_type_uses_simple_truthful_heuristics():
+    assert _infer_name_type("HOY, LONNIE R") == "individual"
+    assert _infer_name_type("BANK OF AMERICA, N.A.") == "organization"
+    assert (
+        _infer_name_type(
+            "Philip J Montoya, Trustee for the Bankruptcy Estate of Johnny Lee Chavez"
+        )
+        == "organization"
+    )
+
+
+@pytest.mark.asyncio
+async def test_nm_individual_search_builds_name_type_1_query():
+    scraper = NewMexicoScraper()
+    captured_url = None
+
+    async def mock_request(url):
+        nonlocal captured_url
+        captured_url = url
+        return {"rows": {}}
+
+    with patch.object(scraper, "_request", side_effect=mock_request):
+        await scraper._search_individual("JO", "SMITH")
+
+    assert captured_url is not None
+    assert "NameTypeId=1" in captured_url
+    assert "firstName=JO" in captured_url
+    assert "lastName=SMITH" in captured_url
+
+
+@pytest.mark.asyncio
+async def test_nm_iter_search_rows_recurses_when_prefix_hits_cap(search_data):
+    scraper = NewMexicoScraper()
+
+    def _row(record_num, debtor):
+        return {
+            "TITLE": [record_num, ""],
+            "ID": 1,
+            "DEBTOR": debtor,
+            "RECORD_NUM": record_num,
+            "RECORD_TYPE": "Lien Financing Statement",
+            "SEC_PARTY": "BANK - ALBUQUERQUE, NM",
+            "STATUS": "Active",
+            "FILING_DATE": "10/23/2019 3:20 PM",
+            "LAPSE_DATE": "10/23/2024 12:00 AM",
+            "PAGE_COUNT": 1,
+        }
+
+    capped_rows = {str(i): _row(f"TOP{i}", "ACME LLC - ALBUQUERQUE, NM") for i in range(100)}
+    responses = {
+        "S": {"rows": capped_rows},
+        "SA": {"rows": {"1": _row("SA001", "SMITH, JOHN T  - RATON, NM")}},
+    }
+
+    async def mock_search(prefix):
+        return responses.get(prefix, {"rows": {}})
+
+    with patch.object(scraper, "_search", side_effect=mock_search):
+        rows = [row async for row in scraper._iter_search_rows("S")]
+
+    assert len(rows) == 1
+    assert rows[0]["RECORD_NUM"] == "SA001"
+
+
+@pytest.mark.asyncio
+async def test_nm_fetch_all_respects_max_filings(search_data, detail_data, history_data):
+    scraper = NewMexicoScraper(max_filings=1)
+
+    async def mock_search(prefix):
+        if prefix == "A":
+            return search_data
+        return {"rows": {}}
+
+    async def mock_request(url):
+        if "FilingDetail" in url:
+            return detail_data
+        if "History" in url:
+            return history_data
+        return None
+
+    with (
+        patch.object(scraper, "_search", side_effect=mock_search),
+        patch.object(scraper, "_request", side_effect=mock_request),
+        patch.object(scraper, "close", new_callable=AsyncMock),
+    ):
+        filings = [f async for f in scraper.fetch_all()]
+
+    assert len(filings) == 1

@@ -14,6 +14,7 @@ class SocrataScraper(BaseScraper):
     """Base scraper for Socrata SODA API datasets."""
 
     data_source_type = "socrata"
+    enumeration_strategy = "bulk"
     base_url: str  # e.g. "https://data.ct.gov"
     dataset_ids: dict[str, str]  # logical_name -> dataset_id
     rate_limit_seconds: float = 0.5
@@ -32,7 +33,13 @@ class SocrataScraper(BaseScraper):
             await self._client.aclose()
             self._client = None
 
-    async def _paginate(self, dataset_id: str, where: str | None = None) -> AsyncIterator[dict]:
+    async def _paginate(
+        self,
+        dataset_id: str,
+        where: str | None = None,
+        *,
+        order_by: str = ":id",
+    ) -> AsyncIterator[dict]:
         """Paginate through a Socrata dataset, yielding raw rows."""
         client = await self._get_client()
         offset = 0
@@ -40,7 +47,7 @@ class SocrataScraper(BaseScraper):
         total = 0
 
         while True:
-            params: dict[str, str | int] = {"$limit": limit, "$offset": offset, "$order": ":id"}
+            params: dict[str, str | int] = {"$limit": limit, "$offset": offset, "$order": order_by}
             if settings.socrata_app_token:
                 params["$$app_token"] = settings.socrata_app_token
             if where:

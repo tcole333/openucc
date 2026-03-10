@@ -234,6 +234,10 @@ class NewJerseyScraper(BaseScraper):
     jurisdiction = "NJ"
     tier = 3  # Limited data (no secured party, no collateral)
     data_source_type = "web_scrape"
+    implementation_status = "experimental"
+    coverage_level = "partial"
+    coverage_notes = "Organization search workflow only; individual debtor enumeration is not implemented."
+    enumeration_strategy = "prefix"
     rate_limit_seconds = 2.0
 
     def __init__(self) -> None:

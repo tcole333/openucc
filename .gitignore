@@ -7,6 +7,9 @@ build/
 *.egg
 .venv/
 .env
+deploy/.env.prod
+deploy/.env.hetzner
+firebase-debug.log
 .ruff_cache/
 .pytest_cache/
 .mypy_cache/

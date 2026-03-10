@@ -1,0 +1,11 @@
+[Unit]
+Description=Weekly OpenUCC NM scrape
+
+[Timer]
+OnCalendar=Sun *-*-* 05:30:00
+Persistent=true
+RandomizedDelaySec=10m
+Unit=openucc-scrape@nm.service
+
+[Install]
+WantedBy=timers.target

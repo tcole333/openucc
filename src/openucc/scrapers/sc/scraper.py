@@ -251,6 +251,10 @@ class SouthCarolinaScraper(BaseScraper):
     jurisdiction = "SC"
     tier = 3
     data_source_type = "web_scrape"
+    implementation_status = "experimental"
+    coverage_level = "partial"
+    coverage_notes = "Organization-name selection flow only; individual debtor coverage is not implemented."
+    enumeration_strategy = "browser"
     rate_limit_seconds = 2.0
 
     def __init__(self) -> None:
@@ -348,7 +352,9 @@ class SouthCarolinaScraper(BaseScraper):
                 "__EVENTVALIDATION": ev,
                 "ctl00$MainContentPlaceHolder$NameSearchControl1$PartyGroupName": "DebtorPartyRadioButton",
                 "ctl00$MainContentPlaceHolder$NameSearchControl1$NameTypeGroupName": "OrganizationNameTypeRadioButton",
-                "ctl00$MainContentPlaceHolder$NameSearchControl1$SearchTypeGroupName": "NonStandardSearchTypeRadioButton",
+                "ctl00$MainContentPlaceHolder$NameSearchControl1$SearchTypeGroupName": (
+                    "NonStandardSearchTypeRadioButton"
+                ),
                 "ctl00$MainContentPlaceHolder$NameSearchControl1$OrganizationTextBox": "",
                 "ctl00$MainContentPlaceHolder$NameSearchControl1$IndividualLastNameTextBox": "",
                 "ctl00$MainContentPlaceHolder$NameSearchControl1$IndividualFirstNameTextBox": "",

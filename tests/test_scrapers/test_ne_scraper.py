@@ -228,6 +228,7 @@ class TestNebraskaScraperRegistration:
         assert scraper.jurisdiction == "NE"
         assert scraper.data_source_type == "json_api"
         assert scraper.tier == 2
+        assert scraper.supports_individual_debtors is False
 
 
 @pytest.mark.asyncio
@@ -261,3 +262,66 @@ async def test_fetch_all_deduplicates(search_acme):
     filing_numbers = [f.filing_number for f in filings]
     assert len(filing_numbers) == len(set(filing_numbers))
     assert len(filings) == 21
+
+
+@pytest.mark.asyncio
+async def test_search_subdivided_recurses_into_numeric_and_alpha_prefixes():
+    scraper = NebraskaScraper()
+
+    def _result(filing_number, debtor):
+        return {
+            "filing_number": filing_number,
+            "record_num": filing_number,
+            "debtor": debtor,
+            "record_type": "UCC Financing Statement",
+            "secured_party": "BANK - LINCOLN, NE",
+            "status": "Active",
+            "filing_date": "01/02/2026",
+            "lapse_date": "01/02/2031",
+        }
+
+    capped_results = [_result(f"TOP{i}", "") for i in range(100)]
+    responses = {
+        "": capped_results,
+        "A": [_result("A1", "ALPHA CO - OMAHA, NE")],
+        "1": [_result("N1", "123 FARMS - NORFOLK, NE")],
+    }
+
+    async def mock_search(session, *, start_date=None, end_date=None, org_name=""):
+        return responses.get(org_name, [])
+
+    with patch.object(scraper, "_search", side_effect=mock_search):
+        results = await scraper._search_subdivided(AsyncMock(), "2026-01-02")
+
+    filing_numbers = {result["filing_number"] for result in results}
+    assert "A1" in filing_numbers
+    assert "N1" in filing_numbers
+
+
+@pytest.mark.asyncio
+async def test_search_subdivided_keeps_blank_debtor_rows():
+    scraper = NebraskaScraper()
+
+    capped_results = [
+        {
+            "filing_number": f"TOP{i}",
+            "record_num": f"TOP{i}",
+            "debtor": "",
+            "record_type": "Amendment",
+            "secured_party": "",
+            "status": "Active",
+            "filing_date": "01/02/2026",
+            "lapse_date": "01/02/2031",
+        }
+        for i in range(100)
+    ]
+
+    async def mock_search(session, *, start_date=None, end_date=None, org_name=""):
+        if org_name == "":
+            return capped_results
+        return []
+
+    with patch.object(scraper, "_search", side_effect=mock_search):
+        results = await scraper._search_subdivided(AsyncMock(), "2026-01-02")
+
+    assert any(not result["debtor"] for result in results)

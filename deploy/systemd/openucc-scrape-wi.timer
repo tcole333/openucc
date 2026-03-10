@@ -1,0 +1,11 @@
+[Unit]
+Description=Every-3-days OpenUCC WI scrape
+
+[Timer]
+OnBootSec=30m
+OnUnitActiveSec=3d
+Persistent=true
+Unit=openucc-scrape@wi.service
+
+[Install]
+WantedBy=timers.target

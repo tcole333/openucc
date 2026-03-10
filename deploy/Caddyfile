@@ -1,0 +1,10 @@
+{$OPENUCC_DOMAIN} {
+    encode zstd gzip
+
+    log {
+        output stdout
+        format json
+    }
+
+    reverse_proxy api:8000
+}

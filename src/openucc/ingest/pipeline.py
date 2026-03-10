@@ -1,11 +1,12 @@
 """Scrape -> normalize -> load orchestration pipeline."""
 import logging
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 
 from openucc.db.engine import async_session
 from openucc.db.models import ScrapeRun
 from openucc.ingest.loader import batch_upsert_filings, update_jurisdiction_stats, upsert_filing
 from openucc.scrapers.base import BaseScraper
+from openucc.scrapers.registry import sync_jurisdiction_capabilities
 from openucc.scrapers.types import ScrapedFiling
 
 logger = logging.getLogger(__name__)
@@ -56,9 +57,15 @@ async def run_scrape(scraper: BaseScraper, since: date | None = None) -> dict:
     Returns stats dict with records_fetched, records_created, records_updated, records_failed.
     """
     jurisdiction = scraper.jurisdiction
+    if scraper.implementation_status == "blocked":
+        raise ValueError(f"{jurisdiction} is blocked and cannot be scraped until validated")
+    if since and not scraper.supports_incremental:
+        raise ValueError(f"{jurisdiction} does not support incremental updates")
     logger.info(f"Starting scrape for {jurisdiction}")
 
     async with async_session() as session:
+        await sync_jurisdiction_capabilities(session)
+        await session.commit()
         # Create scrape run record
         run = ScrapeRun(
             jurisdiction=jurisdiction,
@@ -76,6 +83,7 @@ async def run_scrape(scraper: BaseScraper, since: date | None = None) -> dict:
         "records_updated": 0,
         "records_failed": 0,
     }
+    batch_commit_size = max(getattr(scraper, "batch_commit_size", BATCH_COMMIT_SIZE), 1)
 
     try:
         async with async_session() as session:
@@ -86,7 +94,7 @@ async def run_scrape(scraper: BaseScraper, since: date | None = None) -> dict:
                 stats["records_fetched"] += 1
                 batch.append(filing)
 
-                if len(batch) >= BATCH_COMMIT_SIZE:
+                if len(batch) >= batch_commit_size:
                     await _flush_batch(session, batch, stats)
                     batch.clear()
                     logger.info(
@@ -99,15 +107,16 @@ async def run_scrape(scraper: BaseScraper, since: date | None = None) -> dict:
             if batch:
                 await _flush_batch(session, batch, stats)
 
-            # Update jurisdiction stats
-            await update_jurisdiction_stats(session, jurisdiction, stats)
-            await session.commit()
+            run_status = "completed_with_errors" if stats["records_failed"] else "completed"
+            if run_status == "completed":
+                await update_jurisdiction_stats(session, jurisdiction)
+                await session.commit()
 
         # Mark scrape run as completed
         async with async_session() as session:
             run = await session.get(ScrapeRun, run_id)
-            run.status = "completed"
-            run.completed_at = datetime.now()
+            run.status = run_status
+            run.completed_at = datetime.now(UTC)
             run.records_fetched = stats["records_fetched"]
             run.records_created = stats["records_created"]
             run.records_updated = stats["records_updated"]
@@ -115,7 +124,7 @@ async def run_scrape(scraper: BaseScraper, since: date | None = None) -> dict:
             await session.commit()
 
         logger.info(
-            f"[{jurisdiction}] Scrape completed: {stats['records_fetched']:,} fetched, "
+            f"[{jurisdiction}] Scrape {run_status}: {stats['records_fetched']:,} fetched, "
             f"{stats['records_created']:,} created, {stats['records_updated']:,} updated"
             + (f", {stats['records_failed']:,} failed" if stats["records_failed"] else "")
         )
@@ -126,7 +135,7 @@ async def run_scrape(scraper: BaseScraper, since: date | None = None) -> dict:
             run = await session.get(ScrapeRun, run_id)
             if run:
                 run.status = "failed"
-                run.completed_at = datetime.now()
+                run.completed_at = datetime.now(UTC)
                 run.error_message = str(e)
                 await session.commit()
         raise

@@ -1,0 +1,11 @@
+[Unit]
+Description=Monthly OpenUCC restore drill
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/openucc
+Environment=PROJECT_DIR=/opt/openucc
+Environment=ENV_FILE=/opt/openucc/deploy/.env.prod
+ExecStart=/opt/openucc/scripts/restore_drill.sh

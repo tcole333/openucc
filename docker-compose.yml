@@ -21,12 +21,16 @@ services:
     ports:
       - "8000:8000"
     environment:
-      DATABASE_URL: postgresql+asyncpg://openucc:openucc@db:5432/openucc
+      OPENUCC_DATABASE_URL: postgresql+asyncpg://openucc:openucc@db:5432/openucc
+      OPENUCC_DATABASE_URL_SYNC: postgresql://openucc:openucc@db:5432/openucc
+      OPENUCC_API_REQUIRE_KEYS: "false"
     depends_on:
       db:
         condition: service_healthy
     volumes:
       - ./src:/app/src
+      - ./alembic.ini:/app/alembic.ini
+      - ./README.md:/app/README.md
 
 volumes:
   pgdata:

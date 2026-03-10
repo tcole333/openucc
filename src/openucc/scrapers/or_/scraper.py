@@ -54,6 +54,12 @@ def _parse_filing_number(raw: str) -> tuple[str, str | None]:
 class OregonScraper(SocrataScraper):
     jurisdiction = "OR"
     tier = 1
+    implementation_status = "validated"
+    coverage_level = "full"
+    coverage_notes = "Monthly Socrata export with debtor and secured-party rows plus image links."
+    supports_incremental = True
+    supports_individual_debtors = True
+    validation_level = "end_to_end"
     base_url = "https://data.oregon.gov"
     dataset_ids = {"filings": "snfi-f79b"}
 
@@ -93,7 +99,13 @@ class OregonScraper(SocrataScraper):
                     original_filing_number=explicit_original or derived_original,
                     image_url=_extract_image_url(row.get("image_link")),
                     source_url=f"https://data.oregon.gov/resource/snfi-f79b.json?file_number={raw_fn}",
-                    raw_data=row,
+                    raw_data={
+                        "filing": row,
+                        "debtors": [],
+                        "secured_parties": [],
+                        "collateral": [],
+                        "history": [],
+                    },
                 )
                 seen_debtors[fn] = set()
                 seen_secured[fn] = set()
@@ -122,9 +134,11 @@ class OregonScraper(SocrataScraper):
             filing = filings[fn]
             if party_type == "DB" and entity_name not in seen_debtors[fn]:
                 filing.debtors.append(party)
+                filing.raw_data["debtors"].append(row)
                 seen_debtors[fn].add(entity_name)
             elif party_type == "SP" and entity_name not in seen_secured[fn]:
                 filing.secured_parties.append(party)
+                filing.raw_data["secured_parties"].append(row)
                 seen_secured[fn].add(entity_name)
 
         logger.info(f"[OR] Grouped into {len(filings):,} unique filings")

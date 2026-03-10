@@ -51,8 +51,14 @@ async def filings_by_secured_party(
     """List filings where the given name appears as a secured party."""
     query = (
         select(Filing)
-        .join(SecuredParty, SecuredParty.filing_id == Filing.id)
-        .where(SecuredParty.name_tsv.op("@@")(func.plainto_tsquery("simple", name)))
+        .where(
+            select(SecuredParty.id)
+            .where(
+                SecuredParty.filing_id == Filing.id,
+                SecuredParty.name_tsv.op("@@")(func.plainto_tsquery("simple", name)),
+            )
+            .exists()
+        )
         .options(selectinload(Filing.debtors), selectinload(Filing.secured_parties))
     )
     if jurisdiction:

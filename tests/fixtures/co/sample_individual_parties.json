@@ -1,0 +1,24 @@
+{
+  "debtor": {
+    "fileid": "654230",
+    "lastname": "Jimenez",
+    "firstname": "Ellen",
+    "middlename": "E",
+    "address1": "547 1/2 28 3/4 RD",
+    "city": "GRAND JCT",
+    "state": "CO",
+    "zipcode": "81501",
+    "efsuniqueid": "90100050"
+  },
+  "secured_party": {
+    "fileid": "56515",
+    "lastname": "Palmer",
+    "firstname": "Robert",
+    "middlename": "B",
+    "address1": "2103 GREEN OAKS LANE",
+    "city": "GREENWOOD VILLAGE",
+    "state": "CO",
+    "zipcode": "80121",
+    "assignor": "0"
+  }
+}

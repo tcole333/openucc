@@ -1,11 +1,13 @@
 import json
 from datetime import date
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import AsyncMock, Mock, patch
 
+import httpx
 import pytest
 
 from openucc.scrapers.wi.scraper import (
+    WisconsinRequestError,
     WisconsinScraper,
     _build_scraped_filing,
     _parse_address,
@@ -25,6 +27,11 @@ def search_toyota():
 @pytest.fixture
 def search_smith_page1():
     return json.loads((FIXTURES / "search_results_smith_page1.json").read_text())
+
+
+@pytest.fixture
+def search_individual_john_smith():
+    return json.loads((FIXTURES / "search_results_individual_smith_john.json").read_text())
 
 
 @pytest.fixture
@@ -86,6 +93,24 @@ class TestParseAddress:
     def test_null(self):
         assert _parse_address(None) == {}
 
+    def test_city_state_zip_only(self):
+        result = _parse_address("Eau Galle, WI, 54737, USA")
+        assert "street" not in result
+        assert result["city"] == "Eau Galle"
+        assert result["state"] == "WI"
+        assert result["zip"] == "54737"
+
+    def test_multiline_address_uses_tail_for_city_state_zip(self):
+        result = _parse_address(
+            "C/O DAVID WEISS, GENERAL CAPITAL MANAGEMENT INC., "
+            "6938 NORTH SANTA MONICA BLVD, FOX POINT, WI, 53217, USA"
+        )
+        assert result["street"] == "6938 NORTH SANTA MONICA BLVD"
+        assert result["line2"] == "C/O DAVID WEISS, GENERAL CAPITAL MANAGEMENT INC."
+        assert result["city"] == "FOX POINT"
+        assert result["state"] == "WI"
+        assert result["zip"] == "53217"
+
 
 class TestParseSearchResults:
     def test_parses_results(self, search_toyota):
@@ -122,6 +147,12 @@ class TestParseSearchResults:
         assert outer["totalPages"] == 19
         assert outer["totalCount"] == 186
         assert outer["hasNextPage"] is True
+
+    def test_individual_mode_fixture_is_live(self, search_individual_john_smith):
+        results = parse_search_results(search_individual_john_smith)
+        assert len(results) > 0
+        assert results[0]["debtor_name"] == "JOHN G SMITH"
+        assert results[0]["secured_party_name"] == "DEERE & COMPANY"
 
 
 class TestParseDetail:
@@ -181,6 +212,13 @@ class TestBuildScrapedFiling:
         assert filing.debtors[0].address.state == "WI"
         assert len(filing.secured_parties) == 1
         assert filing.secured_parties[0].name == "NEXTGEAR CAPITAL, INC."
+        assert set(filing.raw_data) == {
+            "filing",
+            "debtors",
+            "secured_parties",
+            "collateral",
+            "history",
+        }
 
     def test_with_detail(self, detail_lien):
         search_info = {
@@ -207,6 +245,65 @@ class TestBuildScrapedFiling:
         assert filing.debtors[0].address.city == "Oak Creek"
         assert filing.debtors[0].address.state == "WI"
         assert filing.debtors[0].address.zip == "53154"
+        assert filing.raw_data["filing"]["detail"] == detail
+
+    def test_with_multiline_detail_address(self):
+        search_info = {
+            "lien_number": "20200116000188-5",
+            "filing_type": "UCC1 Initial Financing Statement",
+            "filing_date": "01/16/2020 10:25",
+            "lapse_date": "01/16/2030",
+            "lien_status": "Active",
+            "debtor_name": "Crystal Lake Toyota Scion LLC",
+            "debtor_type": "Organization",
+            "secured_party_name": "NEXTGEAR CAPITAL, INC.",
+            "secured_party_type": "Organization",
+        }
+        detail = {
+            "lien_number": "20200116000188-5",
+            "filing_type": "UCC1 Initial Financing Statement",
+            "filing_date": "2020-01-16T10:25:49.897",
+            "lapse_date": "2030-01-16T00:00:00",
+            "termination_date": None,
+            "lien_status": "Active",
+            "debtor_name": "85 OCONOMOWOC, LLC",
+            "debtor_type": "Organization",
+            "debtor_address": (
+                "C/O DAVID WEISS, GENERAL CAPITAL MANAGEMENT INC., "
+                "6938 NORTH SANTA MONICA BLVD, FOX POINT, WI, 53217, USA"
+            ),
+        }
+
+        filing = _build_scraped_filing(search_info, detail)
+
+        assert filing.debtors[0].address.line1 == "6938 NORTH SANTA MONICA BLVD"
+        assert filing.debtors[0].address.line2 == "C/O DAVID WEISS, GENERAL CAPITAL MANAGEMENT INC."
+        assert filing.debtors[0].address.city == "FOX POINT"
+        assert filing.debtors[0].address.state == "WI"
+        assert filing.debtors[0].address.zip == "53217"
+
+    def test_individual_search_mode_uses_detail_type(self, search_individual_john_smith):
+        search_info = parse_search_results(search_individual_john_smith)[0]
+        detail = {
+            "lien_number": search_info["lien_number"],
+            "filing_type": search_info["filing_type"],
+            "filing_date": search_info["filing_date"],
+            "lapse_date": search_info["lapse_date"],
+            "termination_date": None,
+            "lien_status": search_info["lien_status"],
+            "debtor_name": search_info["debtor_name"],
+            "debtor_type": "Individual",
+            "debtor_address": "Eau Galle, WI, 54737, USA",
+        }
+        filing = _build_scraped_filing(
+            search_info,
+            detail,
+            debtor_search_mode="individual",
+        )
+
+        assert filing.debtors[0].name == "JOHN G SMITH"
+        assert filing.debtors[0].name_type == "individual"
+        assert filing.debtors[0].organization_name is None
 
     def test_lapsed_status(self):
         search_info = {
@@ -268,8 +365,8 @@ async def test_fetch_all_deduplicates(search_toyota, detail_lien):
             seen_lien.add(r["lien_number"])
             unique_results.append(r)
 
-    async def mock_search(prefix, page=1):
-        if prefix in ("Y", "Z") and page == 1:
+    async def mock_search(prefix, *, page=1, individual=False):
+        if prefix in ("Y", "Z") and page == 1 and not individual:
             return list(results), len(results)  # Return all including dupes
         return [], 0
 
@@ -288,3 +385,159 @@ async def test_fetch_all_deduplicates(search_toyota, detail_lien):
     assert len(filing_numbers) == len(set(filing_numbers))
     # Both prefixes return same results, so total should equal unique count
     assert len(filings) == len(unique_results)
+
+
+@pytest.mark.asyncio
+async def test_fetch_all_deduplicates_across_org_and_individual_modes(
+    search_toyota,
+    search_individual_john_smith,
+    detail_lien,
+):
+    scraper = WisconsinScraper()
+
+    org_results = parse_search_results(search_toyota)
+    individual_results = parse_search_results(search_individual_john_smith)
+    overlapping = dict(individual_results[0])
+    overlapping["lien_number"] = org_results[0]["lien_number"]
+
+    async def mock_search(prefix, *, page=1, individual=False):
+        if prefix == "C" and not individual and page == 1:
+            return org_results, len(org_results)
+        if prefix == "J" and individual and page == 1:
+            return [overlapping], 1
+        return [], 0
+
+    async def mock_iter_queries():
+        yield ("C", False)
+        yield ("J", True)
+
+    async def mock_detail(_lien_number):
+        return parse_detail(detail_lien)
+
+    with (
+        patch.object(scraper, "_search", side_effect=mock_search),
+        patch.object(scraper, "_iter_prefix_queries", side_effect=mock_iter_queries),
+        patch.object(scraper, "_get_detail", side_effect=mock_detail),
+        patch.object(scraper, "close"),
+    ):
+        filings = [f async for f in scraper.fetch_all()]
+
+    filing_numbers = [f.filing_number for f in filings]
+    assert len(filing_numbers) == len(set(filing_numbers))
+
+
+@pytest.mark.asyncio
+async def test_fetch_all_respects_max_filings(search_toyota, detail_lien):
+    scraper = WisconsinScraper(max_filings=1)
+
+    async def mock_search(prefix, *, page=1, individual=False):
+        if prefix == "C" and not individual and page == 1:
+            return parse_search_results(search_toyota), 10
+        return [], 0
+
+    async def mock_iter_queries():
+        yield ("C", False)
+
+    mock_detail = AsyncMock(return_value=parse_detail(detail_lien))
+
+    with (
+        patch.object(scraper, "_search", side_effect=mock_search),
+        patch.object(scraper, "_iter_prefix_queries", side_effect=mock_iter_queries),
+        patch.object(scraper, "_get_detail", mock_detail),
+        patch.object(scraper, "close"),
+    ):
+        filings = [f async for f in scraper.fetch_all()]
+
+    assert len(filings) == 1
+    assert mock_detail.await_count == 1
+
+
+@pytest.mark.asyncio
+async def test_iter_prefix_queries_subdivides_large_org_and_individual_prefixes():
+    scraper = WisconsinScraper()
+
+    counts = {
+        ("S", False): 6000,
+        ("S", True): 6000,
+        ("SA", False): 12,
+        ("SA", True): 9,
+    }
+
+    async def mock_search(prefix, *, page=1, individual=False):
+        return [], counts.get((prefix, individual), 0)
+
+    with patch.object(scraper, "_search", side_effect=mock_search):
+        seen = []
+        async for prefix, individual in scraper._iter_prefix_queries():
+            if prefix.startswith("SA"):
+                seen.append((prefix, individual))
+            if len(seen) >= 2:
+                break
+
+    assert ("SA", False) in seen
+    assert ("SA", True) in seen
+
+
+@pytest.mark.asyncio
+async def test_search_retries_malformed_null_envelope(search_toyota):
+    scraper = WisconsinScraper()
+    responses = [
+        {"data": None, "succeeded": True},
+        search_toyota,
+    ]
+
+    with (
+        patch.object(scraper, "_request_json", AsyncMock(side_effect=responses)),
+        patch("openucc.scrapers.wi.scraper.asyncio.sleep", AsyncMock()),
+    ):
+        results, total_count = await scraper._search("C")
+
+    assert total_count == 10
+    assert len(results) == 10
+
+
+def test_parse_search_results_handles_null_envelope():
+    assert parse_search_results({"data": None, "succeeded": True}) == []
+
+
+@pytest.mark.asyncio
+async def test_search_raises_when_request_failure_exhausts_retries():
+    scraper = WisconsinScraper()
+
+    with (
+        patch.object(
+            scraper,
+            "_request_json",
+            AsyncMock(side_effect=WisconsinRequestError("search blocked")),
+        ),
+        pytest.raises(WisconsinRequestError, match="search blocked"),
+    ):
+        await scraper._search("A")
+
+
+@pytest.mark.asyncio
+async def test_request_json_retries_403_and_slows_interval(search_toyota):
+    scraper = WisconsinScraper()
+    request = httpx.Request("POST", "https://example.test/search")
+    response_403 = httpx.Response(403, request=request)
+    success_response = Mock()
+    success_response.raise_for_status = Mock()
+    success_response.json = Mock(return_value=search_toyota)
+
+    client = Mock()
+    client.request = AsyncMock(
+        side_effect=[
+            httpx.HTTPStatusError("forbidden", request=request, response=response_403),
+            success_response,
+        ]
+    )
+
+    with (
+        patch.object(scraper, "_get_client", AsyncMock(return_value=client)),
+        patch("openucc.scrapers.wi.scraper.rate_limiter.acquire", AsyncMock()),
+        patch("openucc.scrapers.wi.scraper.asyncio.sleep", AsyncMock()),
+    ):
+        result = await scraper._request_json("POST", "https://example.test/search", required=True, json={})
+
+    assert result == search_toyota
+    assert scraper._request_interval > scraper.request_rate_limit_seconds

@@ -280,6 +280,10 @@ class IllinoisScraper(BaseScraper):
     jurisdiction = "IL"
     tier = 2
     data_source_type = "browser_scrape"
+    implementation_status = "experimental"
+    coverage_level = "partial"
+    coverage_notes = "Organization-only browser enumeration; individual debtor coverage is not implemented."
+    enumeration_strategy = "browser"
     rate_limit_seconds = 3.0
 
     async def fetch_all(self) -> AsyncIterator[ScrapedFiling]:

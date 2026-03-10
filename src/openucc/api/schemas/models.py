@@ -121,6 +121,13 @@ class JurisdictionResponse(BaseModel):
     portal_url: str | None = None
     has_collateral: bool = False
     has_images: bool = False
+    implementation_status: str = "experimental"
+    coverage_level: str = "partial"
+    coverage_notes: str | None = None
+    supports_incremental: bool = False
+    supports_individual_debtors: bool = False
+    enumeration_strategy: str | None = None
+    validation_level: str = "fixtures"
     total_filings: int = 0
     last_successful_scrape: datetime | None = None
 
@@ -129,7 +136,7 @@ class JurisdictionResponse(BaseModel):
 
 class PaginatedResponse[T](BaseModel):
     items: list[T]
-    next_cursor: int | None = None
+    next_cursor: int | str | None = None
     total: int | None = None
 
 
@@ -142,3 +149,4 @@ class SearchResult(BaseModel):
     match_type: str  # debtor, secured_party, collateral
     matched_name: str | None = None
     matched_text: str | None = None
+    score: float

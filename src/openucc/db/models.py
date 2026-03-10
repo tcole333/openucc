@@ -164,7 +164,7 @@ class ScrapeRun(Base):
     dataset: str | None = Column(String(50))
     started_at: datetime = Column(DateTime(timezone=True), server_default=func.now())
     completed_at: datetime | None = Column(DateTime(timezone=True))
-    status: str = Column(String(20), default="running")
+    status: str = Column(String(40), default="running")
     records_fetched: int = Column(Integer, default=0)
     records_created: int = Column(Integer, default=0)
     records_updated: int = Column(Integer, default=0)
@@ -185,5 +185,60 @@ class Jurisdiction(Base):
     has_collateral: bool = Column(Boolean, default=False)
     has_images: bool = Column(Boolean, default=False)
     notes: str | None = Column(Text)
+    implementation_status: str = Column(String(20), default="experimental")
+    coverage_level: str = Column(String(20), default="partial")
+    coverage_notes: str | None = Column(Text)
+    supports_incremental: bool = Column(Boolean, default=False)
+    supports_individual_debtors: bool = Column(Boolean, default=False)
+    enumeration_strategy: str | None = Column(String(30))
+    validation_level: str = Column(String(20), default="fixtures")
     last_successful_scrape: datetime | None = Column(DateTime(timezone=True))
     total_filings: int = Column(BigInteger, default=0)
+
+
+class ApiKey(Base):
+    __tablename__ = "api_keys"
+
+    id: int = Column(BigInteger, primary_key=True, autoincrement=True)
+    label: str = Column(String(100), nullable=False)
+    key_hash: str = Column(String(64), nullable=False, unique=True)
+    display_prefix: str = Column(String(32), nullable=False, unique=True)
+    is_active: bool = Column(Boolean, default=True, nullable=False)
+    daily_quota: int | None = Column(Integer)
+    created_at: datetime = Column(DateTime(timezone=True), server_default=func.now())
+    revoked_at: datetime | None = Column(DateTime(timezone=True))
+    last_used_at: datetime | None = Column(DateTime(timezone=True))
+
+    usage = relationship("ApiUsageDaily", back_populates="api_key", cascade="all, delete-orphan")
+
+    __table_args__ = (
+        Index("ix_api_key_active", "is_active"),
+    )
+
+
+class ApiUsageDaily(Base):
+    __tablename__ = "api_usage_daily"
+
+    id: int = Column(BigInteger, primary_key=True, autoincrement=True)
+    api_key_id: int = Column(BigInteger, ForeignKey("api_keys.id", ondelete="CASCADE"), nullable=False)
+    day: date = Column(Date, nullable=False)
+    route_pattern: str = Column(String(255), nullable=False)
+    method: str = Column(String(10), nullable=False)
+    status_class: str = Column(String(4), nullable=False)
+    request_count: int = Column(Integer, default=0, nullable=False)
+    created_at: datetime = Column(DateTime(timezone=True), server_default=func.now())
+    updated_at: datetime = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+    api_key = relationship("ApiKey", back_populates="usage")
+
+    __table_args__ = (
+        UniqueConstraint(
+            "api_key_id",
+            "day",
+            "route_pattern",
+            "method",
+            "status_class",
+            name="uq_api_usage_daily_rollup",
+        ),
+        Index("ix_api_usage_daily_api_key_day", "api_key_id", "day"),
+    )

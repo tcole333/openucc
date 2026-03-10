@@ -1,0 +1,66 @@
+{
+  "status": "OK",
+  "notOk": false,
+  "messages": [],
+  "payload": [
+    {
+      "id": "OrganizationDebtorName",
+      "text": "Organization Debtor Name",
+      "subOptions": [
+        {
+          "id": "FiledCompactDebtorNameList",
+          "text": "Filed Compact Organization Debtor Name List",
+          "categories": [
+            {
+              "id": "Standard",
+              "text": "Proximity search"
+            },
+            {
+              "id": "Exact",
+              "text": "Standard search logic"
+            }
+          ]
+        },
+        {
+          "id": "FiledActualDebtorNameList",
+          "text": "Filed Actual Organization Debtor Name List",
+          "categories": []
+        }
+      ]
+    },
+    {
+      "id": "IndividualDebtorName",
+      "text": "Individual Debtor Name",
+      "subOptions": [
+        {
+          "id": "FiledCompactDebtorNameList",
+          "text": "Filed Compact Individual Debtor Name List",
+          "categories": []
+        },
+        {
+          "id": "FiledActualDebtorNameList",
+          "text": "Filed Actual Individual Debtor Name List",
+          "categories": []
+        }
+      ]
+    },
+    {
+      "id": "DocumentNumber",
+      "text": "Document Number",
+      "subOptions": []
+    },
+    {
+      "id": "LegacySearch",
+      "text": "Organization/Individual Debtor Name",
+      "subOptions": [
+        {
+          "id": "FiledActualDebtorNameList",
+          "text": "Filed Actual Debtor Name List",
+          "categories": []
+        }
+      ]
+    }
+  ],
+  "messageSummary": "",
+  "friendlyMessageSummary": ""
+}

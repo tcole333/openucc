@@ -84,10 +84,24 @@ def _build_party(row: dict, prefix: str) -> ScrapedParty | None:
     )
 
 
+def _extract_prefixed_fragment(row: dict, prefix: str) -> dict:
+    return {
+        key: value
+        for key, value in row.items()
+        if key.startswith(f"{prefix}_")
+    }
+
+
 @register_scraper
 class ConnecticutScraper(SocrataScraper):
     jurisdiction = "CT"
     tier = 1
+    implementation_status = "validated"
+    coverage_level = "full"
+    coverage_notes = "Flat statewide Socrata dataset with party-level source fragments and real incremental filtering."
+    supports_incremental = True
+    supports_individual_debtors = True
+    validation_level = "end_to_end"
     base_url = "https://data.ct.gov"
     dataset_ids = {"filings": "xfev-8smz"}
 
@@ -103,19 +117,29 @@ class ConnecticutScraper(SocrataScraper):
     async def _fetch_filings(self, where: str | None = None) -> AsyncIterator[ScrapedFiling]:
         """CT is denormalized: each row has one debtor + one secured party.
         We group by filing_number to merge parties onto a single filing."""
-        filings: dict[str, ScrapedFiling] = {}
-        seen_debtors: dict[str, set[str]] = {}
-        seen_secured: dict[str, set[str]] = {}
+        current_filing: ScrapedFiling | None = None
+        current_number: str | None = None
+        seen_debtors: set[str] = set()
+        seen_secured: set[str] = set()
+        yielded = 0
 
-        async for row in self._paginate(self.dataset_ids["filings"], where=where):
+        async for row in self._paginate(
+            self.dataset_ids["filings"],
+            where=where,
+            order_by="id_ucc_flng_nbr, :id",
+        ):
             fn = (row.get("id_ucc_flng_nbr") or "").strip()
             if not fn:
                 continue
 
-            if fn not in filings:
+            if fn != current_number:
+                if current_filing is not None:
+                    yielded += 1
+                    yield current_filing
+
                 raw_type = (row.get("cd_flng_type") or "").strip()
                 raw_category = (row.get("tx_lien_descript") or "").strip()
-                filings[fn] = ScrapedFiling(
+                current_filing = ScrapedFiling(
                     jurisdiction="CT",
                     filing_number=fn,
                     filing_type=FILING_TYPE_MAP.get(raw_type, raw_type.lower() if raw_type else None),
@@ -126,23 +150,32 @@ class ConnecticutScraper(SocrataScraper):
                     status=(row.get("lien_status") or "active").lower(),
                     original_filing_number=(row.get("id_lien_flng_nbr") or "").strip() or None,
                     source_url=f"https://data.ct.gov/resource/xfev-8smz.json?id_ucc_flng_nbr={fn}",
-                    raw_data=row,
+                    raw_data={
+                        "filing": row,
+                        "debtors": [],
+                        "secured_parties": [],
+                        "collateral": [],
+                        "history": [],
+                    },
                 )
-                seen_debtors[fn] = set()
-                seen_secured[fn] = set()
-
-            filing = filings[fn]
+                current_number = fn
+                seen_debtors = set()
+                seen_secured = set()
 
             debtor = _build_party(row, "debtor")
-            if debtor and debtor.name not in seen_debtors[fn]:
-                filing.debtors.append(debtor)
-                seen_debtors[fn].add(debtor.name)
+            if debtor and debtor.name not in seen_debtors:
+                current_filing.debtors.append(debtor)
+                current_filing.raw_data["debtors"].append(_extract_prefixed_fragment(row, "debtor"))
+                seen_debtors.add(debtor.name)
 
             sp = _build_party(row, "sec_party")
-            if sp and sp.name not in seen_secured[fn]:
-                filing.secured_parties.append(sp)
-                seen_secured[fn].add(sp.name)
+            if sp and sp.name not in seen_secured:
+                current_filing.secured_parties.append(sp)
+                current_filing.raw_data["secured_parties"].append(_extract_prefixed_fragment(row, "sec_party"))
+                seen_secured.add(sp.name)
 
-        logger.info(f"[CT] Grouped into {len(filings):,} unique filings")
-        for filing in filings.values():
-            yield filing
+        if current_filing is not None:
+            yielded += 1
+            yield current_filing
+
+        logger.info(f"[CT] Grouped into {yielded:,} unique filings")

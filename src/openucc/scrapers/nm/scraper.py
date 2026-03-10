@@ -17,6 +17,7 @@ import logging
 import string
 from collections.abc import AsyncIterator
 from datetime import date
+from typing import Any
 from urllib.parse import urlencode
 
 import httpx
@@ -47,6 +48,27 @@ HEADERS = {
 }
 
 MAX_WAF_RETRIES = 3
+PREFIX_SEEDS = list(string.digits) + list(string.ascii_uppercase)
+MAX_RESULTS_PER_QUERY = 100
+MAX_PREFIX_LENGTH = 4
+ORG_KEYWORDS = {
+    " LLC",
+    " INC",
+    " CORP",
+    " CORPORATION",
+    " COMPANY",
+    " CO.",
+    " BANK",
+    " CREDIT UNION",
+    " NATIONAL ASSOCIATION",
+    " TRUST",
+    " TRUSTEE",
+    " ESTATE",
+    " LP",
+    " LLP",
+    " LTD",
+    " ASSOCIATION",
+}
 
 
 def _parse_date_nm(s: str | None) -> date | None:
@@ -80,6 +102,17 @@ def _parse_date_nm(s: str | None) -> date | None:
     return None
 
 
+def _infer_name_type(name: str) -> str:
+    if not name:
+        return "organization"
+    upper = f" {name.upper()} "
+    if any(keyword in upper for keyword in ORG_KEYWORDS):
+        return "organization"
+    if "," in name:
+        return "individual"
+    return "organization"
+
+
 def _parse_search_party(party_str: str) -> ScrapedParty | None:
     """Parse party from search row format: 'NAME - CITY, ST'."""
     if not party_str:
@@ -87,11 +120,12 @@ def _parse_search_party(party_str: str) -> ScrapedParty | None:
     name = party_str.split(" - ")[0].strip()
     if not name:
         return None
+    name_type = _infer_name_type(name)
 
     party = ScrapedParty(
         name=name,
-        name_type="organization",
-        organization_name=name,
+        name_type=name_type,
+        organization_name=name if name_type == "organization" else None,
     )
 
     if " - " in party_str:
@@ -117,10 +151,11 @@ def _parse_detail_parties(detail_data: dict) -> tuple[list[ScrapedParty], list[S
 
     debtor_name = detail_fields.get("Debtor Name", "").strip()
     if debtor_name:
+        debtor_type = _infer_name_type(debtor_name)
         debtor = ScrapedParty(
             name=debtor_name,
-            name_type="organization",
-            organization_name=debtor_name,
+            name_type=debtor_type,
+            organization_name=debtor_name if debtor_type == "organization" else None,
         )
         debtor_addr = detail_fields.get("Debtor Address", "").strip()
         if debtor_addr:
@@ -129,10 +164,11 @@ def _parse_detail_parties(detail_data: dict) -> tuple[list[ScrapedParty], list[S
 
     party_name = detail_fields.get("Secured Party Name", "").strip()
     if party_name:
+        party_type = _infer_name_type(party_name)
         sp = ScrapedParty(
             name=party_name,
-            name_type="organization",
-            organization_name=party_name,
+            name_type=party_type,
+            organization_name=party_name if party_type == "organization" else None,
         )
         party_addr = detail_fields.get("Secured Party Address", "").strip()
         if party_addr:
@@ -229,10 +265,21 @@ class NewMexicoScraper(BaseScraper):
     jurisdiction = "NM"
     tier = 1
     data_source_type = "rest_api"
+    implementation_status = "validated"
+    coverage_level = "partial"
+    coverage_notes = (
+        "Prefix enumeration on the public search surface returns mixed debtor types, "
+        "including some individuals, but the dedicated individual-name API is not "
+        "prefix-enumerable enough to prove exhaustive person coverage."
+    )
+    supports_individual_debtors = True
+    enumeration_strategy = "prefix"
+    validation_level = "end_to_end"
     rate_limit_seconds = 4.0
 
-    def __init__(self) -> None:
+    def __init__(self, *, max_filings: int | None = None) -> None:
         self._client: httpx.AsyncClient | None = None
+        self.max_filings = max_filings
         rate_limiter.set_interval(DOMAIN, self.rate_limit_seconds)
 
     async def _get_client(self) -> httpx.AsyncClient:
@@ -270,7 +317,7 @@ class NewMexicoScraper(BaseScraper):
         return None
 
     async def _search(self, query: str) -> dict | None:
-        """Search NM UCC filings by organization name."""
+        """Search NM UCC filings by the generic debtor prefix surface."""
         params = {
             "SEARCH_VALUE": "",
             "SearchType": "Debtor",
@@ -287,6 +334,24 @@ class NewMexicoScraper(BaseScraper):
         url = f"{BASE_URL}/uccEntitySearch/webSearch?{urlencode(params)}"
         return await self._request(url)
 
+    async def _search_individual(self, first_name: str, last_name: str) -> dict | None:
+        """Search the explicit individual-debtor surface with exact/near-exact names."""
+        params = {
+            "SEARCH_VALUE": "",
+            "SearchType": "Debtor",
+            "SearchLapsed": "true",
+            "NameTypeId": "1",
+            "firstName": first_name,
+            "middleName": "",
+            "lastName": last_name,
+            "suffix": "",
+            "OrganizationName": "",
+            "SearchCity": "",
+            "SearchState": "",
+        }
+        url = f"{BASE_URL}/uccEntitySearch/webSearch?{urlencode(params)}"
+        return await self._request(url)
+
     async def _get_detail(self, internal_id: int | str) -> dict | None:
         """Get filing detail by internal ID."""
         url = f"{BASE_URL}/FilingDetail/ucc/{internal_id}/false"
@@ -297,25 +362,39 @@ class NewMexicoScraper(BaseScraper):
         url = f"{BASE_URL}/History/ucc/{record_num}"
         return await self._request(url)
 
+    async def _iter_search_rows(self, prefix: str) -> AsyncIterator[dict[str, Any]]:
+        data = await self._search(prefix)
+        if not data:
+            return
+
+        rows = [row for row in data.get("rows", {}).values() if isinstance(row, dict)]
+        logger.info("[NM] Prefix '%s': %d results", prefix, len(rows))
+
+        if len(rows) >= MAX_RESULTS_PER_QUERY and len(prefix) < MAX_PREFIX_LENGTH:
+            logger.info("[NM] Prefix '%s' hit %d results, subdividing", prefix, len(rows))
+            for seed in PREFIX_SEEDS:
+                async for row in self._iter_search_rows(prefix + seed):
+                    yield row
+            return
+
+        if len(rows) >= MAX_RESULTS_PER_QUERY:
+            logger.warning(
+                "[NM] Prefix '%s' still hit %d results at max depth",
+                prefix,
+                len(rows),
+            )
+
+        for row in rows:
+            yield row
+
     async def fetch_all(self) -> AsyncIterator[ScrapedFiling]:
-        """Crawl NM UCC filings via alphabetical prefix search."""
+        """Crawl NM UCC filings via prefix search on the public debtor surface."""
         seen_record_nums: set[str] = set()
-        prefixes = list(string.digits) + list(string.ascii_uppercase)
 
         try:
-            for prefix in prefixes:
+            for prefix in PREFIX_SEEDS:
                 logger.info("[NM] Searching prefix '%s*'...", prefix)
-                data = await self._search(prefix)
-                if not data:
-                    continue
-
-                rows = data.get("rows", {})
-                logger.info("[NM] Prefix '%s': %d results", prefix, len(rows))
-
-                for _key, row in rows.items():
-                    if not isinstance(row, dict):
-                        continue
-
+                async for row in self._iter_search_rows(prefix):
                     record_num = row.get("RECORD_NUM")
                     if not record_num or record_num in seen_record_nums:
                         continue
@@ -324,6 +403,9 @@ class NewMexicoScraper(BaseScraper):
                     filing = await self._build_filing(row)
                     if filing:
                         yield filing
+                        if self.max_filings is not None and len(seen_record_nums) >= self.max_filings:
+                            logger.info("[NM] Reached max_filings=%s", f"{self.max_filings:,}")
+                            return
 
             logger.info("[NM] Crawl complete: %d unique filings", len(seen_record_nums))
         finally:
